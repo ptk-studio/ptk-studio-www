@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What one painted history video costs us to make, step by step &middot; Mochi Factory Blog</title>
+<meta name="description" content="We added up every paid step of a 20-scene HoneyStorm History video: about $2.20, and two thirds of it is the pictures. Here is where it goes and what we're changing.">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="ptk:reading-minutes" content="3">
+<meta property="article:tag" content="ai-models">
+<meta property="article:tag" content="ai-images">
+<meta property="article:tag" content="ai-voice">
+<link rel="canonical" href="https://mochi-factory.com/blog/what-one-history-video-costs-step-by-step/">
+<link rel="alternate" type="application/rss+xml" title="Mochi Factory Blog" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What one painted history video costs us to make, step by step">
+<meta property="og:description" content="We added up every paid step of a 20-scene HoneyStorm History video: about $2.20, and two thirds of it is the pictures. Here is where it goes and what we're changing.">
+<meta property="og:url" content="https://mochi-factory.com/blog/what-one-history-video-costs-step-by-step/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"What one painted history video costs us to make, step by step","description":"We added up every paid step of a 20-scene HoneyStorm History video: about $2.20, and two thirds of it is the pictures. Here is where it goes and what we're changing.","datePublished":"2026-12-03","url":"https://mochi-factory.com/blog/what-one-history-video-costs-step-by-step/","author":{"@type":"Organization","name":"Mochi Factory","url":"https://mochi-factory.com/"},"publisher":{"@type":"Organization","name":"Mochi Factory"}}
+</script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow"><a href="../../">Mochi Factory</a> &middot; <a href="../">Blog</a></p>
+    <h1 class="page-title">What one painted history video costs us to make, step by step</h1>
+    <p class="post-meta"><time datetime="2026-12-03">December 3, 2026</time> &middot; 3 min read</p>
+    <p class="post-tags"><!-- TAGS:START -->Tags: <a href="../tag/ai-models/">ai-models</a>, <a href="../tag/ai-images/">ai-images</a>, <a href="../tag/ai-voice/">ai-voice</a><!-- TAGS:END --></p>
+  </header>
+
+  <article class="post-body">
+    <p>Every video on <a href="https://honeystorm.com/HoneyStormHistory/?src=blog">HoneyStorm History</a> goes through the same line of steps: a script, a few character sheets, about 20 painted scenes, a narrated voice-over and a final check. Each paid step is logged with what it actually cost, so we can add up one video, step by step. Here's what it came to.</p>
+    <h2>How we counted</h2>
+    <ul><li><strong>Real bills, not list prices.</strong> Each figure is what the step was charged when it ran, read from our pipeline's own cost log.</li><li><strong>The last 30 days.</strong> 27 history videos went through production between November 21 and December 3, 2026. We show the <strong>typical</strong> cost (the median) and a <strong>bad day</strong> (the 90th percentile: only 1 video in 10 cost more).</li><li><strong>Paid steps only.</strong> The agents that plan and check the work run on flat-rate plans, and the final render runs on our own machines, so neither shows up per video. This is the money each extra video adds.</li></ul>
+    <h2>The bill for one video</h2>
+    <table class="post-table"><thead><tr><th>Step</th><th>Model</th><th>Typical</th><th>Bad day</th><th>Share</th></tr></thead><tbody>
+<tr><td>Scene scripts</td><td>Claude Sonnet 5.5</td><td>$0.15</td><td>$0.20</td><td>7 %</td></tr>
+<tr><td>Character sheets (3)</td><td>Nano Banana 2 (Gemini 3.1 Flash Image)</td><td>$0.20</td><td>$0.20</td><td>9 %</td></tr>
+<tr><td><strong>Painted scenes (20)</strong></td><td>Nano Banana 2 (Gemini 3.1 Flash Image)</td><td><strong>$1.37</strong></td><td>$1.37</td><td><strong>62 %</strong></td></tr>
+<tr><td>Voice-over</td><td>ElevenLabs Flash v2.5</td><td>$0.41</td><td>$0.48</td><td>19 %</td></tr>
+<tr><td>Final check (a model watches the cut)</td><td>vision model</td><td>$0.06</td><td>$0.07</td><td>3 %</td></tr>
+<tr><td><strong>One video</strong></td><td></td><td><strong>$2.20</strong></td><td>about $2.32</td><td></td></tr>
+</tbody></table>
+    <p>The pictures are the bill. Character sheets and scenes together are <strong>71 %</strong> of a video, at about $0.068 an image. The voice-over swings the most, because a longer story means more words to read: from $0.30 to $0.51.</p>
+    <h2>Two things the numbers showed us</h2>
+    <ol><li><strong>A saving we'd tested but hadn't switched on.</strong> In November a <a href="../cheapest-image-model-won-painted-history-scenes/">blind test</a> picked Seedream 5.0 Flash, at $0.018 an image, over the model we use. We've since made the scenes for three videos with it by hand. But the scheduled production step was still on the old model this week, at $1.37 a video. Adding up the steps is how we caught it. Switching the scenes and character sheets would bring a video to about <strong>$1.04, roughly half</strong>.</li><li><strong>Failures were cheap; unused drafts weren't.</strong> No history production step failed and charged us in these 30 days. But scripts were written for 40 stories, and 27 went on to production. A draft that's never made still costs its script and character sheets, about $0.35. We'd rather stop it earlier, before the character sheets are drawn.</li></ol>
+    <h2>What we're changing</h2>
+    <ul><li><strong>Move the painted scenes and character sheets to Seedream 5.0 Flash</strong>, after one more check that the same characters still look the same across all 20 scenes. That's the caveat from the blind test, and it's what matters most in production.</li><li><strong>Keep the voice-over as it is.</strong> It moved to the half-price ElevenLabs model in November, and that change is in place.</li><li><strong>Count every step, every week.</strong> We now add up cost per step for every kind of video we make, so a saving that's been decided but not switched on shows up in the numbers within a week.</li></ul>
+    <p><em>These are our costs on one channel, over one month, at the prices we paid then. Prices change, and a cheaper model only counts as a saving if the videos hold up. We'll report back after the switch.</em></p>
+  </article>
+
+  <aside class="post-callout">
+    <h2>Watch</h2>
+    <p>HoneyStorm History is our own YouTube channel of painted, narrated history stories.</p>
+    <p class="channels"><a href="https://www.youtube.com/@HoneyStormHistory" rel="noopener">Subscribe on YouTube &#8594;</a> &middot; <a href="https://honeystorm.com/HoneyStormHistory/?src=blog">The HoneyStorm History page &#8594;</a></p>
+    <p class="disclosure">Disclosure: HoneyStorm History is a channel made by Mochi Factory, run by PTK Studio.</p>
+  </aside>
+
+  <footer>
+    <p><a href="../">&#8592; All posts</a> <span class="dot">&middot;</span> <a href="/blog/feed.xml">RSS</a></p>
+    <p><a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span> <a href="/privacy/">Privacy</a> &middot; <a href="#" id="ptk-consent">Usage stats</a></p>
+  </footer>
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+</body>
+</html>
