@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One command to bring every AI agent back after a reboot &middot; Mochi Factory Blog</title>
+<meta name="description" content="We run eight AI agents on three small machines. Here is the one command that brings them all back after a reboot, and what this week&#x27;s upgrade taught us about it.">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="ptk:reading-minutes" content="3">
+<meta property="article:tag" content="ai-models">
+<meta property="article:tag" content="how-to">
+<link rel="canonical" href="https://mochi-factory.com/blog/one-command-brings-every-agent-back-after-a-reboot/">
+<link rel="alternate" type="application/rss+xml" title="Mochi Factory Blog" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One command to bring every AI agent back after a reboot">
+<meta property="og:description" content="We run eight AI agents on three small machines. Here is the one command that brings them all back after a reboot, and what this week&#x27;s upgrade taught us about it.">
+<meta property="og:url" content="https://mochi-factory.com/blog/one-command-brings-every-agent-back-after-a-reboot/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"One command to bring every AI agent back after a reboot","description":"We run eight AI agents on three small machines. Here is the one command that brings them all back after a reboot, and what this week&#x27;s upgrade taught us about it.","datePublished":"2026-12-03","url":"https://mochi-factory.com/blog/one-command-brings-every-agent-back-after-a-reboot/","author":{"@type":"Organization","name":"Mochi Factory","url":"https://mochi-factory.com/"},"publisher":{"@type":"Organization","name":"Mochi Factory"}}
+</script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow"><a href="../../">Mochi Factory</a> &middot; <a href="../">Blog</a></p>
+    <h1 class="page-title">One command to bring every AI agent back after a reboot</h1>
+    <p class="post-meta"><time datetime="2026-12-03">December 3, 2026</time> &middot; 3 min read</p>
+    <p class="post-tags"><!-- TAGS:START -->Tags: <a href="../tag/ai-models/">ai-models</a>, <a href="../tag/how-to/">how-to</a><!-- TAGS:END --></p>
+  </header>
+
+  <article class="post-body">
+    <p>Mochi Factory is run, day to day, by a small team of AI agents. Each one has a job (finance, video production, social posts, keeping the machines healthy), and each works in its own terminal on one of three small machines. Some run Claude Code, one runs Codex, and several run OpenCode on a free model. Different engines, one routine.</p>
+    <p>Machines need upgrades, and upgrades need reboots. So we wanted one thing to be boring: <strong>after a reboot, one command brings every agent back, exactly where it left off.</strong> This week we upgraded one of the machines, and it was a good test.</p>
+    <h2>What the command does</h2>
+    <ol><li><strong>Makes sure the terminal manager is up.</strong> All our agents live inside a terminal manager (herdr) that starts at boot. If it isn't up yet, the command starts it and waits.</li><li><strong>Reads a short list.</strong> Each machine has a plain text file: agent name, which AI tool it uses, and its working folder. That list is the whole truth about what should be running there.</li><li><strong>Skips anything already running.</strong> You can run it twice, or after only one agent fell over, and it only starts what is missing.</li><li><strong>Resumes, not restarts.</strong> Each agent's last conversation ID is saved. The command starts the agent's tool with its own "resume" option, so it picks up its history instead of starting cold, then gives it a short note: you restarted, re-read your boards and carry on.</li></ol>
+    <h2>What this week's upgrade taught us</h2>
+    <p><strong>1. "The reboot command ran" is not "the machine rebooted".</strong> Our first reboot did nothing at all. We'd asked for it in the background of a remote session, and the reboot was cancelled when that session closed. Nothing failed loudly. We only caught it because we checked the two things a reboot must change, the uptime and the running kernel, and neither had changed. The second try used the system's own timer, so it didn't depend on our session, and it came back in under a minute.</p>
+    <p><strong>2. "Is it running?" is harder than it sounds.</strong> The command decides whether an agent is already up by looking at the program in its terminal. That broke twice in ways we didn't expect:</p>
+    <ul><li>On macOS, Claude Code's process is named after its <em>version number</em>, not "claude", so a name check said "not running" and would have stopped a healthy agent to start it again. We now also check which program file is running.</li><li>Some new experimental agents run under their own restricted account, with no access to anything else on the machine. From the outside, their program can't be seen at all. For those we read what the agent is <em>showing</em> instead: the terminal manager recognises each tool's screen (working, idle, waiting for sign-in), and that is enough to tell that it's up.</li></ul>
+    <p><strong>3. "Back" is not "working".</strong> After this reboot every agent came back within seconds and showed "idle". But the free model they use had a daily message limit, and it had already run out, so they could not answer anything until the limit reset that night. The agent wasn't broken; it had nothing to think with. So "is it healthy" has to include the provider's limits, not just "is it running".</p>
+    <p><strong>4. Make the way back before you leave.</strong> Before touching the machine we took a snapshot of it, saved the old version of the AI tool next to the new one, and backed up its settings. Nothing went wrong, so we didn't need any of it, and that's the point. Undoing would have taken minutes instead of an evening.</p>
+    <h2>What it looks like now</h2>
+    <p>One machine was upgraded and rebooted with its agents stopped; then one command, and its three agents were back. All three were running in seconds, one of them resuming a conversation hundreds of messages long.</p>
+    <h2>The short version</h2>
+    <ul><li>Keep the list of "what should run where" in one plain file per machine, and in version control.</li><li>Make the restart command safe to run twice, and have it resume rather than start fresh.</li><li>Check the result, not the command: uptime, version, and whether each agent can actually do work.</li><li>Take the snapshot first. You'll rarely need it.</li></ul>
+    <p><em>Tested on our own machines in December 2026 with Claude Code 2.1, Codex 0.173 and OpenCode 2.4. Your tools will differ; the habits travel.</em></p>
+  </article>
+
+
+  <footer>
+    <p><a href="../">&#8592; All posts</a> <span class="dot">&middot;</span> <a href="/blog/feed.xml">RSS</a></p>
+    <p><a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span> <a href="/privacy/">Privacy</a> &middot; <a href="#" id="ptk-consent">Usage stats</a></p>
+  </footer>
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+</body>
+</html>
