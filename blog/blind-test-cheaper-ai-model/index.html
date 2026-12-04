@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the cheaper AI model good enough? A 20-minute blind test you can run yourself &middot; Mochi Factory Blog</title>
+<meta name="description" content="How to blind-test a cheaper AI model against the one you use now in about 20 minutes, and how to work out what each good result really costs.">
+<meta property="article:published_time" content="2026-12-10">
+<meta name="ptk:reading-minutes" content="5">
+<meta property="article:tag" content="ai-models">
+<meta property="article:tag" content="blind-tests">
+<meta property="article:tag" content="how-to">
+<link rel="canonical" href="https://mochi-factory.com/blog/blind-test-cheaper-ai-model/">
+<link rel="alternate" type="application/rss+xml" title="Mochi Factory Blog" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Is the cheaper AI model good enough? A 20-minute blind test you can run yourself">
+<meta property="og:description" content="How to blind-test a cheaper AI model against the one you use now in about 20 minutes, and how to work out what each good result really costs.">
+<meta property="og:url" content="https://mochi-factory.com/blog/blind-test-cheaper-ai-model/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Is the cheaper AI model good enough? A 20-minute blind test you can run yourself","description":"How to blind-test a cheaper AI model against the one you use now in about 20 minutes, and how to work out what each good result really costs.","datePublished":"2026-12-10","url":"https://mochi-factory.com/blog/blind-test-cheaper-ai-model/","author":{"@type":"Organization","name":"Mochi Factory","url":"https://mochi-factory.com/"},"publisher":{"@type":"Organization","name":"Mochi Factory"}}
+</script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow"><a href="../../">Mochi Factory</a> &middot; <a href="../">Blog</a></p>
+    <h1 class="page-title">Is the cheaper AI model good enough? A 20-minute blind test you can run yourself</h1>
+    <p class="post-meta"><time datetime="2026-12-10">December 10, 2026</time> &middot; 5 min read</p>
+    <p class="post-tags"><!-- TAGS:START -->Tags: <a href="../tag/ai-models/">ai-models</a>, <a href="../tag/blind-tests/">blind-tests</a>, <a href="../tag/how-to/">how-to</a><!-- TAGS:END --></p>
+  </header>
+
+  <article class="post-body">
+    <p>A cheaper AI model is tempting: the same job for a fraction of the price. The worry is that it quietly does the job worse. You don't need a lab to find out. Here's a blind test you can run in about 20 minutes, with five real examples and one honest judge, plus the sum that tells you what each good result really costs.</p>
+    <h2>What you need</h2>
+    <ul><li><strong>Two models</strong> that can do the same job: the one you use now and the cheaper one you're considering.</li><li><strong>Five real inputs</strong> from your actual work: five product descriptions to write, five emails to summarise, five images to make. Include one hard case.</li><li><strong>One judge</strong>: the person who uses the result, ideally not the person who ran the models.</li><li><strong>A helper, or a coin</strong>, to hide which output came from which model.</li></ul>
+    <h2>The 20-minute test</h2>
+    <ol><li><strong>Fix the prompt (3 min).</strong> Write one prompt and use it, word for word and with the same settings, for both models. Don't tune it for either one during the test.</li><li><strong>Run both models (5 min).</strong> Send each of the five inputs to both models. Keep the <strong>first</strong> output each time: no re-rolls, no picking the best of three. Note the token counts or the price each call reports.</li><li><strong>Hide the names (2 min).</strong> For each pair, flip a coin to decide which output is called A and which is B, and write the key on a note the judge doesn't see. A helper makes this easy. Alone, give the files random names and keep the key in a separate file.</li><li><strong>Judge blind (7 min).</strong> For each pair the judge picks <strong>A</strong>, <strong>B</strong> or <strong>very close</strong>, and writes it down <strong>before</strong> anything is revealed. Judge the job, not the style: would you use this as it is?</li><li><strong>Reveal and count (3 min).</strong> Open the key and count wins for each model, and the very-close calls.</li></ol>
+    <h2>The decision rule</h2>
+    <p>Keep it simple, and decide before you look at the results:</p>
+    <ul><li><strong>The cheaper model wins or it's "very close" on at least 4 of the 5 pairs:</strong> switch to the cheaper one. If the person who uses the work can't tell them apart, the people they make it for probably won't either.</li><li><strong>The pricier model wins clearly on 2 or more:</strong> keep it, or try one round with a better prompt for the cheaper model and test again.</li><li><strong>Either way, check later.</strong> Five pairs can catch a big gap, not a small one. After switching, watch the real-world numbers you already track (replies, returns, edits needed, watch time) for a few weeks, and switch back if they slip.</li></ul>
+    <h2>The sum: cost per good result</h2>
+    <p>List prices are quoted per million tokens (roughly, pieces of words) for text, or per image. Turn them into a cost per result with your own token counts:</p>
+    <p><strong>cost per result = input tokens &times; input price + output tokens &times; output price</strong></p>
+    <p>Here's an example with two models from the same family, at the list prices shown on <a href="https://openrouter.ai/models">OpenRouter</a> on December 4, 2026, for a product description that takes about 300 tokens in and 400 tokens out:</p>
+    <table class="post-table"><thead><tr><th>Model</th><th>Input, per 1M tokens</th><th>Output, per 1M tokens</th><th>Per description</th><th>Per 1,000 descriptions</th></tr></thead><tbody><tr><td>OpenAI GPT-6.2 Sol</td><td>$2.00</td><td>$10.00</td><td>$0.0046</td><td>$4.60</td></tr><tr><td>OpenAI GPT-6 Luna</td><td>$0.10</td><td>$0.50</td><td>$0.00023</td><td>$0.23</td></tr></tbody></table>
+    <p>That's 20 times cheaper on paper. Two things can change the real answer:</p>
+    <ul><li><strong>Hidden tokens.</strong> Models that "think" before answering are often billed for that thinking as output, and one model may think far longer than another. Use the token counts each call actually reports, not an estimate.</li><li><strong>Re-dos.</strong> A result you throw away still costs money. What matters is the cost per result you keep:</li></ul>
+    <p><strong>cost per keeper = cost per try &divide; share of tries you keep</strong></p>
+    <p>A made-up image example shows why this matters. Model X costs $0.02 an image and you keep 4 in 10; model Y costs $0.04 and you keep 9 in 10. Per keeper, X costs $0.05 and Y about $0.044, so the model with double the price is the cheaper one. Your blind test gives you a first read on the keep rate: count how often the judge would use each model's output as it is.</p>
+    <h2>Common ways the test goes wrong</h2>
+    <ul><li><strong>The judge knows which is which.</strong> Even a hint ("B is the new one") tilts the result. Hide the names every time.</li><li><strong>Cherry-picking.</strong> Re-running the cheap model until it gets lucky tests your patience, not the model. First output only.</li><li><strong>Easy inputs only.</strong> Models often agree on easy cases and part ways on hard ones. Put in at least one hard case.</li><li><strong>Different prompts.</strong> If one model gets a better prompt, you're testing the prompt.</li><li><strong>Calling it after one pair.</strong> One pair is a hint, not a result. Say how many pairs you ran when you share the result.</li></ul>
+    <h2>How we use it</h2>
+    <p>We run this test before switching a model on our own work. Two examples: <a href="../narration-voice-model-half-price/">a narration voice model</a> and <a href="../cheapest-image-model-won-painted-history-scenes/">an image model for painted scenes</a>. Sometimes the cheaper model holds up, and <a href="../realistic-portraits-pricier-image-model-wins/">sometimes the pricier one earns its cost</a>.</p>
+    <h2>Quick checklist</h2>
+    <ul><li>Two models, one job, one prompt, same settings.</li><li>Five real inputs, including one hard case.</li><li>First output only, no re-rolls.</li><li>Names hidden by coin flip; the key kept away from the judge.</li><li>A, B or very close, written down before the reveal.</li><li>Cheaper wins or ties on 4 of 5: switch, then watch the real numbers.</li><li>Cost per keeper, from the token counts each call reports.</li></ul>
+  </article>
+
+
+  <footer>
+    <p><a href="../">&#8592; All posts</a> <span class="dot">&middot;</span> <a href="/blog/feed.xml">RSS</a></p>
+    <p><a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span> <a href="/privacy/">Privacy</a> &middot; <a href="#" id="ptk-consent">Usage stats</a></p>
+  </footer>
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+</body>
+</html>
