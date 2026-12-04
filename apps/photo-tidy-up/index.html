@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Tidy-Up</title>
+<meta name="description" content="Go through your iPhone photos one month at a time, keep what matters and bin the rest. Nothing is deleted until you say so.">
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --fg: #16150f;
+    --muted: #16150f99;
+    --faint: #16150f5c;
+    --line: #16150f1f;
+    --card: #16150f08;
+    --card-hover: #16150f12;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0d;
+      --fg: #ecebe6;
+      --muted: #ecebe6a6;
+      --faint: #ecebe666;
+      --line: #ecebe626;
+      --card: #ecebe60a;
+      --card-hover: #ecebe614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font: 500 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .sub { margin: 1rem 0 0; color: var(--muted); }
+
+  h2 {
+    margin: 3.25rem 0 1rem;
+    font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  p { margin: 0 0 1rem; }
+
+  .qa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .qa li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+
+  .q { margin: 0 0 0.6rem; font-weight: 600; }
+  .a { margin: 0; color: var(--muted); }
+
+  .contact {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #d1445f;
+    opacity: 0.55;
+  }
+
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: var(--muted); }
+
+  footer {
+    margin-top: auto;
+    padding-top: 4rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+
+  .cta {
+    display: inline-block;
+    margin: 0.5rem 0 0;
+    padding: 0.85rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .cta:hover { background: var(--card-hover); color: var(--fg); }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .points li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+  .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+  .points p { margin: 0; color: var(--muted); }
+</style>
+<link rel="canonical" href="https://mochi-factory.com/apps/photo-tidy-up/">
+</head>
+<body>
+<div class="page">
+
+  <p class="eyebrow">Photo Tidy-Up</p>
+  <h1>Go through your photos one month at a time. Keep what matters, bin the rest.</h1>
+  <p class="sub">iPhone storage full, with photos going back years? Photo Tidy-Up groups your
+  library by month and lets you review it photo by photo. Nothing is deleted until you say so.</p>
+
+  <p class="sub"><strong>Coming soon</strong> to the App Store for iPhone.</p>
+
+  <h2>What it does</h2>
+
+  <ul class="points">
+    <li>
+      <h3>Month by month</h3>
+      <p>Your library is grouped by month, newest first. Each month shows how many photos and
+      videos it holds and about how much space they take.</p>
+    </li>
+    <li>
+      <h3>Keep or bin</h3>
+      <p>Open a month and swipe left to bin an item or right to keep it, or use the buttons.
+      Changed your mind? Undo the last swipe. Your progress is saved for each month.</p>
+    </li>
+    <li>
+      <h3>Nothing is deleted by surprise</h3>
+      <p>Binned items are only marked inside Photo Tidy-Up. Nothing is deleted until you open the
+      bin, look it over, restore anything you want back, and confirm once. Then iOS asks you to
+      confirm too, and the items move to Recently Deleted, where iOS keeps them for 30 days.</p>
+    </li>
+    <li>
+      <h3>See what you freed</h3>
+      <p>A counter shows the space released by the deletes you confirmed: an estimate, worked out
+      from the size of the files themselves.</p>
+    </li>
+    <li>
+      <h3>One fair price</h3>
+      <p>Review everything for free, and delete up to 50 items in total at no cost. One purchase
+      removes the limit for good. No subscription, no ads, no account, no timed trial.</p>
+    </li>
+    <li>
+      <h3>Private by design</h3>
+      <p>Your photos and photo data never leave your iPhone. The app never uploads a photo, and
+      never sends a file name, a location or a date anywhere.</p>
+    </li>
+  </ul>
+
+  <h2>Help</h2>
+  <p>Answers to the common questions are on the <a href="/apps/photo-tidy-up/support/">support page</a>,
+  and what the app does with your data is in the
+  <a href="/apps/photo-tidy-up/privacy/">privacy policy</a>.</p>
+
+  <footer>
+    <p><a href="/">Mochi Factory</a> &nbsp;·&nbsp; <a href="/apps/photo-tidy-up/support/">Support</a>
+    &nbsp;·&nbsp; <a href="/apps/photo-tidy-up/privacy/">Privacy policy</a></p>
+  </footer>
+
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+</body>
+</html>
