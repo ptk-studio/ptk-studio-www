@@ -144,6 +144,14 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
+  .more { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  [hidden] { display: none !important; }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/photo-tidy-up/">
 </head>
@@ -155,7 +163,16 @@
   <p class="sub">iPhone storage full, with photos going back years? Photo Tidy-Up groups your
   library by month and lets you review it photo by photo. Nothing is deleted until you say so.</p>
 
-  <p class="sub"><strong>Coming soon</strong> to the App Store for iPhone.</p>
+  <p class="sub" data-prelaunch="photo-tidy-up"><strong>Coming soon</strong> to the App Store for iPhone.</p>
+  <p><a class="cta" data-store="photo-tidy-up" href="#" hidden>Get it on the App Store &#8599;</a></p>
+
+  <h2>See it</h2>
+
+  <div class="shots">
+    <img src="/apps/photo-tidy-up/img/review.webp" width="600" height="1304" alt="Photo Tidy-Up reviewing one photo at a time, with Bin, Undo and Keep buttons: Keep or bin, one month at a time" loading="lazy">
+    <img src="/apps/photo-tidy-up/img/bin.webp" width="600" height="1304" alt="The Photo Tidy-Up bin, listing items to restore before one Delete button: Nothing is deleted until you confirm" loading="lazy">
+    <img src="/apps/photo-tidy-up/img/months.webp" width="600" height="1304" alt="Photo Tidy-Up months list showing how many photos and how much space each month takes" loading="lazy">
+  </div>
 
   <h2>What it does</h2>
 
@@ -184,12 +201,16 @@
     <li>
       <h3>One fair price</h3>
       <p>Review everything for free, and delete up to 50 items in total at no cost. One purchase
-      removes the limit for good. No subscription, no ads, no account, no timed trial.</p>
+      removes the limit for good: Pro is $4.99 once the app is live. No subscription, no ads, no
+      account, no timed trial.</p>
     </li>
     <li>
       <h3>Private by design</h3>
-      <p>Your photos and photo data never leave your iPhone. The app never uploads a photo, and
-      never sends a file name, a location or a date anywhere.</p>
+      <p>Your photos never leave your iPhone. The app never uploads a photo, and never sends a file
+      name, a location or a date. It does send anonymous usage counts and crash reports through
+      Google Firebase, with a random install ID that isn&rsquo;t linked to your name or email. You
+      can turn both off in Settings &rarr; Privacy. <a href="/apps/photo-tidy-up/privacy/">Full
+      privacy policy</a>.</p>
     </li>
   </ul>
 
@@ -198,12 +219,21 @@
   and what the app does with your data is in the
   <a href="/apps/photo-tidy-up/privacy/">privacy policy</a>.</p>
 
+  <h2>More from Mochi</h2>
+  <ul class="more">
+    <li><a href="/apps/gym/">Mochi Gym</a></li>
+    <li><a href="/apps/list/">Mochi List</a></li>
+    <li><a href="/apps/netprobe/">Mochi NetProbe</a></li>
+    <li><a href="/apps/">All apps</a></li>
+  </ul>
+
   <footer>
     <p>PTK Ventures LLC &nbsp;·&nbsp; <a href="/apps/photo-tidy-up/support/">Support</a>
     &nbsp;·&nbsp; <a href="/apps/photo-tidy-up/privacy/">Privacy policy</a></p>
   </footer>
 
 </div>
+<script src="/assets/store-link.js" defer></script>
 <script src="/assets/ptk-analytics.js" defer></script>
 <script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
 </body>
