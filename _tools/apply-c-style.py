@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Apply the direction C subpage chrome (D77): sub.css link, shared top nav, and a
-shared footer on pages that have none. Idempotent; page content and URLs untouched.
+"""Apply the direction C subpage chrome (D77): sub.css link, shared top nav, and drops the repeated
+"Mochi Factory" eyebrow. Footers and legal text are left as they were. Idempotent; page content and URLs untouched.
 Skips the home page, redirect stubs and non-site files. Run from the repo root."""
 import os, re, sys
+sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {".git", "_tools", "mochi-agent", "node_modules", "assets"}
 CSS = '<link rel="stylesheet" href="/assets/sub.css">'
@@ -15,19 +16,16 @@ TOP = '''<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
 <script src="/assets/sub.js" defer></script>
 <!-- CTOP:END -->
 '''
-FOOT = '''<!-- CFOOT:START -->
-<footer class="cx-footer"><p>Everything we publish is made for entertainment. Nothing on our properties is professional advice &mdash; travel, financial, or otherwise.</p><p><a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> &middot; &copy; 2026 Mochi Factory &middot; <a href="/privacy/">Privacy</a></p></footer>
-<!-- CFOOT:END -->
-'''
 def apply(html):
     if "http-equiv=\"refresh\"" in html or "<body" not in html: return None
     h = re.sub(r"<!-- CTOP:START.*?<!-- CTOP:END -->\n?", "", html, flags=re.S)
-    h = re.sub(r"<!-- CFOOT:START.*?<!-- CFOOT:END -->\n?", "", h, flags=re.S)
+    h = re.sub(r"<!-- CFOOT:START.*?<!-- CFOOT:END -->\n?", "", h, flags=re.S)  # left by an earlier version
     h = h.replace(CSS + "\n", "")
     h = h.replace("</head>", CSS + "\n</head>", 1)
     h = re.sub(r"(<body[^>]*>\n?)", lambda m: m.group(1) + TOP, h, count=1)
-    if "<footer" not in h:
-        h = h.replace("</body>", FOOT + "</body>", 1)
+    # the nav already says "Mochi Factory": drop the old eyebrow that repeats it, keep any parent crumb
+    h = re.sub(r'[ \t]*<p class="eyebrow">(?:<a href="[^"]*">)?Mochi Factory(?:</a>)?</p>\n', "", h)
+    h = re.sub(r'(<p class="eyebrow">)<a href="[^"]*">Mochi Factory</a> (?:<span class="dot">/</span>|&middot;) ', r"\1", h)
     return h
 def main():
     n = 0
