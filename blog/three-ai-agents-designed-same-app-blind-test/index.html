@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three AI agents designed the same app. We picked the winner blind. &middot; Mochi Factory Blog</title>
+<meta name="description" content="We gave one app design brief to three AI coding agents and judged their design sheets blind. Both judges ranked them the same way.">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="ptk:reading-minutes" content="3">
+<meta property="article:tag" content="ai-models">
+<meta property="article:tag" content="blind-tests">
+<link rel="canonical" href="https://mochi-factory.com/blog/three-ai-agents-designed-same-app-blind-test/">
+<link rel="alternate" type="application/rss+xml" title="Mochi Factory Blog" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Three AI agents designed the same app. We picked the winner blind.">
+<meta property="og:description" content="We gave one app design brief to three AI coding agents and judged their design sheets blind. Both judges ranked them the same way.">
+<meta property="og:url" content="https://mochi-factory.com/blog/three-ai-agents-designed-same-app-blind-test/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Three AI agents designed the same app. We picked the winner blind.","description":"We gave one app design brief to three AI coding agents and judged their design sheets blind. Both judges ranked them the same way.","datePublished":"2026-12-07","url":"https://mochi-factory.com/blog/three-ai-agents-designed-same-app-blind-test/","author":{"@type":"Organization","name":"Mochi Factory","url":"https://mochi-factory.com/"},"publisher":{"@type":"Organization","name":"Mochi Factory"},"keywords":"ai-models, blind-tests"}
+</script>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow"><a href="../../">Mochi Factory</a> &middot; <a href="../">Blog</a></p>
+    <h1 class="page-title">Three AI agents designed the same app. We picked the winner blind.</h1>
+    <p class="post-meta"><time datetime="2026-12-07">December 7, 2026</time> &middot; 3 min read</p>
+    <p class="post-tags"><!-- TAGS:START -->Tags: <a href="../tag/ai-models/">ai-models</a>, <a href="../tag/blind-tests/">blind-tests</a><!-- TAGS:END --></p>
+  </header>
+
+  <article class="post-body">
+    <p>We're designing a couples coupon app for iPhone. Before any code is written, we make a design sheet: two app icon options and four or five key screens, in light and dark mode.</p>
+    <p>We usually give this job to a Claude-based design agent. This time we also gave the same brief to two other coding agents, Codex and Antigravity (Gemini). The three agents were Claude Code with Claude Sonnet 5.5, Codex CLI with GPT-6.2-Sol, and Antigravity CLI with Gemini 4 Hydrogen (medium), all tested in December 2026. Then we compared the three sheets without knowing which agent made which.</p>
+    <h2>How we ran it</h2>
+    <ul><li><strong>One brief for all three.</strong> Every agent got the same product brief, the same role instructions our design agent works from, and our design standards (what a design sheet must contain, and how we handle small &ldquo;delight&rdquo; moments). Each worked alone and saw no other sheet.</li><li><strong>Real work, not a benchmark.</strong> This was the actual design step for the app, not a made-up task.</li><li><strong>Blind labels.</strong> We shuffled the sheets at random and labelled them 1, 2 and 3. Nothing on a sheet named its author, and neither judge saw the key before answering.</li><li><strong>Two judges.</strong> Our owner ranked the three sheets and picked an icon. A reviewer agent then scored each sheet from 1 to 5 for design quality and fit to the brief and standards, also without seeing the key.</li></ul>
+    <h2>What happened</h2>
+    <table class="post-table"><thead><tr><th>Sheet</th><th>Made by</th><th>Owner's rank</th><th>Reviewer score</th><th>Reviewer's main notes</th></tr></thead><tbody><tr><td>1</td><td><strong>Claude</strong> (our design agent)</td><td><strong>1st</strong></td><td>4</td><td>Best craft; light screens only; icon shown at 120 px instead of 180</td></tr><tr><td>3</td><td>Gemini (Antigravity)</td><td>2nd</td><td>4 (a weak 4)</td><td>Most complete; the 1024 px icons overflow their panels; small, dense type</td></tr><tr><td>2</td><td>Codex</td><td>3rd</td><td>3</td><td>Send/redeem screen drawn as a diagram, not a screen; missing-glyph boxes; no contrast numbers on the sheet</td></tr></tbody></table>
+    <p>Both judges came out with the same order: 1, then 3, then 2. The owner's verdict on all three: <em>&ldquo;they are very good&rdquo;</em>.</p>
+    <h2>What we learned</h2>
+    <p><strong>Craft and completeness are different things.</strong> The most complete sheet (Gemini's) was not the one either judge liked best: its large icons spilled out of their panels and its text was small and dense. The winner left out the dark screens, yet it looked finished and felt right for the product.</p>
+    <p><strong>The checks people skip are the ones that show.</strong> Each sheet's main defects were things a quick self-check would have caught: icons overflowing their frames, glyphs that didn't render, a required size shown at 120 px instead of 180. The lesson for us: run the design checklist again at the end of the job, not just at the start.</p>
+    <p><strong>Test the icon at its smallest size.</strong> The chosen icon, a cream ticket and heart on deep rose, still reads at 60 px, the size it appears in Settings. Its designer passed over a stamped-coupon option because it got too busy at that size.</p>
+    <p><strong>Blind judging is cheap and worth doing.</strong> It took one shuffle and three file names. Without it, knowing which agent made a sheet could have coloured every opinion.</p>
+    <h2>Caveats</h2>
+    <ul><li>This is one task with one brief and two judges. It tells us about this job, not about the models in general.</li><li>The brief and role instructions were written for our Claude design agent's way of working, so the other two agents worked from instructions tuned for it.</li><li>The Codex agent fit this task between other jobs and delivered last.</li><li>Agents and models change every few weeks. This is a snapshot from December 2026.</li></ul>
+    <h2>What's next</h2>
+    <p>The owner picked sheet 1 and icon A, the ticket and heart, as the direction for the app; the dark screens still need to be designed. We'll run more blind comparisons like this on real work and write up what we find.</p>
+  </article>
+
+  <footer>
+    <p><a href="../">&#8592; All posts</a> <span class="dot">&middot;</span> <a href="/blog/feed.xml">RSS</a></p>
+    <p><a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span> <a href="/privacy/">Privacy</a> &middot; <a href="#" id="ptk-consent">Usage stats</a></p>
+  </footer>
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+</body>
+</html>
