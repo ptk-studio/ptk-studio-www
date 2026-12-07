@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mochi-factory.com/</loc></url>
   <url><loc>https://mochi-factory.com/apps/</loc></url>
+  <url><loc>https://mochi-factory.com/apps/category/decisions/</loc></url>
+  <url><loc>https://mochi-factory.com/apps/category/everyday/</loc></url>
+  <url><loc>https://mochi-factory.com/apps/category/fun/</loc></url>
+  <url><loc>https://mochi-factory.com/apps/category/learn/</loc></url>
+  <url><loc>https://mochi-factory.com/apps/category/media/</loc></url>
+  <url><loc>https://mochi-factory.com/apps/category/productivity/</loc></url>
+  <url><loc>https://mochi-factory.com/apps/category/relationship/</loc></url>
+  <url><loc>https://mochi-factory.com/apps/category/utilities/</loc></url>
   <url><loc>https://mochi-factory.com/apps/college/</loc></url>
   <url><loc>https://mochi-factory.com/apps/college/privacy/</loc></url>
   <url><loc>https://mochi-factory.com/apps/college/support/</loc></url>
