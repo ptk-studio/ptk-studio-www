@@ -7,87 +7,380 @@
 <title>Mochi Factory</title>
 <meta name="description" content="Mochi Factory makes consumer content for entertainment purposes — stories, guides, characters, and the small internet places they live.">
 
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
 <link rel="canonical" href="https://mochi-factory.com/">
 </head>
 
 <body>
-<div class="page">
+<div class="wrap">
 
-  <header>
-    <p class="eyebrow">Mochi Factory</p>
-    <h1 class="intro">
-      We make consumer content for entertainment purposes — stories, guides,
-      characters, and the small internet places they live.
-    </h1>
+  <header class="topbar">
+    <a class="brand" href="#top" id="top">
+      <img class="brand-gear brand-gear-light" src="assets/home/gear-plum.svg" alt="" width="24" height="24">
+      <img class="brand-gear brand-gear-dark" src="assets/home/gear-light.svg" alt="" width="24" height="24">
+      <span>Mochi Factory</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" id="menu-toggle">
+      Menu &#9776;
+    </button>
+    <nav class="nav-links" id="primary-nav" aria-label="Primary">
+      <a href="apps/">Apps</a>
+      <a href="books/">Books</a>
+      <a href="youtube/">YouTube</a>
+      <a href="content/">Content</a>
+    </nav>
   </header>
 
-  <ul class="properties top">
-
-    <li>
-      <a class="card" style="--accent: #2f7d6b" href="content/">
-        <div class="card-head">
-          <h3>Content Properties</h3>
-          <span class="domain">4 &#8594;</span>
+  <section class="panel panel-hero" aria-labelledby="hero-heading">
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-title" id="hero-heading">Little apps, cozy books and big stories. All made for fun.</h1>
+        <p class="hero-lead">
+          We make consumer content for entertainment purposes — stories, guides,
+          characters, and the small internet places they live.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="apps/">Play with the apps</a>
+          <a class="btn btn-outline" href="books/">Books</a>
+          <a class="btn btn-outline" href="youtube/">Watch</a>
         </div>
-        <p class="tagline">Sites and worlds we publish.</p>
-        <p class="blurb">The Trip Now, Otto &amp; Lotti, HoneyStorm, and 1 more.</p>
-      </a>
-    </li>
+        <p class="hero-stats">11 apps &middot; 9 books &middot; 5 channels</p>
+      </div>
 
-    <li>
-      <a class="card" style="--accent: #7b6bd6" href="apps/">
-        <div class="card-head">
-          <h3>App Properties</h3>
-          <span class="domain">11 &#8594;</span>
+      <div class="hero-stage">
+        <img class="hero-gear hero-gear-light" src="assets/home/gear-pale-light.svg" alt="" width="268" height="268">
+        <img class="hero-gear hero-gear-dark" src="assets/home/gear-pale-dark.svg" alt="" width="268" height="268">
+
+        <button class="mochi-btn" type="button" id="mochi-mascot" aria-label="Squish Mochi">
+          <img class="mochi-img" id="mochi-img" src="assets/home/mochi-wave.svg" alt="Mochi mascot waving" width="184" height="184">
+        </button>
+
+        <a class="float-art float-art-1" href="apps/list/" aria-label="Mochi List">
+          <img src="assets/home/icon-mochi-list.svg" alt="" width="62" height="62">
+        </a>
+        <a class="float-art float-art-2" href="https://www.amazon.com/dp/B0HRRF1TXY" target="_blank" rel="noopener noreferrer" aria-label="Word Wiz Word Search">
+          <img src="assets/home/cover-word.svg" alt="" width="64" height="85">
+        </a>
+        <a class="float-art float-art-3" href="https://www.youtube.com/@HoneyStormQuiz/shorts" target="_blank" rel="noopener noreferrer" aria-label="HoneyStorm Quiz">
+          <img src="assets/home/thumb-quiz.svg" alt="" width="94" height="53">
+        </a>
+        <a class="float-art float-art-4" href="apps/college/" aria-label="Mochi College">
+          <img src="assets/home/icon-mochi-college.svg" alt="" width="62" height="62">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel panel-apps" aria-labelledby="apps-heading">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title" id="apps-heading">App Properties</h2>
+        <p class="sec-sub">Small apps that keep their data inside: no account, no network needed.</p>
+      </div>
+      <a class="see-all" href="apps/">See all 11 &#8594;</a>
+    </div>
+
+    <div class="featured-grid">
+      <a class="feat-card" href="apps/list/">
+        <img class="feat-art-app" src="assets/home/icon-mochi-list.svg" alt="" width="72" height="72">
+        <div class="feat-body">
+          <div class="feat-title-row">
+            <h3 class="feat-title">Mochi List</h3>
+          </div>
+          <p class="feat-desc">One list, five ways to play it: checklist, spin wheel, randomizer, flash cards, browser.</p>
+          <span class="feat-cta">Open &#8594;</span>
         </div>
-        <p class="tagline">iOS apps, most of them offline and account-free.</p>
-        <p class="blurb">Mochi List, Worldly, Mochi College, and 8 more.</p>
       </a>
-    </li>
 
-    <li>
-      <a class="card" style="--accent: #e8a317" href="books/">
-        <div class="card-head">
-          <h3>Books</h3>
-          <span class="domain">9 &#8594;</span>
+      <a class="feat-card" href="apps/college/">
+        <img class="feat-art-app" src="assets/home/icon-mochi-college.svg" alt="" width="72" height="72">
+        <div class="feat-body">
+          <div class="feat-title-row">
+            <h3 class="feat-title">Mochi College</h3>
+          </div>
+          <p class="feat-desc">US colleges, offline: costs, admission rates, majors and what graduates earn.</p>
+          <span class="feat-cta">Open &#8594;</span>
         </div>
-        <p class="tagline">Puzzle books, coloring books and notebooks on Amazon.</p>
-        <p class="blurb">Word Wiz Large-Print Word Search, Mom's Best Word Search, and 7 more.</p>
       </a>
-    </li>
+    </div>
 
-    <li>
-      <a class="card" style="--accent: #c2683f" href="youtube/">
-        <div class="card-head">
-          <h3>YouTube Channels</h3>
-          <span class="domain">5 &#8594;</span>
+    <p class="cat-kicker">Browse by category</p>
+    <div class="cat-grid cat-grid-4">
+      <a class="cat-tile" href="apps/category/learn/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></span>
+          <span class="cat-name">Learn</span>
+        </span>
+        <span class="cat-count">3</span>
+      </a>
+      <a class="cat-tile" href="apps/category/decisions/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 7h12M6 7l-3 6h6zM18 7l-3 6h6z"/></svg></span>
+          <span class="cat-name">Decisions</span>
+        </span>
+        <span class="cat-count">3</span>
+      </a>
+      <a class="cat-tile" href="apps/category/relationship/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 017-2.500A4 4 0 0119 10c0 5.500-7 10-7 10z"/></svg></span>
+          <span class="cat-name">Relationship</span>
+        </span>
+        <span class="cat-count">2</span>
+      </a>
+      <a class="cat-tile" href="apps/category/media/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.500"/><path d="M5 17l5-4 3 2 3-3 3 3"/></svg></span>
+          <span class="cat-name">Photo &amp; Video</span>
+        </span>
+        <span class="cat-count">3</span>
+      </a>
+      <a class="cat-tile" href="apps/category/everyday/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600L7 7M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/></svg></span>
+          <span class="cat-name">Everyday</span>
+        </span>
+        <span class="cat-count">3</span>
+      </a>
+      <a class="cat-tile" href="apps/category/utilities/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3.200"/></svg></span>
+          <span class="cat-name">Utilities</span>
+        </span>
+        <span class="cat-count">1</span>
+      </a>
+      <a class="cat-tile" href="apps/category/productivity/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.500 4.500L19 7"/></svg></span>
+          <span class="cat-name">Productivity</span>
+        </span>
+        <span class="cat-count">1</span>
+      </a>
+      <a class="cat-tile" href="apps/category/fun/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.400 5 5.600.8-4 3.900 1 5.500-5-2.700-5 2.700 1-5.500-4-3.900 5.600-.8z"/></svg></span>
+          <span class="cat-name">Fun</span>
+        </span>
+        <span class="cat-count">1</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel panel-books" aria-labelledby="books-heading">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title" id="books-heading">Books</h2>
+        <p class="sec-sub">Puzzle books, coloring books and notebooks, printed on demand and sold on Amazon.</p>
+      </div>
+      <a class="see-all" href="books/">See all 9 &#8594;</a>
+    </div>
+
+    <div class="featured-grid">
+      <a class="feat-card" href="https://www.amazon.com/dp/B0HTX688YK" target="_blank" rel="noopener noreferrer">
+        <img class="feat-art-book" src="assets/home/cover-love.svg" alt="" width="64" height="85">
+        <div class="feat-body">
+          <div class="feat-title-row">
+            <h3 class="feat-title">Love Coupons for Two</h3>
+            <span class="new-badge">NEW</span>
+          </div>
+          <p class="feat-desc">50 little ways to spoil each other, plus blank coupons to make your own.</p>
+          <span class="feat-cta">See on Amazon &#8594;</span>
         </div>
-        <p class="tagline">Where the stories move.</p>
-        <p class="blurb">Otto &amp; Lotti, HoneyStorm Quiz, The Trip Now, and 2 more.</p>
       </a>
-    </li>
 
-  </ul>
+      <a class="feat-card" href="https://www.amazon.com/dp/B0HRRF1TXY" target="_blank" rel="noopener noreferrer">
+        <img class="feat-art-book" src="assets/home/cover-word.svg" alt="" width="64" height="85">
+        <div class="feat-body">
+          <div class="feat-title-row">
+            <h3 class="feat-title">Word Wiz Jumbo Large-Print Word Search</h3>
+            <span class="new-badge">NEW</span>
+          </div>
+          <p class="feat-desc">Cozy Home &amp; Garden: 100 big-letter puzzles, one per page.</p>
+          <span class="feat-cta">See on Amazon &#8594;</span>
+        </div>
+      </a>
+    </div>
 
-  <footer>
+    <p class="cat-kicker">Browse by category</p>
+    <div class="cat-grid cat-grid-3">
+      <a class="cat-tile" href="books/category/fun/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.400 5 5.600.8-4 3.900 1 5.500-5-2.700-5 2.700 1-5.500-4-3.900 5.600-.8z"/></svg></span>
+          <span class="cat-name">Fun</span>
+        </span>
+        <span class="cat-count">3</span>
+      </a>
+      <a class="cat-tile" href="books/category/relationship/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.500-7-10a4 4 0 017-2.500A4 4 0 0119 10c0 5.500-7 10-7 10z"/></svg></span>
+          <span class="cat-name">Relationship</span>
+        </span>
+        <span class="cat-count">4</span>
+      </a>
+      <a class="cat-tile" href="books/category/notebooks/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 9h6M9 13h6"/></svg></span>
+          <span class="cat-name">Notebooks</span>
+        </span>
+        <span class="cat-count">5</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel panel-youtube" aria-labelledby="yt-heading">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title" id="yt-heading">YouTube Channels</h2>
+        <p class="sec-sub">The same worlds in video and music: shorts, quizzes, food history and songs.</p>
+      </div>
+      <a class="see-all" href="youtube/">See all 5 &#8594;</a>
+    </div>
+
+    <div class="featured-grid">
+      <a class="feat-card" href="https://www.youtube.com/@HoneyStormQuiz/shorts" target="_blank" rel="noopener noreferrer">
+        <img class="feat-art-yt" src="assets/home/thumb-quiz.svg" alt="" width="108" height="61">
+        <div class="feat-body">
+          <div class="feat-title-row">
+            <h3 class="feat-title">HoneyStorm Quiz</h3>
+          </div>
+          <p class="feat-desc">Quick quizzes, one Short at a time.</p>
+          <span class="feat-cta">@HoneyStormQuiz &#8594;</span>
+        </div>
+      </a>
+
+      <a class="feat-card" href="https://www.youtube.com/@dish-dig" target="_blank" rel="noopener noreferrer">
+        <img class="feat-art-yt" src="assets/home/thumb-dish.svg" alt="" width="108" height="61">
+        <div class="feat-body">
+          <div class="feat-title-row">
+            <h3 class="feat-title">Dish Dig</h3>
+          </div>
+          <p class="feat-desc">Every meal has a backstory.</p>
+          <span class="feat-cta">@dish-dig &#8594;</span>
+        </div>
+      </a>
+    </div>
+
+    <p class="cat-kicker">Browse by category</p>
+    <div class="cat-grid cat-grid-3">
+      <a class="cat-tile" href="youtube/category/fun/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l2.400 5 5.600.8-4 3.900 1 5.500-5-2.700-5 2.700 1-5.500-4-3.900 5.600-.8z"/></svg></span>
+          <span class="cat-name">Fun</span>
+        </span>
+        <span class="cat-count">2</span>
+      </a>
+      <a class="cat-tile" href="youtube/category/learn/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></span>
+          <span class="cat-name">Learn</span>
+        </span>
+        <span class="cat-count">3</span>
+      </a>
+      <a class="cat-tile" href="youtube/category/music/">
+        <span class="cat-left">
+          <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l9-2v12"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="16" r="2"/></svg></span>
+          <span class="cat-name">Music</span>
+        </span>
+        <span class="cat-count">2</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="panel panel-content" aria-labelledby="content-heading">
+    <div class="sec-head">
+      <h2 class="sec-title" id="content-heading">Content properties</h2>
+      <a class="see-all see-all-outline" href="content/">See all 4</a>
+    </div>
+
+    <div class="content-grid">
+      <a class="content-pill" href="https://thetripnow.com/" target="_blank" rel="noopener noreferrer">
+        <span class="content-dot" style="background:#2f7d6b" aria-hidden="true"></span>
+        <span>
+          <span class="content-name">The Trip Now</span>
+          <span class="content-domain">thetripnow.com</span>
+        </span>
+      </a>
+      <a class="content-pill" href="https://otto-lotti.com/" target="_blank" rel="noopener noreferrer">
+        <span class="content-dot" style="background:#c2683f" aria-hidden="true"></span>
+        <span>
+          <span class="content-name">Otto &amp; Lotti</span>
+          <span class="content-domain">otto-lotti.com</span>
+        </span>
+      </a>
+      <a class="content-pill" href="https://honeystorm.com" target="_blank" rel="noopener noreferrer">
+        <span class="content-dot" style="background:#e8a317" aria-hidden="true"></span>
+        <span>
+          <span class="content-name">HoneyStorm</span>
+          <span class="content-domain">honeystorm.com</span>
+        </span>
+      </a>
+      <a class="content-pill" href="https://all-printable.com/" target="_blank" rel="noopener noreferrer">
+        <span class="content-dot" style="background:#7b6bd6" aria-hidden="true"></span>
+        <span>
+          <span class="content-name">All Printable</span>
+          <span class="content-domain">all-printable.com</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-mochi" aria-hidden="true">
+      <img src="assets/home/mochi-idle.svg" alt="" width="40" height="40">
+      <span>z z z</span>
+    </div>
     <p>
       Everything we publish is made for entertainment. Nothing on our properties
       is professional advice — travel, financial, or otherwise.
     </p>
-    <p>
+    <p class="footer-links">
       <a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a>
-      <span class="dot">·</span>
+      <span class="dot">&middot;</span>
       <span>&copy; 2026 Mochi Factory</span>
-      <span class="dot">·</span>
+      <span class="dot">&middot;</span>
       <!-- BLOGLINK:START (added by _tools/build-blog.py once a post exists) --><a href="/blog/">Blog</a>
-      <span class="dot">·</span>
+      <span class="dot">&middot;</span>
       <!-- BLOGLINK:END -->
-      <a href="/privacy/">Privacy</a> · <a href="#" id="ptk-consent">Usage stats</a>
+      <a href="/privacy/">Privacy</a>
+      <span class="dot">&middot;</span>
+      <a href="#" id="ptk-consent">Usage stats</a>
     </p>
   </footer>
 
 </div>
+
+<script>
+(function () {
+  var btn = document.getElementById('menu-toggle');
+  var nav = document.getElementById('primary-nav');
+  if (btn && nav) {
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  var mas = document.getElementById('mochi-mascot');
+  var img = document.getElementById('mochi-img');
+  if (mas && img) {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var poses = [
+      'assets/home/mochi-squash.svg',
+      'assets/home/mochi-stretch.svg',
+      'assets/home/mochi-idle.svg',
+      'assets/home/mochi-wave.svg'
+    ];
+    var step = 0;
+    mas.addEventListener('click', function () {
+      step = (step + 1) % poses.length;
+      img.src = poses[step];
+      if (!reduce) {
+        mas.classList.add('is-squishing');
+        setTimeout(function () { mas.classList.remove('is-squishing'); }, 220);
+      }
+    });
+  }
+})();
+</script>
 <script src="/assets/ptk-analytics.js" defer></script>
 <script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
 </body>
