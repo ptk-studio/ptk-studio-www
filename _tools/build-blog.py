@@ -189,4 +189,7 @@ if __name__ == "__main__":
     ps = posts()
     build_post_tags(ps); used = build_tag_pages(ps)
     build_index(ps); build_home_link(ps); build_feed(ps); build_sitemap(ps, used)
+    import importlib.util  # re-apply the shared C chrome (D77) to the pages rebuilt above
+    spec = importlib.util.spec_from_file_location("apply_c_style", os.path.join(os.path.dirname(os.path.abspath(__file__)), "apply-c-style.py"))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); mod.main()
     print(f"{len(ps)} posts, {len(used)} tag pages; blog/index.html, blog/feed.xml and sitemap.xml rebuilt")
