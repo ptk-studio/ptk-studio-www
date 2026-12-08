@@ -35,8 +35,11 @@
     return text + "…";
   }
 
+  // The list the running spin was started with: edits (or a resize) mid-spin must not change what is drawn.
+  var spinList = null;
+
   function draw() {
-    var list = items();
+    var list = spinList || items();
     var r = size / 2, n = list.length;
     ctx.clearRect(0, 0, size, size);
     ctx.save();
@@ -61,7 +64,7 @@
       ctx.rotate(a0 + step / 2);
       ctx.textAlign = "right";
       ctx.fillStyle = "#16150f";
-      ctx.fillText(fit(list[i], r * 0.62), r - 14, 0);
+      ctx.fillText(fit(list[i], r * 0.58), r - 26, 0);
       ctx.restore();
     }
     ctx.restore();
@@ -75,7 +78,10 @@
 
   function finish(list, winner) {
     spinning = false;
+    spinList = null;
+    area.readOnly = false;
     spinBtn.disabled = false;
+    draw();
     result.textContent = list[winner];
   }
 
@@ -92,7 +98,7 @@
     // land anywhere inside the winning slice, not always on its centre
     delta += (Math.random() - 0.5) * step * 0.7;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    spinning = true; spinBtn.disabled = true; result.textContent = "";
+    spinning = true; spinList = list; area.readOnly = true; spinBtn.disabled = true; result.textContent = "";
     var start = angle, t0 = null, dur = 4200;
     if (reduce) { angle = start + delta; draw(); finish(list, winner); return; }
     function frame(ts) {
