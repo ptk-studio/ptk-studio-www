@@ -131,13 +131,15 @@
 
   <p class="eyebrow">Mochi Kinling</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 23 August 2026</p>
+  <p class="updated">Last updated 8 December 2026</p>
 
   <div class="lede">
     <p><strong>The short version.</strong> Your photographs, your Kinlings, their passports
-    and your notes all stay on your phone. There is no account, we never see any of it, and
-    the app sends nothing to us — not even anonymous usage data. Your photographs are never
-    used to train anything.</p>
+    and your notes all stay on your phone. There is no account and we never see any of it.
+    The app sends anonymous usage counts and crash reports through Google's Firebase, so we
+    can see which parts get used and fix what breaks; this page says exactly what those are,
+    and none of it is your photographs, names or notes. Your photographs are never used to
+    train anything.</p>
   </div>
 
   <h2>Who we are</h2>
@@ -157,11 +159,23 @@
   <p>We have no copy of any of it and we cannot read it. Deleting the app deletes it.</p>
 
   <h2>What we collect</h2>
-  <p>Nothing. There is no analytics provider, no crash reporter, no advertising SDK, and no
-  server of ours for the app to talk to. The app works with the network switched off, and in
-  ordinary use it never opens a connection at all.</p>
-  <p>This is unusual enough to be worth stating plainly rather than burying: we do not know
-  how many Kinlings you have made, what you photographed, or whether you opened the app today.</p>
+  <p>Anonymous usage counts and crash reports, through two Google services, and nothing that
+  names you or your photos:</p>
+  <ul>
+    <li><strong>Firebase Analytics</strong> — counts of what happens in the app:
+    that onboarding was finished; that care was given, a life stage was reached, a trick was
+    learned, a memory was added, or a Kinling was moved; that a passport card was shared (with
+    how many items were left out), a Kinling transfer was offered, or a Kinling was deleted. Along with
+    these, Firebase records the device model, iOS version, app version and the country your
+    connection appears to come from, and assigns a random identifier to the installation, not
+    to you.</li>
+    <li><strong>Firebase Crashlytics</strong> — if the app crashes, a report of where in the
+    code it failed, with the device model, iOS version and app version, so we can fix it.</li>
+  </ul>
+  <p>None of it contains a photograph, a Kinling's name, a note, a place, or anything you
+  type: the events are counts and fixed labels. We have no server of ours for the
+  app to talk to, and the app works with the network switched off. We do not know what you
+  photographed or what you named anything.</p>
 
   <h2>What we never collect</h2>
   <ul>
@@ -203,7 +217,10 @@
   send it. Anything you have not explicitly marked as shareable stays behind.</p>
 
   <h2>Who else touches it</h2>
-  <p>Nobody. There are no third-party services in the app.</p>
+  <p><strong>Google</strong> (Firebase Analytics and Crashlytics) receives the usage counts
+  and crash reports described above, as our service provider, under its own terms. No data of
+  yours is sold or shared with anyone else. <strong>Apple</strong> knows you downloaded the
+  app, as it does for every app.</p>
 
   <h2>Children</h2>
   <p>Mochi Kinling is not directed at children under 13, and we do not knowingly collect
