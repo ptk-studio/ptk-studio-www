@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin the Wheel: Free Online Random Picker</title>
+<meta name="description" content="Spin the wheel with your own options, free in your browser. Make and save wheels in Mochi List for iPhone.">
+<link rel="canonical" href="https://mochi-factory.com/tools/spin-the-wheel/">
+<meta property="og:title" content="Spin the Wheel: Free Online Random Picker">
+<meta property="og:description" content="Spin the wheel with your own options, free in your browser. Make and save wheels in Mochi List for iPhone.">
+<meta property="og:url" content="https://mochi-factory.com/tools/spin-the-wheel/">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/assets/sub.css">
+<style>
+  :root { --bg:#fbfaf8; --fg:#16150f; --muted:#16150f99; --faint:#16150f5c; --line:#16150f1f; --card:#16150f08; --card-hover:#16150f12; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0e0e0d; --fg:#ecebe6; --muted:#ecebe6a6; --faint:#ecebe666; --line:#ecebe626; --card:#ecebe60a; --card-hover:#ecebe614; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; line-height:1.5; }
+  .page { max-width:46rem; margin:0 auto; padding:5rem 1.5rem 4rem; display:flex; flex-direction:column; min-height:100vh; }
+  h1 { margin:0; font-size:clamp(1.5rem,4.2vw,2.1rem); line-height:1.25; letter-spacing:-0.015em; text-wrap:balance; }
+  .sub { margin:1rem 0 0; color:var(--muted); }
+  h2 { margin:3rem 0 1rem; font:500 0.7rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:0.2em; text-transform:uppercase; color:var(--faint); }
+  p { margin:0 0 1rem; }
+  a { color:inherit; text-underline-offset:0.2em; }
+  .tool { margin-top:2rem; display:grid; gap:1.5rem; grid-template-columns:minmax(0,1fr); }
+  @media (min-width: 40rem) { .tool { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; } }
+  .wheel-wrap { position:relative; width:100%; max-width:22rem; aspect-ratio:1; margin:0 auto; }
+  #wheel { width:100%; height:100%; display:block; }
+  .pointer { position:absolute; top:-0.15rem; left:50%; transform:translateX(-50%); width:0; height:0; border-left:0.7rem solid transparent; border-right:0.7rem solid transparent; border-top:1.2rem solid var(--fg); filter:drop-shadow(0 1px 1px #0003); }
+  label { display:block; margin:0 0 0.5rem; font-weight:600; }
+  textarea { width:100%; min-height:11rem; padding:0.8rem 0.9rem; border:1px solid var(--line); border-radius:0.75rem; background:var(--card); color:inherit; font:inherit; resize:vertical; }
+  .hint { margin:0.4rem 0 0; font-size:0.85rem; color:var(--faint); }
+  .btn { display:inline-block; margin-top:1rem; padding:0.85rem 1.4rem; border:1px solid var(--line); border-radius:0.75rem; background:var(--card); color:inherit; font:inherit; font-weight:600; text-decoration:none; cursor:pointer; }
+  .btn:hover:not(:disabled) { background:var(--card-hover); }
+  .btn:focus-visible, textarea:focus-visible { outline:2px solid #df7739; outline-offset:2px; }
+  .btn:disabled { opacity:0.55; cursor:default; }
+  .result { margin:1rem 0 0; min-height:2.2rem; font-size:1.3rem; font-weight:700; overflow-wrap:anywhere; }
+  .uses { list-style:none; margin:0; padding:0; display:grid; gap:1rem; }
+  .uses li { padding:1.25rem 1.5rem; border:1px solid var(--line); border-radius:0.75rem; background:var(--card); color:var(--muted); }
+  footer { margin-top:auto; padding-top:4rem; font-size:0.85rem; color:var(--faint); }
+</style>
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+  <h1>Spin the Wheel: Free Online Random Picker</h1>
+  <p class="sub">Type your options, spin, get one answer. No sign-up.</p>
+
+  <div class="tool">
+    <div class="wheel-wrap">
+      <canvas id="wheel" width="352" height="352" role="img" aria-label="Wheel with your options"></canvas>
+      <span class="pointer" aria-hidden="true"></span>
+    </div>
+    <div>
+      <label for="options">Your options (one per line)</label>
+      <textarea id="options" spellcheck="false">Pizza
+Tacos
+Sushi
+Salad
+Burgers
+Pasta</textarea>
+      <p class="hint" id="hint">Up to 30 options. Nothing you type leaves this page.</p>
+      <button class="btn" id="spin" type="button">Spin</button>
+      <p class="result" id="result" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <h2>Ideas</h2>
+  <ul class="uses">
+    <li><strong>What to eat.</strong> Put in the places or dishes you can’t choose between and let the wheel decide.</li>
+    <li><strong>Who goes first.</strong> Type the names and spin for the turn order.</li>
+    <li><strong>Chores.</strong> List the jobs, spin, and nobody argues about who got which.</li>
+  </ul>
+
+  <h2>Keep your wheels</h2>
+  <p>Make your own wheel in the app: one list in Mochi List can be a checklist, a spin wheel or flash cards.</p>
+  <p><a class="btn" id="cta" data-product="list" href="https://apps.apple.com/app/id6762054793?ct=mf-www-lister&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=lister-2026-12&amp;utm_content=web-wheel">Get Mochi List (free)</a></p>
+
+  <footer>
+    <p><a href="/">Mochi Factory</a></p>
+  </footer>
+</div>
+<script src="/tools/spin-the-wheel/wheel.js" defer></script>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+</body>
+</html>
