@@ -6,7 +6,8 @@
      fetched.
    - The choice is remembered in localStorage and can be changed from any
      element with id="ptk-consent" (a footer link).
-   - One page_view per page load (GA4's default for gtag 'config').
+   - One page_view per page load (GA4's default for gtag 'config'), with app_id
+     on /apps/<slug>/ pages. Also store_link_click and scroll_depth events.
 
    The measurement ID is a public identifier, not a secret.
    ptk-studio#129 (Baseline: analytics). */
@@ -22,6 +23,44 @@
   }
   function granted() { return !refused() && stored() === 'yes'; }
 
+  /* /apps/<slug>/... -> "<slug>"; empty elsewhere. Sent as app_id. */
+  function appSlug() {
+    var m = location.pathname.match(/^\/apps\/([^\/]+)\//);
+    return m && m[1] !== 'category' ? m[1] : '';
+  }
+
+  /* Events (only run after consent, so nothing here fires without it):
+     store_link_click {app_id, store, placement}: any link to the App Store.
+     scroll_depth {app_id, percent}: first time 25/50/75/90 is passed.
+     No personal data; only the page's app slug and the link position. */
+  function track(slug) {
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="apps.apple.com"]');
+      if (!a) return;
+      var u = a.href.match(/[?&]utm_content=([^&]+)/);
+      window.gtag('event', 'store_link_click', {
+        app_id: slug || 'none',
+        store: 'app_store',
+        placement: a.getAttribute('data-placement') || (u ? u[1] : 'link'),
+        transport_type: 'beacon'
+      });
+    }, true);
+    var marks = [25, 50, 75, 90], seen = {};
+    function onScroll() {
+      var d = document.documentElement;
+      var room = d.scrollHeight - window.innerHeight;
+      if (room <= 0) return;
+      var pct = (window.scrollY / room) * 100;
+      marks.forEach(function (m) {
+        if (pct >= m && !seen[m]) {
+          seen[m] = 1;
+          window.gtag('event', 'scroll_depth', { app_id: slug || 'none', percent: m });
+        }
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
   var loaded = false;
   function load() {
     if (loaded) return;
@@ -29,7 +68,11 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', MEASUREMENT_ID);
+    var cfg = {};
+    var slug = appSlug();
+    if (slug) cfg.app_id = slug;
+    window.gtag('config', MEASUREMENT_ID, cfg);
+    track(slug);
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;
