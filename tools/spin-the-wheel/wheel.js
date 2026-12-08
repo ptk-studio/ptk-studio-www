@@ -64,7 +64,7 @@
       ctx.rotate(a0 + step / 2);
       ctx.textAlign = "right";
       ctx.fillStyle = "#16150f";
-      ctx.fillText(fit(list[i], r * 0.58), r - 26, 0);
+      ctx.fillText(fit(list[i], r * 0.54), r - 36, 0);
       ctx.restore();
     }
     ctx.restore();
