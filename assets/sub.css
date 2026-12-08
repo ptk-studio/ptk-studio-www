@@ -241,3 +241,10 @@ footer a { text-decoration: underline; text-underline-offset: 0.2em; }
 .card::before { display: none; }
 .domain, .tags li, .elsewhere, .section-label, .soon { font-family: inherit; letter-spacing: 0.02em; text-transform: none; }
 .section-label { font-weight: 800; color: var(--muted); }
+
+/* App pages: app icon and Apple's official App Store badge (#31 PVTI_lADOD779R84BucY2zhPjNVg).
+   Badge is Apple's SVG unedited; clear space is 1/4 of the badge height (13px of 50px) on every side. */
+.app-icon { display: block; width: 96px; height: 96px; margin: 0 0 16px; border-radius: 22.37%; }
+.store-badge { display: inline-block; margin: 13px 0; padding: 0; line-height: 0; }
+.store-badge[hidden] { display: none; }
+.store-badge img { display: block; width: 150px; height: 50px; }
