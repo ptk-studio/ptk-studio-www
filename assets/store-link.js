@@ -10,6 +10,8 @@
   var APP_IDS = {
     'hanzi-echo': '',             // <- set the App Store id here on launch day
     'photo-tidy-up': '',          // <- set the App Store id here on launch day
+    'love-coupons': '',           // <- set the App Store id here on launch day
+    'passport-photo': '',         // <- set the App Store id here on launch day
     'gym': '6806344752'
   };
   var CAMPAIGN = { pt: '', ct: '', mt: '' };   // provider token, campaign, media type
