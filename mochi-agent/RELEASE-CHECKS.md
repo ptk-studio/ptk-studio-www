@@ -17,3 +17,4 @@ profile, no cookies, a phone-size window.
 | FV5 | Forms and the Feedback button | open and validate; **never submit against production** (a test submit only on local or staging) |
 | FV6 | Redirects and old URLs | every URL that must keep working answers (e.g. `_tools/check-redirects.py` where it exists) |
 | FV7 | The scorecard line | `First visit on a fresh profile: PASS (evidence)` |
+| FV8 | New pages and tools are reachable | each new URL is in the menu or an index page (home in at most 2 clicks), in `sitemap.xml`, and linked from a related page; the PR shows the click path `home → … → page` (standard: `standards/eng/web/discoverable-pages.md`, #35 PVTI_lADOD779R84BullKzhPlEL4) |
