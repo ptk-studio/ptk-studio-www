@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Hanzi Echo</title>
+<meta name="description" content="How Hanzi Echo handles your data: no account, no tracking. The microphone only measures loudness and nothing is recorded or sent.">
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --fg: #16150f;
+    --muted: #16150f99;
+    --faint: #16150f5c;
+    --line: #16150f1f;
+    --card: #16150f08;
+    --card-hover: #16150f12;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0d;
+      --fg: #ecebe6;
+      --muted: #ecebe6a6;
+      --faint: #ecebe666;
+      --line: #ecebe626;
+      --card: #ecebe60a;
+      --card-hover: #ecebe614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font: 500 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .sub { margin: 1rem 0 0; color: var(--muted); }
+
+  h2 {
+    margin: 3.25rem 0 1rem;
+    font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  p { margin: 0 0 1rem; }
+
+  .qa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .qa li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+
+  .q { margin: 0 0 0.6rem; font-weight: 600; }
+  .a { margin: 0; color: var(--muted); }
+
+  .contact {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #d1445f;
+    opacity: 0.55;
+  }
+
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: var(--muted); }
+
+  footer {
+    margin-top: auto;
+    padding-top: 4rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+
+  .updated { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--faint); }
+  .lede {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+  .lede p { margin: 0; }
+  ul:not(.qa) { margin: 0 0 1rem; padding-left: 1.15rem; color: var(--muted); }
+  ul:not(.qa) li { margin-bottom: 0.5rem; }
+</style>
+<link rel="canonical" href="https://mochi-factory.com/apps/hanzi-echo/privacy/">
+<link rel="stylesheet" href="/assets/sub.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+
+  <p class="eyebrow">Hanzi Echo</p>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated December 9, 2026</p>
+
+  <div class="lede">
+  <p>Hanzi Echo is an iPhone app made by PTK Ventures LLC. This policy explains what the app does with your information. In short: there is no account, nothing you say is recorded, and the only data the app sends is basic usage and crash data that you can turn off.</p>
+  </div>
+
+  <h2>The microphone</h2>
+  <p>Hanzi Echo asks for microphone access so it can show how loud you are while you say a character. The app only measures the live sound level. The sound is not recorded, saved or sent anywhere, and the app does not turn your speech into text. You can turn microphone access off at any time in iOS Settings.</p>
+
+  <h2>Audio you hear</h2>
+  <p>The Mandarin pronunciation you hear is spoken by the speech voice built into iOS, on your iPhone. It works offline, and the app does not send the characters you look at to a speech service.</p>
+
+  <h2>No account, and what stays on your iPhone</h2>
+  <p>You don’t create an account and you don’t sign in. The characters and lessons are bundled inside the app. The app keeps a few settings on your iPhone only: your volume setting, whether to show your practice streak, and whether usage and crash data is on. These are not sent to us.</p>
+
+  <h2>What we do collect</h2>
+  <p>To see which features are used and to fix problems, the app sends a small amount of data that contains no sound and no personal details:</p>
+  <ul>
+    <li><strong>Usage data:</strong> in-app events such as opening the app, viewing a character (with its level) and playing a character’s audio (with its level). Collected with Google Firebase Analytics.</li>
+    <li><strong>A random app instance ID:</strong> Firebase gives each install of the app a random ID so events can be counted. It is not your Apple ID or the advertising identifier, it isn’t linked to your name or email, and it is never used for ads or tracking.</li>
+    <li><strong>Crash data:</strong> technical details when the app crashes, such as the device model, the iOS version and where in the app it happened. Collected with Google Firebase Crashlytics.</li>
+    <li><strong>Email you send us:</strong> if you choose “Email support” in the app or write to the address below, we receive your message and your email address, and use them only to reply to you.</li>
+  </ul>
+  <p>Usage and crash data is on by default. You can turn it off at any time in the app under Settings with “Share analytics &amp; crash reports”.</p>
+  <p>We don’t use this data to track you across apps or websites, we don’t show ads, and we don’t sell or share it for advertising. The app doesn’t use the advertising identifier.</p>
+
+  <h2>Children</h2>
+  <p>Hanzi Echo is not directed at children under 13, and we don’t knowingly collect information from them.</p>
+
+  <h2>Your choices</h2>
+  <p>You can turn off the microphone in iOS Settings, and turn off usage and crash data in the app’s Settings. To ask about your data, or to ask us to delete an email you sent, email <a href="mailto:support@ptkventures.com">support@ptkventures.com</a>.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we’ll update the date above and the page.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:support@ptkventures.com">support@ptkventures.com</a></p>
+
+  <footer>
+    <p>PTK Ventures LLC &nbsp;·&nbsp; <a href="/apps/hanzi-echo/support/">Support</a>
+    &nbsp;·&nbsp; <a href="/apps/hanzi-echo/privacy/">Privacy policy</a></p>
+  </footer>
+
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+</body>
+</html>

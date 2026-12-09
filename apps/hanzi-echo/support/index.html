@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Hanzi Echo</title>
+<meta name="description" content="Help with Hanzi Echo: hearing and saying Chinese characters, the microphone, sound, settings and reaching a real person for support.">
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --fg: #16150f;
+    --muted: #16150f99;
+    --faint: #16150f5c;
+    --line: #16150f1f;
+    --card: #16150f08;
+    --card-hover: #16150f12;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0d;
+      --fg: #ecebe6;
+      --muted: #ecebe6a6;
+      --faint: #ecebe666;
+      --line: #ecebe626;
+      --card: #ecebe60a;
+      --card-hover: #ecebe614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font: 500 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .sub { margin: 1rem 0 0; color: var(--muted); }
+
+  h2 {
+    margin: 3.25rem 0 1rem;
+    font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  p { margin: 0 0 1rem; }
+
+  .qa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .qa li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+
+  .q { margin: 0 0 0.6rem; font-weight: 600; }
+  .a { margin: 0; color: var(--muted); }
+
+  .contact {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #d1445f;
+    opacity: 0.55;
+  }
+
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: var(--muted); }
+
+  footer {
+    margin-top: auto;
+    padding-top: 4rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+</style>
+<link rel="canonical" href="https://mochi-factory.com/apps/hanzi-echo/support/">
+<link rel="stylesheet" href="/assets/sub.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+
+  <p class="eyebrow">Hanzi Echo</p>
+  <h1>Support</h1>
+  <p class="sub">Hanzi Echo helps you hear and say Chinese characters. If something isn't
+  behaving, start here, and if the answer isn't below, write to us.</p>
+
+  <h2>Common questions</h2>
+
+  <ul class="qa">
+    <li>
+      <p class="q">Why does the app ask for the microphone?</p>
+      <p class="a">So it can show how loud you are while you say a character. The sound is not recorded, saved or sent anywhere.</p>
+    </li>
+    <li>
+      <p class="q">The level meter doesn't move.</p>
+      <p class="a">Check that microphone access is on in iOS <strong>Settings → Privacy &amp; Security → Microphone → Hanzi Echo</strong>, and that nothing is covering the microphone.</p>
+    </li>
+    <li>
+      <p class="q">I can't hear the character.</p>
+      <p class="a">Turn up the volume in the app and on your iPhone, and check the silent switch and that no other app is holding the audio. The pronunciation is spoken by the Mandarin voice built into iOS.</p>
+    </li>
+    <li>
+      <p class="q">Do I need an account or an internet connection?</p>
+      <p class="a">No account. The characters are inside the app and the voice runs on your iPhone, so you can practise offline.</p>
+    </li>
+    <li>
+      <p class="q">How do I turn off usage and crash reports?</p>
+      <p class="a">Open <strong>Settings</strong> in the app and turn off <strong>Share analytics &amp; crash reports</strong>.</p>
+    </li>
+  </ul>
+
+  <h2>Still stuck, or want to suggest something</h2>
+
+  <div class="contact">
+    <p>Email <a href="mailto:support@ptkventures.com?subject=Hanzi%20Echo%20support">support@ptkventures.com</a>. Tell us what you were doing and what happened. We read everything.</p>
+    <p style="margin-bottom:0">You can also use <strong>Email support</strong> in the app’s Settings.</p>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>There is no account and nothing you say is recorded. The app sends basic usage and crash data, and you can turn it off in Settings. The <a href="/apps/hanzi-echo/privacy/">privacy policy</a> says exactly what that is.</p>
+
+  <footer>
+    <p>PTK Ventures LLC &nbsp;·&nbsp; <a href="/apps/hanzi-echo/support/">Support</a>
+    &nbsp;·&nbsp; <a href="/apps/hanzi-echo/privacy/">Privacy policy</a></p>
+  </footer>
+
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+</body>
+</html>
