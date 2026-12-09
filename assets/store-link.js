@@ -8,6 +8,7 @@
    blank, links carry no tags. No analytics or tracking is added here. */
 (function () {
   var APP_IDS = {
+    'hanzi-echo': '',             // <- set the App Store id here on launch day
     'photo-tidy-up': '',          // <- set the App Store id here on launch day
     'gym': '6806344752'
   };
