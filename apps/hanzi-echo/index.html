@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanzi Echo — Hear and Say Chinese Characters | iPhone app</title>
+<meta name="description" content="Hear a Chinese character, say it back and watch a live level meter. Beginner HSK characters, spoken offline on your iPhone. No account, nothing recorded.">
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --fg: #16150f;
+    --muted: #16150f99;
+    --faint: #16150f5c;
+    --line: #16150f1f;
+    --card: #16150f08;
+    --card-hover: #16150f12;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0d;
+      --fg: #ecebe6;
+      --muted: #ecebe6a6;
+      --faint: #ecebe666;
+      --line: #ecebe626;
+      --card: #ecebe60a;
+      --card-hover: #ecebe614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font: 500 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .sub { margin: 1rem 0 0; color: var(--muted); }
+
+  h2 {
+    margin: 3.25rem 0 1rem;
+    font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  p { margin: 0 0 1rem; }
+
+  .qa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .qa li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+
+  .q { margin: 0 0 0.6rem; font-weight: 600; }
+  .a { margin: 0; color: var(--muted); }
+
+  .contact {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #d1445f;
+    opacity: 0.55;
+  }
+
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: var(--muted); }
+
+  footer {
+    margin-top: auto;
+    padding-top: 4rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+
+  .cta {
+    display: inline-block;
+    margin: 0.5rem 0 0;
+    padding: 0.85rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .cta:hover { background: var(--card-hover); color: var(--fg); }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .points li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+  .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+  .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
+  .more { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  [hidden] { display: none !important; }
+</style>
+<link rel="canonical" href="https://mochi-factory.com/apps/hanzi-echo/">
+<link rel="stylesheet" href="/assets/sub.css">
+<meta property="og:title" content="Hanzi Echo — Hear and Say Chinese Characters | iPhone app">
+<meta property="og:description" content="Hear a Chinese character, say it back and watch a live level meter. Beginner HSK characters, spoken offline on your iPhone. No account, nothing recorded.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hanzi Echo",
+  "operatingSystem": "iOS",
+  "applicationCategory": "EducationalApplication",
+  "description": "Hear a Chinese character, say it back and watch a live level meter. Beginner HSK characters, spoken offline on your iPhone. No account, nothing recorded.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mochi Factory",
+    "url": "https://mochi-factory.com/"
+  }
+}
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+  <img class="app-icon" src="/assets/app-icons/hanzi-echo.png" width="96" height="96" alt="Hanzi Echo app icon">
+  <p class="eyebrow">Hanzi Echo</p>
+  <h1>Hear a Chinese character. Say it back. See how it sounds.</h1>
+  <p class="sub">Hanzi Echo is a short daily practice for the first Chinese characters.
+  Listen to a character, say it out loud and watch a live level meter move with your voice.</p>
+
+  <p class="sub" data-prelaunch="hanzi-echo"><strong>Coming soon</strong> to the App Store for iPhone.</p>
+  <p><a class="store-badge" data-product="hanzi-echo" data-store="hanzi-echo" href="#" hidden><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
+
+  <h2>See it</h2>
+
+  <div class="shots">
+    <img src="/apps/hanzi-echo/img/practice.webp" width="600" height="1304" alt="Hanzi Echo practice screen showing the character 爱 with its pinyin ài, a falling tone 4 line, the meaning love, and Listen and Say it buttons" loading="lazy">
+    <img src="/apps/hanzi-echo/img/say-it.webp" width="600" height="1304" alt="Hanzi Echo listening screen with level bars moving as you speak and the message: I can hear you, a bit loud" loading="lazy">
+    <img src="/apps/hanzi-echo/img/settings.webp" width="600" height="1304" alt="Hanzi Echo settings with a volume slider and a switch for sharing analytics and crash reports" loading="lazy">
+  </div>
+
+  <h2>What it does</h2>
+
+  <ul class="points">
+    <li>
+      <h3>Hear it</h3>
+      <p>Press Listen to hear the character in Mandarin, with its pinyin and tone. The voice is the one
+      built into your iPhone, so it works offline.</p>
+    </li>
+    <li>
+      <h3>Say it back</h3>
+      <p>Say the character and a live meter shows how loud you are, so you know the app is
+      listening. It only measures the sound as you speak; nothing you say is recorded, saved or sent.</p>
+    </li>
+    <li>
+      <h3>Start with the beginner characters</h3>
+      <p>The characters are grouped by level and bundled inside the app. Start at the beginner
+      level and keep an optional practice streak.</p>
+    </li>
+    <li>
+      <h3>Private by design</h3>
+      <p>No account to make. The app sends anonymous usage counts and crash reports through
+      Google Firebase, with a random install ID that isn&rsquo;t linked to your name or email.
+      You can turn both off in Settings. <a href="/apps/hanzi-echo/privacy/">Full privacy
+      policy</a>.</p>
+    </li>
+    <li>
+      <h3>Independent</h3>
+      <p>Hanzi Echo is made by PTK Ventures LLC and is not affiliated with HSK or Hanban.</p>
+    </li>
+  </ul>
+
+  <h2>Help</h2>
+  <p>Answers to the common questions are on the <a href="/apps/hanzi-echo/support/">support page</a>,
+  and what the app does with your data is in the
+  <a href="/apps/hanzi-echo/privacy/">privacy policy</a>.</p>
+
+  <h2>More from Mochi</h2>
+  <ul class="more">
+    <li><a href="/apps/worldly/">Worldly</a></li>
+    <li><a href="/apps/hidden-america/">Hidden America</a></li>
+    <li><a href="/apps/category/learn/">All Learn apps</a></li>
+    <li><a href="/apps/">All apps</a></li>
+  </ul>
+
+  <footer>
+    <p>PTK Ventures LLC &nbsp;·&nbsp; <a href="/apps/hanzi-echo/support/">Support</a>
+    &nbsp;·&nbsp; <a href="/apps/hanzi-echo/privacy/">Privacy policy</a></p>
+  </footer>
+
+</div>
+<script src="/assets/store-link.js" defer></script>
+<script src="/assets/ptk-analytics.js" defer></script>
+</body>
+</html>
