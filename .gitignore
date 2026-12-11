@@ -1,2 +1,8 @@
 __pycache__/
 *.pyc
+undefined/
+.chromium-profile/
+chrome-profile/
+*-profile/
+prof*/
+user-data*/

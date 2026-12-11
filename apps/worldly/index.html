@@ -144,6 +144,12 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/worldly/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -197,6 +203,21 @@
 
   <p><a class="store-badge" data-product="worldly" href="https://apps.apple.com/us/app/mochi-worldly/id6803709503?ct=mf-www-worldly&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=worldly-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
 
+  <h2>See it</h2>
+
+  <div class="shots">
+    <img src="/apps/worldly/img/01.webp" width="600" height="1304" alt="Mochi Worldly Countries screen with a search field, suggested countries and the full country list" loading="lazy">
+    <img src="/apps/worldly/img/02.webp" width="600" height="1304" alt="Searching for Japan, with one result and the keyboard open" loading="lazy">
+    <img src="/apps/worldly/img/03.webp" width="600" height="1304" alt="Japan overview: capital, population, emperor and currency, with tabs for government, holidays and history" loading="lazy">
+    <img src="/apps/worldly/img/04.webp" width="600" height="1304" alt="Japan holidays tab listing New Year, Golden Week and Obon" loading="lazy">
+    <img src="/apps/worldly/img/05.webp" width="600" height="1304" alt="Japan history tab with a general history and a timeline from 794 to 1964" loading="lazy">
+    <img src="/apps/worldly/img/06.webp" width="600" height="1304" alt="Bookmarked screen with five saved countries" loading="lazy">
+    <img src="/apps/worldly/img/07.webp" width="600" height="1304" alt="Explore screen with ready-made analyses such as the Francophone world and the Eurozone" loading="lazy">
+    <img src="/apps/worldly/img/08.webp" width="600" height="1304" alt="An analysis of the Francophone world with its conditions and a breakdown by region, currency and geography" loading="lazy">
+    <img src="/apps/worldly/img/09.webp" width="600" height="1304" alt="Compare screen showing Kenya and France side by side" loading="lazy">
+    <img src="/apps/worldly/img/10.webp" width="600" height="1304" alt="Settings screen with theme, privacy and database counts" loading="lazy">
+  </div>
+
   <h2>What it is</h2>
 
   <ul class="points">
@@ -246,5 +267,6 @@
 </div>
 <script src="/assets/ptk-analytics.js" defer></script>
 <script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+<script src="/assets/ptk-lightbox.js" defer></script>
 </body>
 </html>
