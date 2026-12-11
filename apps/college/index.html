@@ -144,6 +144,12 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/college/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -196,7 +202,13 @@
   <p><a class="store-badge" data-product="college" href="https://apps.apple.com/app/id6762058232?ct=mf-www-college&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=college-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
 
   <h2>App preview</h2>
-  <p><img src="screenshot.jpg" width="221" height="480" alt="Mochi College Browse screen with a college search field, filters, and results."></p>
+  <div class="shots">
+    <img src="/apps/college/img/01-light.webp" width="600" height="1304" alt="Every US college, in your pocket. Mochi College Browse screen with a search field, filters and a list of colleges with acceptance rates">
+    <img src="/apps/college/img/02-light.webp" width="600" height="1304" alt="Costs and admission rates. Mochi College page for the University of Chicago with acceptance rate, SAT average, enrollment, graduation rate and tuition" loading="lazy">
+    <img src="/apps/college/img/03-light.webp" width="600" height="1304" alt="Filter by what decides it. Mochi College filters for region, state, maximum tuition, acceptance rate and school size" loading="lazy">
+    <img src="/apps/college/img/04-light.webp" width="600" height="1304" alt="Works on a plane. Mochi College Browse screen with four filters applied showing 14 colleges" loading="lazy">
+    <img src="/apps/college/img/05-light.webp" width="600" height="1304" alt="Majors and student body. Mochi College page listing programs with their degree levels, plus student body and outcomes" loading="lazy">
+  </div>
 
   <h2>What it does</h2>
   <ul class="points">
