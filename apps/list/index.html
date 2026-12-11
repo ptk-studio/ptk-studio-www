@@ -144,6 +144,12 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/list/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -213,8 +219,16 @@
 
   <p><a href="/tools/spin-the-wheel/">Spin the Wheel (free, in your browser)</a></p>
 
-  <h2>App preview</h2>
-  <p><img src="screenshot.jpg" width="222" height="480" alt="Mochi List’s Lists screen showing a lunch list in Spin Wheel mode."></p>
+  <h2>See it</h2>
+
+  <div class="shots">
+    <img src="/apps/list/img/01-light.webp" width="600" height="1304" alt="One list. Every way to use it. Mochi List shown as a checklist, a wheel and a flash card" loading="lazy">
+    <img src="/apps/list/img/02-light.webp" width="600" height="1304" alt="Pack it. Check it off. Mochi List packing checklist" loading="lazy">
+    <img src="/apps/list/img/03-light.webp" width="600" height="1304" alt="Secret Santa, sorted. Mochi List Secret Santa template, marked PRO" loading="lazy">
+    <img src="/apps/list/img/04-light.webp" width="600" height="1304" alt="Make every list yours. Mochi List theme picker" loading="lazy">
+    <img src="/apps/list/img/05-light.webp" width="600" height="1304" alt="Add photos and notes. Mochi List items with photos and notes" loading="lazy">
+    <img src="/apps/list/img/06-light.webp" width="600" height="1304" alt="Share or back up as a file. Mochi List export options" loading="lazy">
+  </div>
 
   <h2>Privacy</h2>
   <p>No ads, no accounts; the apps send only usage counts and crash reports.</p>
