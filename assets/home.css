@@ -614,6 +614,32 @@ a {
   height: 40px;
 }
 
+/* Sleeping footer mochi: gentle breathing and floating z z z.
+   Transforms and opacity only, so nothing shifts; off for reduced motion. */
+.footer-mochi .zzz i { display: inline-block; font-style: normal; }
+@media (prefers-reduced-motion: no-preference) {
+  .footer-mochi img {
+    transform-origin: 50% 100%;
+    animation: mochi-breathe 4.2s ease-in-out infinite;
+  }
+  .footer-mochi .zzz i {
+    opacity: 0;
+    animation: mochi-zzz 4.2s ease-out infinite;
+  }
+  .footer-mochi .zzz i:nth-child(2) { animation-delay: 0.7s; }
+  .footer-mochi .zzz i:nth-child(3) { animation-delay: 1.4s; }
+}
+@keyframes mochi-breathe {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-1px) scale(1.04, 1.06); }
+}
+@keyframes mochi-zzz {
+  0% { opacity: 0; transform: translate(0, 4px) scale(0.8); }
+  20% { opacity: 1; }
+  70% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(4px, -12px) scale(1.15); }
+}
+
 .site-footer p {
   margin: 0;
   max-width: 68ch;
