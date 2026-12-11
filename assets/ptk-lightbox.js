@@ -12,7 +12,7 @@
     var s = document.createElement('style');
     s.textContent =
       SEL.split(', ').map(function (x) { return x; }).join(',') + '{cursor:zoom-in}' +
-      '#ptk-lb{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;' +
+      '#ptk-lb{position:fixed;inset:0;z-index:2147483647;display:none;align-items:center;justify-content:center;' +
       'background:rgba(20,16,30,.88);touch-action:pan-y pinch-zoom;overscroll-behavior:contain}' +
       '#ptk-lb[data-open]{display:flex}' +
       '#ptk-lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.6rem;max-width:100%}' +
@@ -88,6 +88,7 @@
 
   function open(el) {
     if (!root) { css(); build(); }
+    document.body.appendChild(root);
     var set = el.closest('.shots');
     imgs = set ? Array.prototype.slice.call(set.querySelectorAll('img')) : [el];
     idx = Math.max(0, imgs.indexOf(el));
