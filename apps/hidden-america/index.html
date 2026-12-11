@@ -144,6 +144,12 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/hidden-america/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -196,6 +202,16 @@
   tells you what actually happened there.</p>
 
   <p><a class="store-badge" data-product="hidden-america" href="https://apps.apple.com/app/id6805191893?ct=mf-www-hidden-america&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=hidden-america-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
+
+  <h2>See it</h2>
+
+  <div class="shots">
+    <img src="/apps/hidden-america/img/01.webp" width="600" height="1304" alt="Mochi Hidden America Browse screen with start-here places and landmarks nearest you" loading="lazy">
+    <img src="/apps/hidden-america/img/02.webp" width="600" height="1304" alt="Map of listed places in San Francisco with an Identify button and places around you" loading="lazy">
+    <img src="/apps/hidden-america/img/03.webp" width="600" height="1304" alt="Filter sheet with theme and architectural style choices" loading="lazy">
+    <img src="/apps/hidden-america/img/04.webp" width="600" height="1304" alt="San Francisco list of places with short descriptions and tags" loading="lazy">
+    <img src="/apps/hidden-america/img/05.webp" width="600" height="1304" alt="Passport screen showing places visited, styles met, eras walked through and stamps" loading="lazy">
+  </div>
 
   <h2>What it is</h2>
 
@@ -277,5 +293,6 @@
 </div>
 <script src="/assets/ptk-analytics.js" defer></script>
 <script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+<script src="/assets/ptk-lightbox.js" defer></script>
 </body>
 </html>

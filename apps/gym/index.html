@@ -144,6 +144,12 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/gym/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -196,6 +202,16 @@
   start one and log the set. The map updates as you go.</p>
 
   <p><a class="store-badge" data-product="gym" data-store="gym" href="https://apps.apple.com/app/id6806344752?ct=mf-www-gym&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=gym-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
+
+  <h2>See it</h2>
+
+  <div class="shots">
+    <img src="/apps/gym/img/01.webp" width="600" height="1304" alt="Mochi Gym Browse screen with a front-view muscle map showing trained and recovering muscles in a sample week" loading="lazy">
+    <img src="/apps/gym/img/02.webp" width="600" height="1304" alt="Browse screen with the muscle map empty, ready for your own log" loading="lazy">
+    <img src="/apps/gym/img/03.webp" width="600" height="1304" alt="Workouts screen with a Quick Workout button and a history of chest, back and quads days" loading="lazy">
+    <img src="/apps/gym/img/04.webp" width="600" height="1304" alt="Settings screen with units, rest timer and privacy options" loading="lazy">
+    <img src="/apps/gym/img/05.webp" width="600" height="1304" alt="Browse screen in dark mode with the muscle map" loading="lazy">
+  </div>
 
   <h2>What it is</h2>
 
@@ -250,5 +266,6 @@
 <script src="/assets/ptk-analytics.js" defer></script>
 <script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
 <script src="/assets/store-link.js" defer></script>
+<script src="/assets/ptk-lightbox.js" defer></script>
 </body>
 </html>
