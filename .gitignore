@@ -4,5 +4,5 @@ undefined/
 .chromium-profile/
 chrome-profile/
 *-profile/
-prof*/
+prof-[0-9]*/
 user-data*/
