@@ -166,6 +166,16 @@
     color: var(--faint);
   }
 
+  /* hero screenshot on an app card: <img class="card-shot" ...> after .card-head. Released apps only. */
+  .card-shot {
+    display: block;
+    width: 100%;
+    max-width: 110px;
+    height: auto;
+    border-radius: 0.6rem;
+    margin: 0.75rem 0 0;
+  }
+
   /* for properties that aren't live yet: <li class="card soon"> */
   .card.soon { opacity: 0.6; }
 
