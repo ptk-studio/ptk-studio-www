@@ -144,6 +144,12 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/netprobe/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -195,8 +201,15 @@
 
   <p><a class="store-badge" data-product="netprobe" href="https://apps.apple.com/app/id6805379056?ct=mf-www-netprobe&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=netprobe-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
 
-  <h2>App preview</h2>
-  <p><img data-zoom src="screenshot.jpg" width="221" height="480" alt="Mochi NetProbe Devices screen after a scan, showing the local network and the devices found."></p>
+  <h2>See it</h2>
+
+  <div class="shots">
+    <img src="/apps/netprobe/img/01.webp" width="600" height="1304" alt="Mochi NetProbe Devices screen after a scan, showing the network and five devices found" loading="lazy">
+    <img src="/apps/netprobe/img/02.webp" width="600" height="1304" alt="Device detail for a living room TV with reachability, open ports and actions" loading="lazy">
+    <img src="/apps/netprobe/img/03.webp" width="600" height="1304" alt="Service detail for HTTP on port 80 of a device" loading="lazy">
+    <img src="/apps/netprobe/img/04.webp" width="600" height="1304" alt="Tools screen with ping, traceroute, port scan, DNS lookup, WHOIS, Wake-on-LAN and more" loading="lazy">
+    <img src="/apps/netprobe/img/05.webp" width="600" height="1304" alt="Settings screen with port profile, discovery methods and identification options" loading="lazy">
+  </div>
 
   <h2>What it does</h2>
 
