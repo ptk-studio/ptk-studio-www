@@ -38,8 +38,9 @@ top = tpl[tpl.index('<link rel="stylesheet" href="/assets/sub.css">'):tpl.index(
 foot = tpl[tpl.index("  <footer>"):]
 CSS = """<style>
   .yt-hero p { line-height: 1.55; }
-  .subscribe { display: inline-block; padding: 0.7rem 1.3rem; border-radius: 0.5rem; background: #c4302b; color: #fff; font-weight: 600; text-decoration: none; }
-  .subscribe:hover { filter: brightness(1.08); }
+  .subscribe { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1.2rem 0.6rem 0.9rem; border-radius: 0.5rem; background: #fff; color: #111; border: 1px solid #d0d0d0; font-weight: 600; text-decoration: none; }
+  .subscribe img { width: 2rem; height: 2rem; display: block; }
+  .subscribe:hover { border-color: #FF0000; }
   .vids { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
   .vids a { display: block; text-decoration: none; color: inherit; }
   .vids img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.3rem; border: 1px solid var(--line); }
@@ -62,7 +63,7 @@ def page(c):
         for i, t, d in v)
     sib = [x for x in CH if x[3] == cat and x[0] != slug]
     rel = "\n".join(f'    <li><a href="/youtube/{x[0]}/">{x[2]}</a> &mdash; {x[4]}</li>' for x in sib)
-    hero_extra = '' if soon else f'    <p><a class="subscribe" href="{ch}" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>\n'
+    hero_extra = '' if soon else f'    <p><a class="subscribe" href="{ch}" target="_blank" rel="noopener noreferrer" aria-label="Watch {plain(name)} on YouTube"><img src="/assets/youtube.svg" width="32" height="32" alt=""><span>Watch on YouTube</span></a></p>\n'
     vids_block = '' if soon else f'\n  <p class="section-label">Recent videos</p>\n  <ul class="vids">\n{vids}\n  </ul>\n'
     return f"""<!doctype html>
 <html lang="en">
