@@ -14,8 +14,9 @@
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   .yt-hero p { line-height: 1.55; }
-  .subscribe { display: inline-block; padding: 0.7rem 1.3rem; border-radius: 0.5rem; background: #c4302b; color: #fff; font-weight: 600; text-decoration: none; }
-  .subscribe:hover { filter: brightness(1.08); }
+  .subscribe { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1.2rem 0.6rem 0.9rem; border-radius: 0.5rem; background: #fff; color: #111; border: 1px solid #d0d0d0; font-weight: 600; text-decoration: none; }
+  .subscribe img { width: 2rem; height: 2rem; display: block; }
+  .subscribe:hover { border-color: #FF0000; }
   .vids { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; }
   .vids a { display: block; text-decoration: none; color: inherit; }
   .vids img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.3rem; border: 1px solid var(--line); }
@@ -48,7 +49,7 @@
 
   <div class="yt-hero">
     <p>The history and cultural roots behind some of the world&rsquo;s best-known dishes, from Edo-period Tokyo to the early American hearth. Pull up a chair and find out where dinner came from.</p>
-    <p><a class="subscribe" href="https://www.youtube.com/@dish-dig" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+    <p><a class="subscribe" href="https://www.youtube.com/@dish-dig" target="_blank" rel="noopener noreferrer" aria-label="Watch Dish Dig on YouTube"><img src="/assets/youtube.svg" width="32" height="32" alt=""><span>Watch on YouTube</span></a></p>
   </div>
 
   <p class="section-label">Recent videos</p>
