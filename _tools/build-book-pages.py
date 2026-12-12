@@ -7,7 +7,7 @@ Idempotent. For each book below it writes the page, repoints the category card
 Covers must already be at books/<slug>/cover.jpg (our own KDP covers).
 Hand-made pages (love-coupons-for-two, word-wiz-...) are not touched.
 """
-import html, re, pathlib
+import html, json, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 E = html.escape
@@ -75,6 +75,14 @@ EXISTING = {"relationship": [("love-coupons-for-two", "Love Coupons for Two")],
             "fun": [("word-wiz-jumbo-large-print-word-search", "Word Wiz Jumbo Large-Print Word Search")],
             "notebooks": []}
 
+# core1-pm1 copy (corrected) with cmo1 edits, board #35; replaces the first-draft text above
+COPY = {'cute-minimalist-wedding-notebook': ('A lined notebook for a couple&rsquo;s first memories.', 'A 120-page lined notebook with wedding illustrations on the cover. It suits newlyweds who want a place for notes and memories of the big day and after. Paperback, 6&times;9 inches.'), 'moms-best-word-search': ('Word search puzzles made for moms.', 'More than 150 word search puzzles in themes and difficulty levels. A gift for Mother&rsquo;s Day, a birthday, or any quiet hour. Large paperback, 8.5&times;11 inches, 188 pages.'), 'mum-life-is-the-best-life': ('A coloring book for a quiet break.', 'A 52-page coloring book of mandalas, flowers and animals, made for mothers who want a quiet break. Large paperback, 8.5&times;11 inches.'), 'sweet-candy-journal': ('A lined journal with a candy cover.', 'A 120-page lined journal with a bright candy cover: lollipops, candy canes, gumdrops and jelly beans. Use it for notes, lists, doodles or a daily diary. Pocket-friendly 6&times;9 paperback.'), 'mothers-notebook': ('A notebook with loving words for moms.', 'A 120-page notebook with a collection of quotes about mothers and motherhood. A gift for Mother&rsquo;s Day, a birthday, or just to say thank you. Paperback, 6&times;9 inches.'), 'cute-summer-notebook': ('A summer notebook for plans and memories.', 'A 120-page lined notebook with a summer cover: beach umbrellas, palm trees and sunglasses. Write, sketch or plan the next trip. Paperback, 6&times;9 inches.'), 'simple-camping-notebook': ('A notebook to log your camping trips.', 'A 120-page lined notebook with camping illustrations on the cover. Keep your trip notes and campsite memories in one small book. Paperback, 6&times;9 inches.'), 'cute-minimalist-nurse-notebook': ('A simple notebook for nurses and medical workers.', 'A 120-page notebook with minimalist medical illustrations. Paperback, 6&times;9 inches.')}
+for _b in BOOKS:
+    if _b["slug"] in COPY:
+        _b["sub"], _t = COPY[_b["slug"]]
+        _b["paras"] = [_t]; _b["bullets"] = []; _b["facts"] = ""
+        _b["meta"] = html.unescape(re.sub(r"<[^>]+>", "", _b["sub"] + " " + _t))
+
 tpl = (ROOT / "books/love-coupons-for-two/index.html").read_text()
 head = tpl[:tpl.index("<title>")]
 css = re.search(r"<style>.*?</style>", tpl, re.S).group(0)
@@ -98,6 +106,10 @@ def page(b):
     bl = ""
     if b["bullets"]:
         bl = "      <p class=\"section-label\">Inside</p>\n      <ul>\n" + "\n".join(f"        <li>{x}</li>" for x in b["bullets"]) + "\n      </ul>\n"
+    facts = f"      <p>{b['facts']}</p>\n" if b["facts"] else ""
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Book", "name": t, "url": url, "image": url + "cover.jpg",
+                     "description": b["meta"], "author": {"@type": "Organization", "name": "Honey Storm"},
+                     "offers": {"@type": "Offer", "url": f"https://www.amazon.com/dp/{b['asin']}"}}, ensure_ascii=False)
     paras = "\n".join(f"      <p>{p}</p>" for p in b["paras"])
     return f"""{head}<title>{E(t)} &middot; Mochi Factory</title>
 <meta name="description" content="{m}">
@@ -108,6 +120,7 @@ def page(b):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{url}cover.jpg">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{ld}</script>
 {css}
 {top}<div class="page">
 
@@ -121,7 +134,7 @@ def page(b):
     <img src="cover.jpg" width="333" height="500" alt="Cover of {E(t, quote=True)}">
     <div class="txt">
 {paras}
-{bl}      <p>{b['facts']}</p>
+{bl}{facts}
       <p><a class="buy" href="https://www.amazon.com/dp/{b['asin']}" target="_blank" rel="noopener">Buy on Amazon</a></p>
     </div>
   </div>
