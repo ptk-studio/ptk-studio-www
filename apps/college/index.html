@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mochi College — Compare U.S. Colleges Offline | iPhone app</title>
-<meta name="description" content="Browse and compare U.S. colleges offline on your iPhone, using the federal College Scorecard. No account needed. Free on the App Store.">
+<title>Mochi College — Browse U.S. Colleges Offline | iPhone app</title>
+<meta name="description" content="Browse U.S. colleges offline on your iPhone, using the federal College Scorecard. No account needed. Free on the App Store.">
 
 <style>
   :root {
@@ -144,17 +144,27 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
-  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  .shots { display: grid; gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; border: 1px solid var(--line); }
+  .four { grid-template-columns: repeat(4, 1fr); }
   @media (max-width: 34rem) {
-    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 68%; overflow-x: auto; scroll-snap-type: x mandatory; }
     .shots img { scroll-snap-align: center; }
+  }
+  .hero { display: grid; grid-template-columns: 1fr 13rem; gap: 2rem; align-items: center; }
+  .hero img { width: 100%; height: auto; border-radius: 1rem; display: block; border: 1px solid var(--line); }
+  .hero .app-icon { width: 96px; height: 96px; border: 0; border-radius: 0; }
+  .hero .store-badge img { width: 150px; height: 50px; border: 0; border-radius: 0; }
+  .hero .sub { margin-top: 0.75rem; }
+  @media (max-width: 34rem) {
+    .hero { grid-template-columns: 1fr; }
+    .hero > picture { order: 2; max-width: 15rem; margin: 1rem auto 0; }
   }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/college/">
 <link rel="stylesheet" href="/assets/sub.css">
-<meta property="og:title" content="Mochi College — Compare U.S. Colleges Offline | iPhone app">
-<meta property="og:description" content="Browse and compare U.S. colleges offline on your iPhone, using the federal College Scorecard. No account needed. Free on the App Store.">
+<meta property="og:title" content="Mochi College — Browse U.S. Colleges Offline | iPhone app">
+<meta property="og:description" content="Browse U.S. colleges offline on your iPhone, using the federal College Scorecard. No account needed. Free on the App Store.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mochi Factory">
 <meta property="og:url" content="https://mochi-factory.com/apps/college/">
@@ -170,7 +180,7 @@
   "name": "Mochi College",
   "operatingSystem": "iOS",
   "applicationCategory": "EducationalApplication",
-  "description": "Browse and compare U.S. colleges offline on your iPhone, using the federal College Scorecard. No account needed. Free on the App Store.",
+  "description": "Browse U.S. colleges offline on your iPhone, using the federal College Scorecard. No account needed. Free on the App Store.",
   "url": "https://apps.apple.com/app/id6762058232?ct=mf-www-college&utm_source=mochi-factory&utm_medium=site&utm_campaign=college-2026-12&utm_content=app-page-badge",
   "publisher": {
     "@type": "Organization",
@@ -194,20 +204,23 @@
 <!-- CTOP:END -->
 <div class="page">
 
-  <img class="app-icon" src="/assets/app-icons/college.png" width="96" height="96" alt="Mochi College app icon">
-  <p class="eyebrow">Mochi College</p>
-  <h1>Find colleges that fit</h1>
-  <p class="sub">Browse and compare U.S. colleges offline using the federal College Scorecard.</p>
+  <div class="hero">
+    <div>
+      <img class="app-icon" src="/assets/app-icons/college.png" width="96" height="96" alt="Mochi College app icon">
+      <p class="eyebrow">Mochi College</p>
+      <h1>Find colleges that fit</h1>
+      <p class="sub">Costs, admission rates, majors and student body, drawn from the federal College Scorecard. The data ships inside the app, so searching it needs no signal and tells no one what you looked at.</p>
+      <p><a class="store-badge" data-product="college" href="https://apps.apple.com/app/id6762058232?ct=mf-www-college&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=college-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
+    </div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="/apps/college/img/01-dark.webp"><img src="/apps/college/img/01-light.webp" width="600" height="1304" alt="Every US college, in your pocket"></picture>
+  </div>
 
-  <p><a class="store-badge" data-product="college" href="https://apps.apple.com/app/id6762058232?ct=mf-www-college&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=college-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
-
-  <h2>App preview</h2>
-  <div class="shots">
-    <img src="/apps/college/img/01-light.webp" width="600" height="1304" alt="Every US college, in your pocket. Mochi College Browse screen with a search field, filters and a list of colleges with acceptance rates">
-    <img src="/apps/college/img/02-light.webp" width="600" height="1304" alt="Costs and admission rates. Mochi College page for the University of Chicago with acceptance rate, SAT average, enrollment, graduation rate and tuition" loading="lazy">
-    <img src="/apps/college/img/03-light.webp" width="600" height="1304" alt="Filter by what decides it. Mochi College filters for region, state, maximum tuition, acceptance rate and school size" loading="lazy">
-    <img src="/apps/college/img/04-light.webp" width="600" height="1304" alt="Works on a plane. Mochi College Browse screen with four filters applied showing 14 colleges" loading="lazy">
-    <img src="/apps/college/img/05-light.webp" width="600" height="1304" alt="Majors and student body. Mochi College page listing programs with their degree levels, plus student body and outcomes" loading="lazy">
+  <h2>See it</h2>
+  <div class="shots four">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="/apps/college/img/02-dark.webp"><img src="/apps/college/img/02-light.webp" width="600" height="1304" alt="Costs and admission rates" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="/apps/college/img/03-dark.webp"><img src="/apps/college/img/03-light.webp" width="600" height="1304" alt="Filter by what decides it" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="/apps/college/img/04-dark.webp"><img src="/apps/college/img/04-light.webp" width="600" height="1304" alt="Works on a plane" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="/apps/college/img/05-dark.webp"><img src="/apps/college/img/05-light.webp" width="600" height="1304" alt="Majors and student body" loading="lazy"></picture>
   </div>
 
   <h2>What it does</h2>
@@ -217,7 +230,7 @@
       <p>Filter by state, tuition, acceptance rate, or campus setting.</p>
     </li>
     <li>
-      <h3>Compare college costs and outcomes</h3>
+      <h3>Sort by what matters to you</h3>
       <p>Sort by tuition, graduation rate, or graduate earnings.</p>
     </li>
     <li>
@@ -225,6 +238,9 @@
       <p>Save schools and add notes about deadlines or campus visits.</p>
     </li>
   </ul>
+
+  <h2>Related</h2>
+  <p>See the other <a href="/apps/">Mochi Factory apps</a>.</p>
 
   <h2>Privacy</h2>
   <p>No ads, no accounts; the apps send only usage counts and crash reports.</p>

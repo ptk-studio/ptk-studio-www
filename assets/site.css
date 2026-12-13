@@ -176,6 +176,11 @@
     margin: 0.75rem 0 0;
   }
 
+  /* card B (college): title row above, text beside the screenshot */
+  .card-row { display: grid; grid-template-columns: 1fr 6.5rem; gap: 1rem; align-items: start; }
+  .card-row .card-shot { margin: 0.75rem 0 0; max-width: none; }
+  .card-head h3 { white-space: nowrap; }
+
   /* for properties that aren't live yet: <li class="card soon"> */
   .card.soon { opacity: 0.6; }
 
