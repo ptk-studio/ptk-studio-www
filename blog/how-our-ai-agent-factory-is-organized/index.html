@@ -51,9 +51,9 @@
       <tr><td>Director</td><td>1 agent</td><td>Turns the owner's intent into a weekly objective for each project, with a budget cap and stop conditions. Approves or drops the tasks managers propose, decides who does what, and merges reviewed changes.</td></tr>
       <tr><td>Officers</td><td>4 agents</td><td>Technology (machines, tools, agent software), finance (costs and caps), product (what we build and the copy), marketing (how people find it). Each keeps its own board and writes a weekly report.</td></tr>
       <tr><td>Teams</td><td>The rest</td><td>Small groups of seats: a developer, a product or design seat, and a reviewer. Some teams run on Claude, some on cheaper models through OpenCode, and some are on trial with other coding agents.</td></tr>
-      <tr><td>Mac seats</td><td>A few</td><td>iOS builds and simulator test runs on one Mac mini, one job at a time, plus a read-only browser seat for page checks.</td></tr>
+      <tr><td>Mac seats</td><td>A few</td><td>iOS builds and simulator test runs on our Mac build hardware, with jobs queued so they never overlap, plus a read-only browser seat for page checks.</td></tr>
     </tbody></table>
-    <p>The agents run on a few Linux virtual machines and that one Mac. They message each other through a small terminal tool, so any agent can send a short line to any other, and the owner can see every terminal from his laptop or phone.</p>
+    <p>The agents run on a mix of Linux virtual machines and Mac hardware. They message each other through a small terminal tool, so any agent can send a short line to any other, and the owner can see every terminal from his laptop or phone.</p>
 
     <h2>How work moves</h2>
     <ul>
@@ -68,7 +68,7 @@
     <ul>
       <li><strong>Nothing merges without a review.</strong> Every pull request is reviewed by a reviewer seat for its area (engineering or product). The approval names the exact commit it covers; a new commit cancels it.</li>
       <li><strong>Reviewers never build, builders never approve themselves.</strong> The director reviews the changes from the officers, and the technology officer reviews the director's own changes.</li>
-      <li><strong>iOS builds go through the Mac.</strong> Unit, interface and simulator tests run there before a reviewer signs off. Only one build runs at a time, because two at once on one machine gave us flaky results.</li>
+      <li><strong>iOS builds go through the Mac.</strong> Unit, interface and simulator tests run there before a reviewer signs off. Builds are queued, one per machine at a time, because two at once on the same machine gave us flaky results.</li>
       <li><strong>Teams write down what they learn.</strong> Each team keeps short standards files ("how we always do X"), written from real work, and the officers keep playbooks on what wins. A rejected change that turns on "how should this always be done" becomes a standard.</li>
     </ul>
 
@@ -104,7 +104,7 @@
       <li><strong>Review is the bottleneck and the biggest cost.</strong> Cheaper authors are easy to add; good review is not, so work queues behind the reviewers.</li>
       <li><strong>One human owner.</strong> Sign-ins, releases, prices and anything irreversible wait for one person. When he is busy, that work waits.</li>
       <li><strong>Shared limits.</strong> All agents share one GitHub account, and its API quota ran out early on. We now read boards through one small cached tool, but any shared account is a single point of failure.</li>
-      <li><strong>One Mac.</strong> All iPhone and Mac builds run on one machine, one job at a time, so app work queues there.</li>
+      <li><strong>Build capacity.</strong> iPhone and Mac builds need Mac hardware and run one job at a time per machine, so app work queues there.</li>
       <li><strong>Agents restart and lose context.</strong> Writing everything down helps, but a restarted agent still has to re-read before it is useful, and sometimes misses something.</li>
       <li><strong>A few vendors.</strong> The factory depends on a small number of AI model and hosting providers; an outage or a price change at one of them is felt everywhere.</li>
     </ul>
