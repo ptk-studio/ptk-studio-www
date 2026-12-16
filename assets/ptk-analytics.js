@@ -21,7 +21,15 @@
     return navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
            navigator.globalPrivacyControl === true;
   }
-  function granted() { return !refused() && stored() === 'yes'; }
+  /* Internal opt-out: ?mf_internal=1 sets a localStorage flag and GA4 is never loaded on this browser
+     (no banner either); ?mf_internal=0 clears it. No GA4 Admin settings involved. */
+  var INTERNAL_KEY = 'ptk.analytics.internal';
+  try {
+    var q = location.search.match(/[?&]mf_internal=([01])(?:&|$)/);
+    if (q) { if (q[1] === '1') localStorage.setItem(INTERNAL_KEY, '1'); else localStorage.removeItem(INTERNAL_KEY); }
+  } catch (e) {}
+  function internal() { try { return localStorage.getItem(INTERNAL_KEY) === '1'; } catch (e) { return false; } }
+  function granted() { return !refused() && !internal() && stored() === 'yes'; }
 
   /* /apps/<slug>/... -> "<slug>"; empty elsewhere. Sent as app_id. */
   function appSlug() {
@@ -146,6 +154,7 @@
   }
 
   function set(yes) {
+    if (internal()) { refreshToggle(); return; }
     remember(yes ? 'yes' : 'no');
     var bar = document.getElementById('ptk-consent-bar');
     if (bar) bar.remove();
@@ -155,7 +164,7 @@
   }
 
   function banner() {
-    if (refused() || stored()) return;
+    if (refused() || internal() || stored()) return;
     var bar = document.createElement('div');
     bar.id = 'ptk-consent-bar';
     bar.setAttribute('role', 'region');
