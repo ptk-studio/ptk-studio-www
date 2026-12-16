@@ -11,7 +11,7 @@
 (function () {
   var APP_IDS = {
     'hanzi-echo': '',             // <- set the App Store id here on launch day
-    'photo-tidy-up': '',          // <- set the App Store id here on launch day
+    'photo-tidy-up': '6843087467',
     'love-coupons': '',           // <- set the App Store id here on launch day
     'passport-photo': '',         // <- set the App Store id here on launch day
     'gym': '6806344752'
