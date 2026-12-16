@@ -39,6 +39,37 @@ TRAVEL_DATA = ("No ads, no accounts. Worldly and FramePop send only usage counts
                '<a href="/apps/worldly/privacy/">Worldly</a>, <a href="/apps/hidden-america/privacy/">Hidden America</a>, '
                '<a href="/apps/framepop/privacy/">FramePop</a>.')
 
+# persona slug -> photo (files in img/for/, see img/CREDITS.md). alt text describes the picture only.
+PHOTOS = {
+    "college-students": {
+        "key": "college", "alt": "An empty college lawn in autumn, with orange and red leaves in front of a brick building with arched doorways.",
+        "credit": ('Photo: <a href="https://commons.wikimedia.org/wiki/File:Autumn_at_Hendricks_Hall_on_the_University_of_Oregon_campus.jpg">Rick Obst</a>, '
+                   '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.'),
+    },
+    "couples": {
+        "key": "couples", "alt": "A quiet restaurant in the evening, with warm paper lanterns over tables set for two.",
+        "credit": ('Photo: <a href="https://commons.wikimedia.org/wiki/File:Restaurant_in_Place_D%27Youville,_Quebec_City.jpg">Wilfredo Rodr&iacute;guez</a>, '
+                   '<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, cropped.'),
+    },
+    "travellers": {
+        "key": "travel", "alt": "A turquoise mountain lake in the Rockies, with snow-capped peaks reflected in the water.",
+        "credit": ('Photo: <a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg">Gorgo</a>, '
+                   'public domain, cropped.'),
+    },
+}
+
+
+def pic(key, kind, widths, sizes, alt, eager=False):
+    ar = {"hero": (16, 7), "card": (16, 10)}[kind]
+    big = widths[0]
+    srcset = ", ".join(f"/img/for/{key}-{kind}-{w}.webp {w}w" for w in widths)
+    h = round(big * ar[1] / ar[0])
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    cls = ' class="for-card-img"' if kind == "card" else ""
+    return (f'<img{cls} src="/img/for/{key}-{kind}-{big}.webp" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{big}" height="{h}" alt="{esc(alt)}" {load} decoding="async">')
+
+
 PERSONAS = [
     {
         "slug": "college-students", "name": "College students", "accent": "#3c6bcc",
@@ -131,6 +162,13 @@ SOON = [
 ]
 
 STYLE = """<style>
+  .for-hero { margin: 0 0 1.75rem; }
+  .for-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 20px; background: rgba(128,128,128,0.15); }
+  .for-credit { margin: 0.5rem 0 0; font-size: 0.78rem; color: var(--faint, #777); }
+  .for-credit a { text-decoration: underline; }
+  .for-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; margin: 0 0 0.9rem; background: rgba(128,128,128,0.15); }
+  .for-credits-hub { margin: 1.5rem 0 0; font-size: 0.78rem; color: var(--faint, #777); line-height: 1.5; }
+  @media (max-width: 600px) { .for-hero img { aspect-ratio: 4 / 3; } }
   .for-icons { display: flex; gap: 0.5rem; margin: 0 0 0.75rem; }
   .for-icons img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: rgba(128,128,128,0.12); }
   .page > header { margin-bottom: 2rem; }
@@ -221,6 +259,7 @@ def hub():
         cards.append(f'''
     <li>
       <a class="card" style="--accent: {p["accent"]}" href="/for/{p["slug"]}/" data-persona="{p["slug"]}" data-placement="hub">
+        {pic(PHOTOS[p["slug"]]["key"], "card", (720, 480), "(min-width: 760px) 340px, 92vw", PHOTOS[p["slug"]]["alt"])}
         <div class="card-head">
           <h3>For {p["name"].lower()}</h3>
           <span class="domain">/for/{p["slug"]}/</span>
@@ -240,6 +279,7 @@ def hub():
         <p class="tagline">{esc(line)}</p>
       </div>
     </li>''')
+    hubcredits = " ".join(PHOTOS[p["slug"]]["credit"].replace("Photo: ", "For " + p["name"].lower() + ": ") for p in PERSONAS)
     return (head(title, desc, canon) + f'''
   <header>
     <h1 class="page-title">Find what fits you</h1>
@@ -254,6 +294,8 @@ def hub():
   <ul class="properties for-soon">
 {"".join(soon)}
   </ul>
+
+  <p class="for-credits-hub">Photos: {hubcredits}</p>
 
   <p class="for-contact">Missing yours? Tell us at <a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a>.</p>
 ''' + tail())
@@ -307,6 +349,11 @@ def persona_page(p):
     <p>{p["more"]}</p>
   </section>''')
     return (head(p["title"], p["desc"], canon) + f'''
+  <figure class="for-hero">
+    {pic(PHOTOS[p["slug"]]["key"], "hero", (1440, 960, 640), "(min-width: 1180px) 1072px, 92vw", PHOTOS[p["slug"]]["alt"], eager=True)}
+    <figcaption class="for-credit">{PHOTOS[p["slug"]]["credit"]}</figcaption>
+  </figure>
+
   <header>
     <p class="eyebrow"><a href="/for/">For you</a></p>
     <h1 class="page-title">{esc(p["h1"])}</h1>
