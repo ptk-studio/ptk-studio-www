@@ -789,3 +789,9 @@ a {
   border-radius: 999px;
   background: var(--card-border);
 }
+
+.paid-note {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
