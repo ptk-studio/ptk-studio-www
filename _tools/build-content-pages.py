@@ -120,6 +120,7 @@ def page(it, others):
   .site-more {{ display: flex; gap: 1rem; align-items: flex-start; margin: 0 0 2rem; }}
   .site-more img {{ min-width: 0; flex: 1 1 auto; height: auto; border-radius: 0.6rem; border: 1px solid rgba(128,128,128,0.3); }}
   .site-more img.phone {{ flex: 0 0 28%; max-width: 14rem; }}
+  @media (max-width: 34rem) {{ .site-more {{ flex-direction: column; }} .site-more img, .site-more img.phone {{ flex: none; width: 100%; max-width: none; }} }}
   .facts {{ margin: 0 0 2rem; padding-left: 1.2rem; line-height: 1.6; }}
   .related {{ list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.5rem; }}
 </style>
