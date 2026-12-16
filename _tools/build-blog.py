@@ -105,6 +105,10 @@ def build_tag_pages(ps):
 <link rel="alternate" type="application/rss+xml" title="Mochi Factory Blog" href="/blog/feed.xml">
 <link rel="stylesheet" href="../../../assets/site.css">
 <link rel="stylesheet" href="../../../assets/blog.css">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 </head>
 <body>
 <div class="page">
@@ -173,7 +177,7 @@ def build_feed(ps):
 def build_sitemap(ps, used=None):
     files = subprocess.run(["git", "-C", ROOT, "ls-files", "*.html"], capture_output=True, text=True, check=True).stdout.split()
     files += [f"blog/{p['slug']}/index.html" for p in ps]
-    files += [f"blog/tag/{slugify(t)}/index.html" for t in (used or {})]
+    # tag pages are noindex and stay out of the sitemap (check-blog-tags.py)
     def indexable(f):
         p = os.path.join(ROOT, f)
         if not os.path.isfile(p):  # tracked by git but deleted (e.g. a removed tag page)
