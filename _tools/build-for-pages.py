@@ -30,6 +30,15 @@ PRODUCTS = {
 DATA = ('<p class="for-data"><strong>How we handle your data.</strong> No ads, no accounts. '
         'The apps send only usage counts and crash reports.{more}</p>')
 
+DETAILS = ("No ads, no accounts. The apps send only usage counts and crash reports. "
+           "Details are on each app&rsquo;s privacy page.")
+TRAVEL_DATA = ("No ads, no accounts. Worldly and FramePop send only usage counts and crash reports. "
+               "Hidden America sends those too, and also sends the area of the map you are viewing to the National Park Service "
+               "and the name and town of a place you open to the Library of Congress; its optional guide sends data to Anthropic "
+               "only if you add your own key. Details are on each app&rsquo;s privacy page: "
+               '<a href="/apps/worldly/privacy/">Worldly</a>, <a href="/apps/hidden-america/privacy/">Hidden America</a>, '
+               '<a href="/apps/framepop/privacy/">FramePop</a>.')
+
 PERSONAS = [
     {
         "slug": "college-students", "name": "College students", "accent": "#3c6bcc",
@@ -53,7 +62,7 @@ PERSONAS = [
              ["Taking geography, political science, history or planning a semester abroad? Worldly is an offline reference to 197 countries and territories: capitals, populations, heads of state, public holidays and a dated history for each. Search by country, capital or country code, bookmark the ones you need, and read it on a plane or train with no signal."],
              [("Worldly", "/apps/worldly/", "worldly")]),
         ],
-        "after": [("How we handle your data", None)],
+        "data": DETAILS,
         "more": ('<a href="/apps/">Browse all Mochi Factory apps</a>, or see the other pages under <a href="/for/">/for/</a>.'),
     },
     {
@@ -85,7 +94,7 @@ PERSONAS = [
              "50 little ways to spoil each other, plus blank coupons to make your own. 6x9 paperback, 112 pages."),
         ],
         "books_after": 'Not sure which? See our <a href="/books/gifts-for-couples/">Gifts for couples</a> page: three books for two, from HoneyStorm.',
-        "after": [("How we handle your data", None)],
+        "data": DETAILS,
         "more": "",
     },
     {
@@ -110,7 +119,7 @@ PERSONAS = [
              ["Mochi Trip, a five-question day-by-day itinerary planner, and Photo Tidy-Up, which clears your iPhone photos month by month before you leave, are not on the App Store yet. We will add them when they are."],
              []),
         ],
-        "after": [("How we handle your data", None)],
+        "data": TRAVEL_DATA,
         "more": "",
     },
 ]
@@ -124,6 +133,7 @@ SOON = [
 STYLE = """<style>
   .for-icons { display: flex; gap: 0.5rem; margin: 0 0 0.75rem; }
   .for-icons img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: rgba(128,128,128,0.12); }
+  .page > header { margin-bottom: 2rem; }
   .for-sec { margin: 0 0 2rem; }
   .for-sec h2 { margin: 0 0 0.6rem; }
   .for-sec p { line-height: 1.6; margin: 0 0 1rem; }
@@ -289,7 +299,7 @@ def persona_page(p):
     more = (" " + p["more"]) if p["more"] else ""
     secs.append(f'''  <section class="for-sec">
     <h2>How we handle your data</h2>
-    <p>No ads, no accounts. The apps send only usage counts and crash reports.{" Details are on each app&rsquo;s privacy page." if p["slug"] == "college-students" else ""}</p>
+    <p>{p["data"]}</p>
   </section>''')
     if p["more"]:
         secs.append(f'''  <section class="for-sec">
