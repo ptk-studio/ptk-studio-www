@@ -19,6 +19,13 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/sub.css">
 <style>
+  .for-hero { margin: 0 0 1.75rem; }
+  .for-hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; border-radius: 20px; background: rgba(128,128,128,0.15); }
+  .for-credit { margin: 0.5rem 0 0; font-size: 0.78rem; color: var(--faint, #777); }
+  .for-credit a { text-decoration: underline; }
+  .for-card-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; margin: 0 0 0.9rem; background: rgba(128,128,128,0.15); }
+  .for-credits-hub { margin: 1.5rem 0 0; font-size: 0.78rem; color: var(--faint, #777); line-height: 1.5; }
+  @media (max-width: 600px) { .for-hero img { aspect-ratio: 4 / 3; } }
   .for-icons { display: flex; gap: 0.5rem; margin: 0 0 0.75rem; }
   .for-icons img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: rgba(128,128,128,0.12); }
   .page > header { margin-bottom: 2rem; }
@@ -50,6 +57,11 @@
 <script src="/assets/sub.js" defer></script>
 <!-- CTOP:END -->
 <div class="page">
+
+  <figure class="for-hero">
+    <img src="/img/for/travel-hero-1440.webp" srcset="/img/for/travel-hero-1440.webp 1440w, /img/for/travel-hero-960.webp 960w, /img/for/travel-hero-640.webp 640w" sizes="(min-width: 1180px) 1072px, 92vw" width="1440" height="630" alt="A turquoise mountain lake in the Rockies, with snow-capped peaks reflected in the water." fetchpriority="high" decoding="async">
+    <figcaption class="for-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg">Gorgo</a>, public domain, cropped.</figcaption>
+  </figure>
 
   <header>
     <p class="eyebrow"><a href="/for/">For you</a></p>
