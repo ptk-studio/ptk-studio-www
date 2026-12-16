@@ -42,9 +42,9 @@ TRAVEL_DATA = ("No ads, no accounts. Worldly and FramePop send only usage counts
 # persona slug -> photo (files in img/for/, see img/CREDITS.md). alt text describes the picture only.
 PHOTOS = {
     "college-students": {
-        "key": "college", "alt": "A college lawn in autumn, with red and gold trees and a few students walking in the distance.",
-        "credit": ('Photo: <a href="https://commons.wikimedia.org/wiki/File:Abby_Campus_Autumn_2018-13_(45437104931).jpg">University of the Fraser Valley</a>, '
-                   '<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.'),
+        "key": "college", "alt": "An empty college lawn in autumn, with orange and red leaves in front of a brick building with arched doorways.",
+        "credit": ('Photo: <a href="https://commons.wikimedia.org/wiki/File:Autumn_at_Hendricks_Hall_on_the_University_of_Oregon_campus.jpg">Rick Obst</a>, '
+                   '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.'),
     },
     "couples": {
         "key": "couples", "alt": "A quiet restaurant in the evening, with warm paper lanterns over tables set for two.",
