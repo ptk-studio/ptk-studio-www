@@ -2,7 +2,7 @@
 """Build /content/<slug>/ pages (one per site on /content/), update the /content/ card links and sitemap.xml.
 
 Facts come only from the sites themselves (read 2026-12-16). Re-run is idempotent.
-Screenshot content/<slug>/site.webp is shown when the file exists.
+Screenshots (img/desktop-1.webp, desktop-2.webp, phone-1.webp under content/<slug>/) are made by the designer seat.
 """
 import html
 import pathlib
@@ -181,6 +181,7 @@ def main():
     old = "Twenty-six generators that draw in the browser and print at true paper dimensions &mdash; a 5&nbsp;mm square really measures 5&nbsp;mm. No account, no watermark, nothing uploaded."
     new = "Thirty printables that draw in the browser and print at true paper dimensions &mdash; a 5&nbsp;mm square really measures 5&nbsp;mm."
     s = s.replace(old, new)
+    s = s.replace(' &#8599;</span>', '</span>')  # cards open internal pages; the arrow stays on the Visit button
     p.write_text(s)
     sm = ROOT / "sitemap.xml"; s = sm.read_text()
     anchor = "  <url><loc>https://mochi-factory.com/content/</loc></url>\n"
