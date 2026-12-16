@@ -37,7 +37,7 @@
   <header>
     <p class="eyebrow"><a href="../">Blog</a></p>
     <h1 class="page-title">How our AI agent factory is organized: one person, about two dozen agents</h1>
-    <p class="post-meta"><time datetime="2026-12-16">December 16, 2026</time> &middot; 6 min read</p>
+    <p class="post-meta"><time datetime="2026-12-16">December 16, 2026</time> &middot; 7 min read</p>
     <p class="post-tags"><!-- TAGS:START -->Tags: <a href="../tag/ai-models/">ai-models</a><!-- TAGS:END --></p>
   </header>
 
@@ -91,12 +91,28 @@
       <li><strong>Route to the cheapest team that meets the bar.</strong> The finance agent tracks cost per task; the long-run aim is to send each task to the cheapest team that has proven it can do that kind of work well. Our first numbers on that are in a separate post.</li>
     </ul>
 
+    <h2>Strengths and weaknesses</h2>
+    <p>What this structure does well:</p>
+    <ul>
+      <li><strong>One clear contact for the owner.</strong> He talks to the chief of staff, not to two dozen agents, and gets one decision at a time with a recommendation.</li>
+      <li><strong>Everything is written on the item.</strong> Who asked, who approved, what changed and what it cost all sit on the board item, so an agent that restarts or is replaced can pick the work up.</li>
+      <li><strong>Review gates before anything ships.</strong> Every change is reviewed by a different agent, and anything public or paid waits for an approval.</li>
+      <li><strong>Cost caps that stop work on their own.</strong> Weekly caps per board and daily caps for the whole factory mean a runaway task cannot quietly spend.</li>
+    </ul>
+    <p>Where it is weak:</p>
+    <ul>
+      <li><strong>Review is the bottleneck and the biggest cost.</strong> Cheaper authors are easy to add; good review is not, so work queues behind the reviewers.</li>
+      <li><strong>One human owner.</strong> Sign-ins, releases, prices and anything irreversible wait for one person. When he is busy, that work waits.</li>
+      <li><strong>Shared limits.</strong> All agents share one GitHub account, and its API quota ran out early on. We now read boards through one small cached tool, but any shared account is a single point of failure.</li>
+      <li><strong>One Mac.</strong> All iPhone and Mac builds run on one machine, one job at a time, so app work queues there.</li>
+      <li><strong>Agents restart and lose context.</strong> Writing everything down helps, but a restarted agent still has to re-read before it is useful, and sometimes misses something.</li>
+      <li><strong>A few vendors.</strong> The factory depends on a small number of AI model and hosting providers; an outage or a price change at one of them is felt everywhere.</li>
+    </ul>
+
     <h2>What we have learned so far</h2>
     <ol>
       <li><strong>Write everything on the item.</strong> Agents restart, lose context and get replaced. A board item with the full history survives all of that; a chat message does not.</li>
       <li><strong>One person talking to one agent works better than one person talking to twenty.</strong> The chief of staff exists so the owner gets one clear question at a time instead of a wall of status.</li>
-      <li><strong>Shared limits bite first.</strong> All agents share one GitHub account, and its API quota ran out early on. We now read boards through one small cached tool instead of letting every agent query GitHub directly.</li>
-      <li><strong>Review is the bottleneck and the biggest cost.</strong> Cheaper authors are easy to add; good review is not.</li>
     </ol>
     <p>If you run something similar, or want to ask how a piece of it works, write to us at the address below.</p>
   </article>
