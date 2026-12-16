@@ -7,7 +7,7 @@
    - The choice is remembered in localStorage and can be changed from any
      element with id="ptk-consent" (a footer link).
    - One page_view per page load (GA4's default for gtag 'config'), with app_id
-     on /apps/<slug>/ pages. Also store_link_click and scroll_depth events.
+     on /apps/<slug>/ pages. Also store_link_click, book_buy_click and scroll_depth events.
 
    The measurement ID is a public identifier, not a secret.
    ptk-studio#129 (Baseline: analytics). */
@@ -42,6 +42,18 @@
         app_id: slug || 'none',
         store: 'app_store',
         placement: a.getAttribute('data-placement') || (u ? u[1] : 'link'),
+        transport_type: 'beacon'
+      });
+    }, true);
+    /* book_buy_click {book, placement}: a "Buy on Amazon" button on /books/<slug>/. */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a.buy[href*="amazon."]');
+      if (!a) return;
+      var m = location.pathname.match(/^\/books\/([^\/]+)\//);
+      var all = document.querySelectorAll('a.buy[href*="amazon."]');
+      window.gtag('event', 'book_buy_click', {
+        book: m ? m[1] : 'none',
+        placement: all.length > 1 && a === all[all.length - 1] ? 'bottom' : 'top',
         transport_type: 'beacon'
       });
     }, true);
