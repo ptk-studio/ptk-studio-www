@@ -163,12 +163,11 @@ body {
 
 /* Page body */
 .page { padding-top: 2.25rem; }
-/* One gap between a lede (page header, or a section's intro line) and the block under it,
-   for every section page (apps, books, youtube, content, ...). Without it the
-   lede touched the first cards on pages with no .section-label in between.
-   Checked in CI by _tools/check-spacing.py. */
-.page > header + :not(.section-label),
-.page-lede + .properties { margin-top: 2rem; }
+/* Gap under a lede: the page header, or a section's intro line, never touches the
+   block below it. Margins collapse to the larger, so a page that sets its own
+   bigger margin keeps it. Checked in CI by _tools/check-spacing.py. */
+.page > header { margin-bottom: 2rem; }
+.page > .page-lede { margin-bottom: 1.5rem; }
 h1, .page-title {
   font-weight: 800;
   letter-spacing: -0.02em;
