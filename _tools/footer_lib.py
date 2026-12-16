@@ -25,11 +25,14 @@ def pages():
             yield rel
 def is_stub(html):
     return 'http-equiv="refresh"' in html or "This page has moved" in html
+PTK_APPS = {"hanzi-echo", "list", "love-coupons", "passport-photo", "photo-tidy-up"}  # apps published by PTK Ventures LLC (kept from their old footers)
 def app_line(rel):
     """Per-app Support/Privacy policy links (App Store legal pages), only if that app has them."""
     parts = rel.split(os.sep)
     if len(parts) >= 3 and parts[0] == "apps" and parts[1] != "category":
         s = parts[1]; out = []
+        if s in PTK_APPS: out.append("PTK Ventures LLC")
+        if len(parts) > 3 or parts[2] != "index.html": out.append(f'<a href="/apps/{s}/">App page</a>')
         for k, label in (("support", "Support"), ("privacy", "Privacy policy")):
             if os.path.exists(os.path.join(ROOT, "apps", s, k, "index.html")):
                 out.append(f'<a href="/apps/{s}/{k}/">{label}</a>')
