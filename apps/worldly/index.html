@@ -47,7 +47,7 @@
   .bento div { padding: 1.25rem 1.5rem 1.6rem; }
   .bento h3 { margin: 0 0 0.5rem; font-size: 1.2rem; letter-spacing: -0.01em; }
   .bento p { margin: 0; color: #0e1330e0; }
-  .tag { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--indigo); color: var(--on-indigo); font: 600 0.7rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+  .newtag { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--indigo); color: var(--on-indigo); font: 600 0.7rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .shots img { width: 100%; height: auto; border-radius: 1.4rem; display: block; border: 1px solid var(--line); }
   .shots figure { margin: 0; }
@@ -70,6 +70,7 @@
     .shots figure { scroll-snap-align: center; }
     .stats { grid-template-columns: repeat(2, 1fr); }
   }
+  @media (max-width: 34rem) { .hero-art .collage { display: none; } .hero-art { min-height: 0; } }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/worldly/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -160,7 +161,7 @@
 
   <section>
     <h2>See it</h2>
-    <p class="tag">New design</p>
+    <p class="newtag">New design</p>
     <div class="shots">
       <figure><img src="/apps/worldly/img/m1-light-countries.webp" width="600" height="1304" alt="Countries screen in the new design, with a tile for each country" loading="lazy"><figcaption>Countries</figcaption></figure>
       <figure><img src="/apps/worldly/img/m1-light-countries-search.webp" width="600" height="1304" alt="Searching the Countries screen in the new design" loading="lazy"><figcaption>Search</figcaption></figure>
