@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Mochi Gym — Training Log with a Muscle Map | iPhone app</title>
 <meta name="description" content="Mochi Gym is an iPhone training log that shows your training on a muscle map. No account needed, and your log stays on your phone. From Mochi Factory.">
 
@@ -144,12 +145,17 @@
   }
   .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
   .points p { margin: 0; color: var(--muted); }
+  .shots figure { margin: 0; }
+  .shots figcaption { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--muted); }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
   .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
   @media (max-width: 34rem) {
     .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
     .shots img { scroll-snap-align: center; }
   }
+  .hero-img { margin: 1.5rem 0 0; }
+  .hero-img img { width: 100%; max-width: 360px; margin: 0 auto; height: auto; border-radius: 1rem; display: block; }
+  .hero-img figcaption { margin: 0.5rem 0 0; font-size: 0.9rem; color: var(--muted); }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/gym/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -203,14 +209,16 @@
 
   <p><a class="store-badge" data-product="gym" data-store="gym" href="https://apps.apple.com/app/id6806344752?ct=mf-www-gym&amp;pt=128751033&amp;mt=8&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=gym-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
 
+  <figure class="hero-img"><img src="/apps/gym/img/01.webp" width="600" height="1304" alt="Mochi Gym muscle map beside the Workouts screen"><figcaption>Your week, on a map. The map fills in as you log sets.</figcaption></figure>
+
   <h2>See it</h2>
 
   <div class="shots">
-    <img src="/apps/gym/img/01.webp" width="600" height="1304" alt="Mochi Gym Browse screen with a front-view muscle map showing trained and recovering muscles in a sample week" loading="lazy">
-    <img src="/apps/gym/img/02.webp" width="600" height="1304" alt="Browse screen with the Show a sample week switch off and only the chest highlighted as trained" loading="lazy">
-    <img src="/apps/gym/img/03.webp" width="600" height="1304" alt="Workouts screen with a Quick Workout button and a history of chest, back and quads days" loading="lazy">
-    <img src="/apps/gym/img/04.webp" width="600" height="1304" alt="Settings screen with units, rest timer and privacy options" loading="lazy">
-    <img src="/apps/gym/img/05.webp" width="600" height="1304" alt="Browse screen in dark mode with the muscle map" loading="lazy">
+    <figure><img src="/apps/gym/img/01.webp" width="600" height="1304" alt="Mochi Gym Browse screen with a front-view muscle map showing trained and recovering muscles in a sample week" loading="lazy"><figcaption>Your week, on a map</figcaption></figure>
+    <figure><img src="/apps/gym/img/02.webp" width="600" height="1304" alt="Browse screen with the Show a sample week switch off and only the chest highlighted as trained" loading="lazy"><figcaption>Sample week off, only yours</figcaption></figure>
+    <figure><img src="/apps/gym/img/03.webp" width="600" height="1304" alt="Workouts screen with a Quick Workout button and a history of chest, back and quads days" loading="lazy"><figcaption>Quick workout, full history</figcaption></figure>
+    <figure><img src="/apps/gym/img/04.webp" width="600" height="1304" alt="Settings screen with units, rest timer and privacy options" loading="lazy"><figcaption>Units, rest timer, privacy</figcaption></figure>
+    <figure><img src="/apps/gym/img/05.webp" width="600" height="1304" alt="Browse screen in dark mode with the muscle map" loading="lazy"><figcaption>Dark mode, same map</figcaption></figure>
   </div>
 
   <h2>What it is</h2>
