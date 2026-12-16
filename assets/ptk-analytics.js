@@ -31,6 +31,7 @@
 
   /* Events (only run after consent, so nothing here fires without it):
      store_link_click {app_id, store, placement}: any link to the App Store.
+     persona_card_click {persona, target, placement}: /for/ cards and persona-page product links.
      scroll_depth {app_id, percent}: first time 25/50/75/90 is passed.
      No personal data; only the page's app slug and the link position. */
   function track(slug) {
@@ -54,6 +55,18 @@
       window.gtag('event', 'book_buy_click', {
         book: m ? m[1] : 'none',
         placement: all.length > 1 && a === all[all.length - 1] ? 'bottom' : 'top',
+        transport_type: 'beacon'
+      });
+    }, true);
+    /* persona_card_click {persona, target, placement}: a card on /for/ (placement hub), or a product
+       link on a /for/<persona>/ page (placement page, target = the product). */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-persona]');
+      if (!a) return;
+      window.gtag('event', 'persona_card_click', {
+        persona: a.getAttribute('data-persona'),
+        target: a.getAttribute('data-target') || 'persona_page',
+        placement: a.getAttribute('data-placement') || 'page',
         transport_type: 'beacon'
       });
     }, true);

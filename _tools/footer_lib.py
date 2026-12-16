@@ -50,6 +50,7 @@ def block(rel, html=""):
         '    <a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span>\n'
         '    <span>&copy; 2026 Mochi Factory</span> <span class="dot">&middot;</span>\n'
         '    <a href="/blog/">Blog</a> <span class="dot">&middot;</span>\n'
+        '    <a href="/for/">For you</a> <span class="dot">&middot;</span>\n'
         '    <a href="/privacy/">Privacy</a> <span class="dot">&middot;</span>\n'
         '    <a href="https://x.com/MochiFactory88" rel="me noopener" target="_blank" aria-label="Mochi Factory on X (@MochiFactory88)">X</a> <span class="dot">&middot;</span>\n'
         '    <a href="https://www.reddit.com/user/Mochi-Factory/" rel="me noopener" target="_blank" aria-label="Mochi Factory on Reddit (u/Mochi-Factory)">Reddit</a>' + consent + '\n'
