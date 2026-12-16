@@ -21,7 +21,15 @@
     return navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
            navigator.globalPrivacyControl === true;
   }
-  function granted() { return !refused() && stored() === 'yes'; }
+  /* Internal opt-out: ?mf_internal=1 sets a localStorage flag and GA4 is never loaded on this browser
+     (no banner either); ?mf_internal=0 clears it. No GA4 Admin settings involved. */
+  var INTERNAL_KEY = 'ptk.analytics.internal';
+  try {
+    var q = location.search.match(/[?&]mf_internal=([01])(?:&|$)/);
+    if (q) { if (q[1] === '1') localStorage.setItem(INTERNAL_KEY, '1'); else localStorage.removeItem(INTERNAL_KEY); }
+  } catch (e) {}
+  function internal() { try { return localStorage.getItem(INTERNAL_KEY) === '1'; } catch (e) { return false; } }
+  function granted() { return !refused() && !internal() && stored() === 'yes'; }
 
   /* /apps/<slug>/... -> "<slug>"; empty elsewhere. Sent as app_id. */
   function appSlug() {
@@ -31,6 +39,8 @@
 
   /* Events (only run after consent, so nothing here fires without it):
      store_link_click {app_id, store, placement}: any link to the App Store.
+     app_click {product, destination, page}: every link to an app, store or book.
+     persona_card_click {persona, target, placement}: /for/ cards and persona-page product links.
      scroll_depth {app_id, percent}: first time 25/50/75/90 is passed.
      No personal data; only the page's app slug and the link position. */
   function track(slug) {
@@ -54,6 +64,52 @@
       window.gtag('event', 'book_buy_click', {
         book: m ? m[1] : 'none',
         placement: all.length > 1 && a === all[all.length - 1] ? 'bottom' : 'top',
+        transport_type: 'beacon'
+      });
+    }, true);
+    /* app_click {product, destination, page}: any link to an app, store or book, site-wide.
+       destination: app_store | amazon | play_store | app_page | book_page. product: data-target, else the
+       App Store ct= name, else the app/book slug in the link or page path, else the Amazon ASIN. */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (x) { return; }
+      var dest = '', product = '';
+      if (u.hostname === 'apps.apple.com') {
+        dest = 'app_store';
+        var ct = u.search.match(/[?&]ct=(?:mf-www-)?([^&]+)/);
+        product = ct ? ct[1] : '';
+      } else if (/(^|\.)amazon\./.test(u.hostname)) {
+        dest = 'amazon';
+        var d = u.pathname.match(/\/dp\/([A-Z0-9]+)/);
+        var pb = location.pathname.match(/^\/books\/([^\/]+)\//);
+        product = pb ? pb[1] : (d ? d[1] : '');
+      } else if (u.hostname === 'play.google.com') {
+        dest = 'play_store';
+      } else if (u.hostname === location.hostname) {
+        var m = u.pathname.match(/^\/(apps|books)\/([^\/]+)\/$/);
+        if (!m || m[2] === 'category') return;
+        dest = m[1] === 'apps' ? 'app_page' : 'book_page';
+        product = m[2];
+      } else return;
+      product = a.getAttribute('data-target') || product || slug || 'none';
+      window.gtag('event', 'app_click', {
+        product: product,
+        destination: dest,
+        page: location.pathname,
+        transport_type: 'beacon'
+      });
+    }, true);
+    /* persona_card_click {persona, target, placement}: a card on /for/ (placement hub), or a product
+       link on a /for/<persona>/ page (placement page, target = the product). */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-persona]');
+      if (!a) return;
+      window.gtag('event', 'persona_card_click', {
+        persona: a.getAttribute('data-persona'),
+        target: a.getAttribute('data-target') || 'persona_page',
+        placement: a.getAttribute('data-placement') || 'page',
         transport_type: 'beacon'
       });
     }, true);
@@ -98,6 +154,7 @@
   }
 
   function set(yes) {
+    if (internal()) { refreshToggle(); return; }
     remember(yes ? 'yes' : 'no');
     var bar = document.getElementById('ptk-consent-bar');
     if (bar) bar.remove();
@@ -107,7 +164,7 @@
   }
 
   function banner() {
-    if (refused() || stored()) return;
+    if (refused() || internal() || stored()) return;
     var bar = document.createElement('div');
     bar.id = 'ptk-consent-bar';
     bar.setAttribute('role', 'region');
