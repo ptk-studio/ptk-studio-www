@@ -79,9 +79,15 @@ def page(it, others):
     desc = html.escape(f"{pn}: {plain(it['lede'])} {plain(it['what'])}", quote=True)
     canon = f"https://mochi-factory.com/content/{slug}/"
     shot = ""
-    if (ROOT / "content" / slug / "site.webp").exists():
+    img = ROOT / "content" / slug / "img"
+    if (img / "desktop-1.webp").exists():
+        a = html.escape(it["alt"], quote=True)
         shot = (f'\n  <p class="site-shot"><a href="{it["url"]}" target="_blank" rel="noopener">'
-                f'<img src="/content/{slug}/site.webp" width="1200" height="750" alt="{html.escape(it["alt"], quote=True)}" loading="lazy"></a></p>\n')
+                f'<img src="/content/{slug}/img/desktop-1.webp" width="1200" height="750" alt="{a}"></a></p>\n'
+                f'  <div class="site-more">\n'
+                f'    <img src="/content/{slug}/img/desktop-2.webp" width="1200" height="750" alt="{a}, further down" loading="lazy">\n'
+                f'    <img class="phone" src="/content/{slug}/img/phone-1.webp" width="600" height="1200" alt="{a} on a phone" loading="lazy">\n'
+                f'  </div>\n')
     facts = "\n".join(f"    <li>{f}</li>" for f in it["facts"])
     rel = [f'    <li><a href="/{p.lstrip("/")}">{t}</a></li>' for p, t in it["related"]]
     rel += [f'    <li><a href="/content/{o["slug"]}/">{o["name"]}</a></li>' for o in others]
@@ -111,6 +117,9 @@ def page(it, others):
   .visit:hover {{ filter: brightness(1.08); }}
   .site-shot {{ margin: 0 0 2rem; }}
   .site-shot img {{ display: block; width: 100%; height: auto; border-radius: 0.6rem; border: 1px solid rgba(128,128,128,0.3); }}
+  .site-more {{ display: flex; gap: 1rem; align-items: flex-start; margin: 0 0 2rem; }}
+  .site-more img {{ min-width: 0; flex: 1 1 auto; height: auto; border-radius: 0.6rem; border: 1px solid rgba(128,128,128,0.3); }}
+  .site-more img.phone {{ flex: 0 0 28%; max-width: 14rem; }}
   .facts {{ margin: 0 0 2rem; padding-left: 1.2rem; line-height: 1.6; }}
   .related {{ list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.5rem; }}
 </style>
