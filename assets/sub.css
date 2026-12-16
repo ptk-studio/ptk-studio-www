@@ -163,6 +163,12 @@ body {
 
 /* Page body */
 .page { padding-top: 2.25rem; }
+/* A card list that follows a lede directly (no section label, not .top) got no gap and
+   touched it (/content/, the "Paid, one time" strip on /apps/). .page is a flex column
+   on most pages, so margins do NOT collapse: only these exact cases get a margin, every
+   other page keeps the gap it has. Checked in CI by _tools/check-spacing.py. */
+.page > header + .properties:not(.top) { margin-top: 2rem; }
+.page > .page-lede + .properties { margin-top: 1.5rem; }
 h1, .page-title {
   font-weight: 800;
   letter-spacing: -0.02em;
