@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AI coding team is cheapest per merged pull request? Our first numbers &middot; Mochi Factory Blog</title>
+<meta name="description" content="We compared four kinds of AI coding team on 221 reviewed pull requests over ten days: cost per merged PR, first-pass rate and review share. Small samples, honest caveats.">
+<meta property="article:published_time" content="2026-12-16">
+<meta name="ptk:reading-minutes" content="5">
+<meta property="article:tag" content="ai-models">
+<link rel="canonical" href="https://mochi-factory.com/blog/ai-coding-teams-cost-per-merged-pull-request/">
+<link rel="alternate" type="application/rss+xml" title="Mochi Factory Blog" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which AI coding team is cheapest per merged pull request? Our first numbers">
+<meta property="og:description" content="We compared four kinds of AI coding team on 221 reviewed pull requests over ten days: cost per merged PR, first-pass rate and review share. Small samples, honest caveats.">
+<meta property="og:url" content="https://mochi-factory.com/blog/ai-coding-teams-cost-per-merged-pull-request/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Which AI coding team is cheapest per merged pull request? Our first numbers","description":"We compared four kinds of AI coding team on 221 reviewed pull requests over ten days: cost per merged PR, first-pass rate and review share. Small samples, honest caveats.","datePublished":"2026-12-16","url":"https://mochi-factory.com/blog/ai-coding-teams-cost-per-merged-pull-request/","author":{"@type":"Organization","name":"Mochi Factory","url":"https://mochi-factory.com/"},"publisher":{"@type":"Organization","name":"Mochi Factory"},"keywords":"ai-models"}
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/sub.css">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+  <header>
+    <p class="eyebrow"><a href="../">Blog</a></p>
+    <h1 class="page-title">Which AI coding team is cheapest per merged pull request? Our first numbers</h1>
+    <p class="post-meta"><time datetime="2026-12-16">December 16, 2026</time> &middot; 5 min read</p>
+    <p class="post-tags"><!-- TAGS:START -->Tags: <a href="../tag/ai-models/">ai-models</a><!-- TAGS:END --></p>
+  </header>
+
+  <article class="post-body">
+    <p>We asked a simple question: are the cheaper DeepSeek-based coding teams actually cheaper once review and rework are counted, or do they just look cheap? We have run several kinds of AI coding team side by side for a few weeks, so we pulled the numbers. <strong>This is a first look on small samples, not a benchmark.</strong> Every dollar figure below is an estimate (est.).</p>
+    <h2>The window and the samples</h2>
+    <p>December 7 to 16, 2026. We counted only pull requests (PRs) that went through our reviewer and were merged: <strong>221 PRs in total</strong>. We grouped the teams by the model they use, not by name, because the same model family backs several teams.</p>
+    <h2>What we found</h2>
+    <table class="post-table"><thead><tr><th>Team type</th><th>Merged PRs reviewed</th><th>Passed review first time</th><th>All-in cost per PR (est.)</th></tr></thead><tbody><tr><td>A Claude team</td><td>135</td><td>59%</td><td>$4.92</td></tr><tr><td>A DeepSeek team (OpenCode)</td><td>65</td><td>66%</td><td><strong>$2.21</strong></td></tr><tr><td>A Codex team</td><td>9</td><td>89%</td><td>$2.30</td></tr><tr><td>An Antigravity team</td><td>12</td><td>8%</td><td>$4.60</td></tr></tbody></table>
+    <p><strong>All-in</strong> means author cost plus review cost plus rework cost, per merged PR.</p>
+    <ul>
+      <li><strong>DeepSeek was about 2.2 times cheaper per merged PR</strong> than Claude, with a similar first-pass rate. This is the one comparison where we have enough PRs (65 and 135) to call it medium confidence.</li>
+      <li><strong>The author is not where the money goes for DeepSeek.</strong> Writing the code cost about $0.12 per PR. Review was about 93% of its all-in cost, because our reviewer is a Claude model. The cheap author does not make the review cheaper.</li>
+      <li><strong>Codex looks good but n=9.</strong> Nine PRs is too few to rank it. Treat 89% first pass as a prompt to keep measuring.</li>
+      <li><strong>Antigravity had the lowest first-pass rate</strong> (1 of 12), which is where the rework cost came from. n=12, so low confidence too.</li>
+    </ul>
+    <h2>How we counted</h2>
+    <ul>
+      <li><strong>List prices versus our flat plan.</strong> Our Claude teams run on a flat monthly subscription, so <strong>their real cash cost for this window is $0</strong> on top of the plan. We show them at the equivalent API list price (about $293 for the window, est.) so they can be compared with teams billed per use. If you already pay a flat plan, the Claude column is much cheaper for you than it looks here. The DeepSeek teams are billed per use, and their metered spend was roughly $8 for the whole window (est.).</li>
+      <li><strong>Author cost per PR.</strong> Each team type's window cost is split across its PRs by size: an extra-small PR counts 1, small 2, medium 4, large 8. Size is the reviewer's label, so a PR counted as large takes eight times the share of an extra-small one.</li>
+      <li><strong>Review cost.</strong> Each review round costs about $1.49 at list price (est.), the average for our reviewer. A PR gets one round, plus one for every extra round after a failed first pass.</li>
+      <li><strong>Rework cost.</strong> For every extra round we assume the author spends half its original cost fixing the PR. That 50% is our assumption, not a measurement.</li>
+    </ul>
+    <h2>What this does not show</h2>
+    <ul>
+      <li><strong>Small samples.</strong> Codex n=9 and Antigravity n=12 are not enough to rank them. A fifth type of team, with 5 PRs, is not comparable and is left out.</li>
+      <li><strong>The work is not identical.</strong> Teams got different tasks. PR size mix evens some of that out, but not all.</li>
+      <li><strong>Estimates on both sides.</strong> The Claude figures are list-price equivalents, not invoices. The review figure is an average, not measured per PR. The rework rule is an assumption.</li>
+      <li><strong>Per-app numbers are low confidence.</strong> We also split cost by app. Only three repositories have 10 or more PRs. For every other app the numbers rest on a handful of PRs, so we are not publishing them.</li>
+      <li><strong>Quality is only first-pass review.</strong> It does not tell us whether the merged code is good in the long run.</li>
+    </ul>
+    <h2>What we take from it</h2>
+    <ol>
+      <li><strong>Cheaper authors do cut the bill, but review is now the largest cost.</strong> If we want the next saving, it is in review, not in the author model.</li>
+      <li><strong>The flat plan changes the answer.</strong> At list price DeepSeek wins. On a flat plan we are already paying for, the Claude teams cost nothing extra for this window.</li>
+      <li><strong>We will re-run this</strong> when the samples are larger, especially for Codex and Antigravity.</li>
+    </ol>
+  </article>
+
+  <footer>
+    <p><a href="../">&#8592; All posts</a> <span class="dot">&middot;</span> <a href="/blog/feed.xml">RSS</a></p>
+    <p><a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span> <a href="/privacy/">Privacy</a> &middot; <a href="#" id="ptk-consent">Usage stats</a> <span class="dot">&middot;</span> <a href="https://x.com/MochiFactory88" rel="me noopener" target="_blank" aria-label="Mochi Factory on X (@MochiFactory88)">@MochiFactory88</a> <span class="dot">&middot;</span> <a href="https://www.reddit.com/user/Mochi-Factory/" rel="me noopener" target="_blank" aria-label="Mochi Factory on Reddit (u/Mochi-Factory)">u/Mochi-Factory</a></p>
+  </footer>
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+</body>
+</html>
