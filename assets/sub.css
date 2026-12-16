@@ -163,11 +163,12 @@ body {
 
 /* Page body */
 .page { padding-top: 2.25rem; }
-/* One gap between a page header (title + lede) and the first block under it,
+/* One gap between a lede (page header, or a section's intro line) and the block under it,
    for every section page (apps, books, youtube, content, ...). Without it the
    lede touched the first cards on pages with no .section-label in between.
    Checked in CI by _tools/check-spacing.py. */
-.page > header + :not(.section-label) { margin-top: 2rem; }
+.page > header + :not(.section-label),
+.page-lede + .properties { margin-top: 2rem; }
 h1, .page-title {
   font-weight: 800;
   letter-spacing: -0.02em;

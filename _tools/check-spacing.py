@@ -21,7 +21,8 @@ JS = """
 (min) => {
   const out = [];
   const sels = [".page", ".page > header", "ul.properties", "ul.post-list"];
-  const vis = e => { const r = e.getBoundingClientRect(); const c = getComputedStyle(e);
+  const vis = e => e.tagName !== "FOOTER" && // footer spaces itself with padding-top, no border
+     { const r = e.getBoundingClientRect(); const c = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && c.visibility !== "hidden" && c.position !== "fixed" && c.position !== "absolute"; };
   const name = e => e.tagName.toLowerCase() + (e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\\s+/).join(".") : "");
   for (const sel of sels) for (const box of document.querySelectorAll(sel)) {
