@@ -8,148 +8,69 @@
 
 <style>
   :root {
-    --bg: #fbfaf8;
-    --fg: #16150f;
-    --muted: #16150f99;
-    --faint: #16150f5c;
-    --line: #16150f1f;
-    --card: #16150f08;
-    --card-hover: #16150f12;
+    --bg: #F2F0FF; --fg: #0E1330; --muted: #0E1330b3; --faint: #0E13308c; --line: #0E13301f;
+    --card: #ffffff; --indigo: #3B2CF0; --on-indigo: #ffffff;
+    --coral: #FF6B4A; --violet: #A98BFF; --blue: #4C8DFF; --green: #2ED3A0; --ink: #0E1330;
+    --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0e0e0d;
-      --fg: #ecebe6;
-      --muted: #ecebe6a6;
-      --faint: #ecebe666;
-      --line: #ecebe626;
-      --card: #ecebe60a;
-      --card-hover: #ecebe614;
-    }
+    :root { --bg: #0C1030; --fg: #ecebf7; --muted: #ecebf7b3; --faint: #ecebf78c; --line: #ecebf726; --card: #ffffff0d; --indigo: #B8B0FF; --on-indigo: #0C1030; }
   }
-
   * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.5;
-  }
-
-  .page {
-    max-width: 46rem;
-    margin: 0 auto;
-    padding: 5rem 1.5rem 4rem;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
-
-  .eyebrow {
-    margin: 0;
-    font: 500 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  h1 {
-    margin: 1.75rem 0 0;
-    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
-
-  .sub { margin: 1rem 0 0; color: var(--muted); }
-
-  h2 {
-    margin: 3.25rem 0 1rem;
-    font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--faint);
-  }
-
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; }
+  .page { max-width: 70rem; margin: 0 auto; padding: 4rem 1.5rem 4rem; display: flex; flex-direction: column; min-height: 100vh; }
   p { margin: 0 0 1rem; }
-
-  .qa {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 1rem;
-  }
-
-  .qa li {
-    padding: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--card);
-  }
-
-  .q { margin: 0 0 0.6rem; font-weight: 600; }
-  .a { margin: 0; color: var(--muted); }
-
-  .contact {
-    margin-top: 1rem;
-    padding: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--card);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .contact::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: #1b5176;
-    opacity: 0.55;
-  }
-
   a { color: inherit; text-underline-offset: 0.2em; }
   a:hover { color: var(--muted); }
-
-  footer {
-    margin-top: auto;
-    padding-top: 4rem;
-    font-size: 0.85rem;
-    color: var(--faint);
+  .eyebrow { margin: 0; font: 500 0.78rem/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--indigo); }
+  h1 { margin: 1.25rem 0 0; font-size: clamp(2rem, 5.2vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+  h2 { margin: 0 0 1rem; font: 500 0.7rem/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); }
+  .sub { margin: 1.25rem 0 0; color: var(--muted); font-size: 1.1rem; max-width: 34rem; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+  .hero .store-badge { margin: 1.5rem 0 0.5rem; }
+  .hero .note { margin: 0; font: 500 0.8rem/1.4 var(--mono); color: var(--muted); }
+  .hero-art { position: relative; display: flex; justify-content: center; align-items: center; min-height: 28rem; }
+  .hero-art .collage { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0.9; }
+  .phone { position: relative; width: min(16rem, 62%); border: 8px solid var(--ink); border-radius: 2.2rem; overflow: hidden; background: var(--ink); box-shadow: 0 1.5rem 3rem #0e133038; }
+  .phone img { display: block; width: 100%; height: auto; }
+  .stats { list-style: none; margin: 3rem 0 0; padding: 1.25rem 0; border-block: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; }
+  .stats b { display: block; font: 600 1.9rem/1.1 var(--mono); letter-spacing: -0.02em; color: var(--indigo); }
+  .stats span { font: 500 0.72rem/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  section { margin-top: 3.5rem; }
+  .bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .bento li { border-radius: 1.5rem; overflow: hidden; color: var(--ink); display: flex; flex-direction: column; }
+  .bento li:nth-child(1) { background: var(--coral); }
+  .bento li:nth-child(2) { background: var(--violet); }
+  .bento li:nth-child(3) { background: var(--blue); }
+  .bento li:nth-child(4) { background: var(--green); }
+  .bento img { display: block; width: 100%; height: auto; }
+  .bento div { padding: 1.25rem 1.5rem 1.6rem; }
+  .bento h3 { margin: 0 0 0.5rem; font-size: 1.2rem; letter-spacing: -0.01em; }
+  .bento p { margin: 0; color: #0e1330e0; }
+  .newtag { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--indigo); color: var(--on-indigo); font: 600 0.7rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .shots img { width: 100%; height: auto; border-radius: 1.4rem; display: block; border: 1px solid var(--line); }
+  .shots figure { margin: 0; }
+  .shots figcaption { margin-top: 0.6rem; font: 500 0.72rem/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .calm { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem; border: 1px solid var(--line); border-radius: 1.5rem; background: var(--card); }
+  .calm p { color: var(--muted); }
+  .calm h3 { margin: 0 0 0.6rem; font-size: 1.05rem; }
+  .closing { padding: 3rem 2rem; border-radius: 1.75rem; background: var(--indigo); color: var(--on-indigo); text-align: center; }
+  .closing h2 { color: inherit; opacity: 0.8; }
+  .closing .big { margin: 0; font-size: clamp(1.5rem, 3.6vw, 2.25rem); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+  .closing .store-badge { margin: 1.5rem 0 1rem; }
+  .closing p.help { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+  footer { margin-top: auto; padding-top: 4rem; font-size: 0.85rem; color: var(--faint); }
+  @media (max-width: 52rem) {
+    .page { padding-top: 3rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-art { min-height: 24rem; }
+    .bento, .calm { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots figure { scroll-snap-align: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
   }
-
-  .cta {
-    display: inline-block;
-    margin: 0.5rem 0 0;
-    padding: 0.85rem 1.4rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--card);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .cta:hover { background: var(--card-hover); color: var(--fg); }
-  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-  .points li {
-    padding: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-    background: var(--card);
-  }
-  .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
-  .points p { margin: 0; color: var(--muted); }
-  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
-  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
-  @media (max-width: 34rem) {
-    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
-    .shots img { scroll-snap-align: center; }
-  }
+  @media (max-width: 34rem) { .hero-art .collage { display: none; } .hero-art { min-height: 0; } }
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/worldly/">
 <link rel="stylesheet" href="/assets/sub.css">
@@ -194,70 +115,78 @@
 <!-- CTOP:END -->
 <div class="page">
 
-  <img class="app-icon" src="/assets/app-icons/worldly.png" width="96" height="96" alt="Worldly app icon">
-  <p class="eyebrow">Worldly</p>
-  <h1>Every country in the world, in your pocket.</h1>
-  <p class="sub">Capitals, populations, heads of state, public holidays and the history behind
-  them &mdash; for 197 countries and territories. The whole reference ships inside the app, so
-  it works on a plane, on a train, and in the middle of nowhere.</p>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Worldly</p>
+      <h1>Every country in the world, in your pocket.</h1>
+      <p class="sub">Capitals, populations, heads of state, public holidays and the history behind
+      them &mdash; for 197 countries and territories. The whole reference ships inside the app, so
+      it works on a plane, on a train, and in the middle of nowhere.</p>
+      <p><a class="store-badge" data-product="worldly" href="https://apps.apple.com/us/app/mochi-worldly/id6803709503?ct=mf-www-worldly&amp;pt=128751033&amp;mt=8&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=worldly-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
+      <p class="note">No ads. No account.</p>
+    </div>
+    <div class="hero-art">
+      <img class="collage" src="/apps/worldly/img/art/hero-collage.svg" width="720" height="640" alt="">
+      <div class="phone"><picture>
+        <source media="(prefers-color-scheme: dark)" srcset="/apps/worldly/img/m1-dark-countries.webp">
+        <img src="/apps/worldly/img/m1-light-countries.webp" width="600" height="1304" alt="Worldly Countries screen with colored tiles for each country">
+      </picture></div>
+    </div>
+  </header>
 
-  <p><a class="store-badge" data-product="worldly" href="https://apps.apple.com/us/app/mochi-worldly/id6803709503?ct=mf-www-worldly&amp;pt=128751033&amp;mt=8&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=worldly-2026-12&amp;utm_content=app-page-badge"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a></p>
-
-  <h2>See it</h2>
-
-  <div class="shots">
-    <img src="/apps/worldly/img/01.webp" width="600" height="1304" alt="Mochi Worldly Countries screen with a search field, suggested countries and the full country list" loading="lazy">
-    <img src="/apps/worldly/img/02.webp" width="600" height="1304" alt="Searching for Japan, with one result and the keyboard open" loading="lazy">
-    <img src="/apps/worldly/img/03.webp" width="600" height="1304" alt="Japan overview: capital, population, emperor and currency, with tabs for government, holidays and history" loading="lazy">
-    <img src="/apps/worldly/img/04.webp" width="600" height="1304" alt="Japan holidays tab listing New Year, Golden Week and Obon" loading="lazy">
-    <img src="/apps/worldly/img/05.webp" width="600" height="1304" alt="Japan history tab with a general history and a timeline from 794 to 1964" loading="lazy">
-    <img src="/apps/worldly/img/06.webp" width="600" height="1304" alt="Bookmarked screen with five saved countries" loading="lazy">
-    <img src="/apps/worldly/img/07.webp" width="600" height="1304" alt="Explore screen with ready-made analyses such as the Francophone world and the Eurozone" loading="lazy">
-    <img src="/apps/worldly/img/08.webp" width="600" height="1304" alt="An analysis of the Francophone world with its conditions and a breakdown by region, currency and geography" loading="lazy">
-    <img src="/apps/worldly/img/09.webp" width="600" height="1304" alt="Compare screen showing Kenya and France side by side" loading="lazy">
-    <img src="/apps/worldly/img/10.webp" width="600" height="1304" alt="Settings screen with theme, privacy and database counts" loading="lazy">
-  </div>
-
-  <h2>What it is</h2>
-
-  <ul class="points">
-    <li>
-      <h3>A reference that works without signal</h3>
-      <p>Nothing is fetched while you read. Every country, holiday and date is stored on the
-      device, so the app is exactly as useful at 38,000 feet as it is at home.</p>
-    </li>
-    <li>
-      <h3>Search that knows capitals too</h3>
-      <p>Type a country, a capital, a region or a country code. Accents and capitalisation
-      don't matter &mdash; <em>turkiye</em> finds T&uuml;rkiye, <em>Nairobi</em> finds Kenya.</p>
-    </li>
-    <li>
-      <h3>Five ways into each country</h3>
-      <p>An overview of geography and people, the government and who currently leads it, the
-      public holidays and what they mark, a general history with a dated timeline, and the
-      odd facts worth knowing.</p>
-    </li>
-    <li>
-      <h3>Keep the ones you care about</h3>
-      <p>Bookmark a country and it lands in its own tab, searchable, ready for the trip
-      you're planning. Bookmarks stay on your device.</p>
-    </li>
-    <li>
-      <h3>What isn't here</h3>
-      <p>No ads. No account, no sign-up, no password. Nothing nagging you to come back, and
-      no paywall in front of the reference.</p>
-    </li>
+  <ul class="stats" aria-label="Worldly at a glance">
+    <li><b>197</b><span>countries</span></li>
+    <li><b>5</b><span>sections each</span></li>
+    <li><b>0</b><span>ads</span></li>
+    <li><b>Offline</b><span>nothing to fetch</span></li>
   </ul>
 
-  <h2>About the data</h2>
-  <p>Figures were compiled as of May 2026 and cover the 193 UN member states, Vatican City,
-  Palestine, Taiwan and Hong Kong. Populations are estimates and office-holders change; the
-  app shows the date the data was compiled so you always know how fresh it is.</p>
+  <section>
+    <h2>What it is</h2>
+    <ul class="bento">
+      <li><img src="/apps/worldly/img/art/tile-offline.svg" width="480" height="300" alt=""><div>
+        <h3>A reference that works without signal</h3>
+        <p>Nothing is fetched while you read. Every country, holiday and date is stored on the device, so the app is exactly as useful at 38,000 feet as it is at home.</p></div></li>
+      <li><img src="/apps/worldly/img/art/tile-search.svg" width="480" height="300" alt=""><div>
+        <h3>Search that knows capitals too</h3>
+        <p>Type a country, a capital, a region or a country code. Accents and capitalisation don't matter &mdash; <em>turkiye</em> finds T&uuml;rkiye, <em>Nairobi</em> finds Kenya.</p></div></li>
+      <li><img src="/apps/worldly/img/art/tile-five.svg" width="480" height="300" alt=""><div>
+        <h3>Five ways into each country</h3>
+        <p>An overview of geography and people, the government and who currently leads it, the public holidays and what they mark, a general history with a dated timeline, and the odd facts worth knowing.</p></div></li>
+      <li><img src="/apps/worldly/img/art/tile-compare.svg" width="480" height="300" alt=""><div>
+        <h3>Keep the ones you care about</h3>
+        <p>Bookmark a country and it lands in its own tab, searchable, ready for the trip you're planning. Bookmarks stay on your device.</p></div></li>
+    </ul>
+  </section>
 
-  <h2>Help</h2>
-  <p>Answers to the common questions are on the <a href="/apps/worldly/support/">support
-  page</a>, and what the app does with your data is in the
-  <a href="/apps/worldly/privacy/">privacy policy</a>.</p>
+  <section>
+    <h2>See it</h2>
+    <p class="newtag">New design</p>
+    <div class="shots">
+      <figure><img src="/apps/worldly/img/m1-light-countries.webp" width="600" height="1304" alt="Countries screen in the new design, with a tile for each country" loading="lazy"><figcaption>Countries</figcaption></figure>
+      <figure><img src="/apps/worldly/img/m1-light-countries-search.webp" width="600" height="1304" alt="Searching the Countries screen in the new design" loading="lazy"><figcaption>Search</figcaption></figure>
+      <figure><img src="/apps/worldly/img/m1-light-country.webp" width="600" height="1304" alt="A country page in the new design" loading="lazy"><figcaption>Country</figcaption></figure>
+      <figure><img src="/apps/worldly/img/m1-light-compare.webp" width="600" height="1304" alt="Compare screen in the new design" loading="lazy"><figcaption>Compare</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="calm">
+    <div>
+      <h3>What isn't here</h3>
+      <p>No ads. No account, no sign-up, no password. Nothing nagging you to come back, and no paywall in front of the reference.</p>
+    </div>
+    <div>
+      <h3>About the data</h3>
+      <p>Figures were compiled as of May 2026 and cover the 193 UN member states, Vatican City, Palestine, Taiwan and Hong Kong. Populations are estimates and office-holders change; the app shows the date the data was compiled so you always know how fresh it is.</p>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>Worldly</h2>
+    <p class="big">Every country, one tap away.</p>
+    <a class="store-badge" data-product="worldly" href="https://apps.apple.com/us/app/mochi-worldly/id6803709503?ct=mf-www-worldly&amp;pt=128751033&amp;mt=8&amp;utm_source=mochi-factory&amp;utm_medium=site&amp;utm_campaign=worldly-2026-12&amp;utm_content=app-page-badge-bottom"><img src="/assets/badges/app-store-black-en-us.svg" alt="Download on the App Store" width="150" height="50"></a>
+    <p class="help">Questions? See the <a href="/apps/worldly/support/">support page</a> or the <a href="/apps/worldly/privacy/">privacy policy</a>.</p>
+  </section>
 
 <!-- FOOTER:START (shared footer, _tools/apply-footer.py) -->
 <footer class="mf-footer">
