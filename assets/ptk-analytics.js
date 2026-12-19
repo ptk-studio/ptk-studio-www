@@ -41,6 +41,7 @@
      store_link_click {app_id, store, placement}: any link to the App Store.
      app_click {product, destination, page}: every link to an app, store or book.
      persona_card_click {persona, target, placement}: /for/ cards and persona-page product links.
+     signup_click {placement, product, utm_source}: a link to platform.88eggs.com (Builders sign-up).
      scroll_depth {app_id, percent}: first time 25/50/75/90 is passed.
      No personal data; only the page's app slug and the link position. */
   function track(slug) {
@@ -110,6 +111,23 @@
         persona: a.getAttribute('data-persona'),
         target: a.getAttribute('data-target') || 'persona_page',
         placement: a.getAttribute('data-placement') || 'page',
+        transport_type: 'beacon'
+      });
+    }, true);
+    /* signup_click {placement, product, utm_source}: a link to platform.88eggs.com (Builders sign-up).
+       placement: data-placement, else the link's utm_content. product: data-target, else "platform".
+       utm_source: the link's own utm_source, else "none". Counts clicks only; a completed sign-up is
+       counted on the platform side. */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.hostname !== 'platform.88eggs.com') return;
+      window.gtag('event', 'signup_click', {
+        placement: a.getAttribute('data-placement') || u.searchParams.get('utm_content') || 'link',
+        product: a.getAttribute('data-target') || 'platform',
+        utm_source: u.searchParams.get('utm_source') || 'none',
         transport_type: 'beacon'
       });
     }, true);
