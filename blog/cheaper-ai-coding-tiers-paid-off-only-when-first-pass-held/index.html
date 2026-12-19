@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheaper AI coding tiers paid off only where work passed review the first time &middot; Mochi Factory Blog</title>
+<meta name="description" content="One week of reviewed pull requests across seven AI coding models and tools: first-pass rate, review score, defects, and cost per accepted item.">
+<meta property="article:published_time" content="2026-12-19">
+<meta name="ptk:reading-minutes" content="6">
+<meta property="article:tag" content="ai-models">
+<link rel="canonical" href="https://mochi-factory.com/blog/cheaper-ai-coding-tiers-paid-off-only-when-first-pass-held/">
+<link rel="alternate" type="application/rss+xml" title="Mochi Factory Blog" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cheaper AI coding tiers paid off only where work passed review the first time">
+<meta property="og:description" content="One week of reviewed pull requests across seven AI coding models and tools: first-pass rate, review score, defects, and cost per accepted item.">
+<meta property="og:url" content="https://mochi-factory.com/blog/cheaper-ai-coding-tiers-paid-off-only-when-first-pass-held/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cheaper AI coding tiers paid off only where work passed review the first time","description":"One week of reviewed pull requests across seven AI coding models and tools: first-pass rate, review score, defects, and cost per accepted item.","datePublished":"2026-12-19","url":"https://mochi-factory.com/blog/cheaper-ai-coding-tiers-paid-off-only-when-first-pass-held/","author":{"@type":"Organization","name":"Mochi Factory","url":"https://mochi-factory.com/"},"publisher":{"@type":"Organization","name":"Mochi Factory"},"keywords":"ai-models"}
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/sub.css">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+  <header>
+    <p class="eyebrow"><a href="../">Blog</a></p>
+    <h1 class="page-title">Cheaper AI coding tiers paid off only where work passed review the first time</h1>
+    <p class="post-meta"><time datetime="2026-12-19">December 7, 2026</time> &middot; 3 min read</p>
+    <p class="post-tags"><!-- TAGS:START -->Tags: <a href="../tag/ai-models/">ai-models</a><!-- TAGS:END --></p>
+  </header>
+
+  <article class="post-body">
+    <p><em>Summary: over one week of real work, the cheapest tiers were cost-effective only where most pull requests were approved on the first review, and one tool needed rework on nearly every pull request.</em></p>
+    <p>We run AI coding models on real projects, and every pull request goes through the same review bar: tests, accessibility, accuracy of claims, and fit to the brief. Over a week we kept score. This post gives the numbers as we recorded them, what each model was good and bad at, and where our data is too thin to say anything.</p>
+    <p>The short answer: first-pass quality decided the cost. A cheap plan is cheap only if the work is accepted the first time. Where it was not, the work went around the review loop again.</p>
+    <h2>How we measured</h2>
+    <p>One reviewer, one rubric, every model. “First pass” means the pull request was approved on review round 1. “Defects” are problems the reviewer logged. Scores run 1 to 5 and are one reviewer’s judgment. Models are named with the command-line tool that ran them, because the tool changes what a model does.</p>
+    <h2>Table 1: quality by model (Dec 7 to Dec 13, 2026)</h2>
+    <table class="post-table"><thead><tr><th>Model (tool)</th><th>PRs</th><th>Avg score (1-5)</th><th>First pass</th><th>Avg review rounds</th><th>Defects logged (reviewer’s weekly summary)</th></tr></thead><tbody><tr><td>Claude Sonnet 5.5 (Claude Code)</td><td>113</td><td>4.6</td><td>60%</td><td>1.5–1.7</td><td>27</td></tr><tr><td>Claude Sonnet 5.5 (OpenCode)</td><td>52</td><td>4.6</td><td>73%</td><td>1.3–1.5</td><td>15</td></tr><tr><td>Claude Opus 5.5 (Claude Code)</td><td>21</td><td>4.7</td><td>57%</td><td>1.5–2.0</td><td>0</td></tr><tr><td>DeepSeek V4.1 Flash (OpenCode)</td><td>13</td><td>4.4</td><td>38%</td><td>1.6–2.1</td><td>8</td></tr><tr><td>OpenAI model (Codex CLI)</td><td>9</td><td>4.5</td><td>89% (8 of 9)</td><td>1.2–1.3</td><td>7</td></tr><tr><td>Gemini (Antigravity)</td><td>12</td><td>3.5</td><td>8%</td><td>2.5–3.3 (max 6)</td><td>41</td></tr><tr><td>Grok Build</td><td>2</td><td>4.0</td><td>50%</td><td>2.0–2.5</td><td>6</td></tr></tbody></table>
+    <p>Model names are given as the vendors list them, or by plain name and tool where we could not confirm a version. The review log counted rounds two ways: some rows count review rounds (a first pass is 1), others count rework rounds (a first pass is 0). We normalized it, so rounds are shown as a range; the true figure lies inside it. First-pass counts and rounds come from the per-row log. Scores and defect counts come from the reviewer’s weekly summary, which was counted separately from the per-row log, so defects are shown as counts, not rates. A few pull requests could not be tied to one model and are left out. One Codex pull request was logged as first pass although accessibility fixes went into the same pull request; we kept it as logged.</p>
+    <h2>Table 2: cost per accepted item, by tool (Dec 7 to Dec 15, 2026)</h2>
+    <p>Estimates. Each figure is the plan cost shared across the pull requests the tool got merged. This window is two days longer than Table 1, so first-pass numbers differ slightly (Claude Code 61% here, 60% above). The two tables are not meant to be joined row by row. OpenCode ran more than one model in that window (see Table 1), so its price is per tool, not per model.</p>
+    <table class="post-table"><thead><tr><th>Tool</th><th>First pass</th><th>Sample (n)</th><th>Cost per accepted item (estimate, plan share)</th></tr></thead><tbody><tr><td>Claude (Claude Code)</td><td>61%</td><td>132</td><td>about $0.47 (upper bound)</td></tr><tr><td>OpenCode</td><td>68%</td><td>69</td><td>about $0.19</td></tr><tr><td>Codex (ChatGPT Plus)</td><td>89%</td><td>9</td><td>$2.50</td></tr><tr><td>Antigravity</td><td>8%</td><td>12</td><td>$2.00, before our review and rework</td></tr><tr><td>Grok</td><td>50%</td><td>2</td><td>too small to price</td></tr></tbody></table>
+    <h2>What the cost numbers say</h2>
+    <p>As a tool, OpenCode had the lowest cost per accepted item, and its first-pass rate held at 68% across a large sample. Most of OpenCode’s pull requests in this period ran Claude Sonnet 5.5 (52 of 65 in Table 1); the rest ran DeepSeek V4.1 Flash. Codex had the highest first-pass rate, 89% (8 of 9), but on a small sample of nine, mostly short copy and search pages. At $2.50 per accepted item it cost more than OpenCode or the Claude plan share.</p>
+    <p>Antigravity is the cautionary case. Its cost per accepted item looks close to Codex’s, but that figure counts only accepted items and leaves out the review rounds and rework behind them. With 8% first pass, nearly every pull request went around the loop at least once.</p>
+    <p>Across these numbers, no tool beat the Claude plan share per merged pull request, except OpenCode, which did it on volume (mostly Claude Sonnet 5.5, as noted above). We are not quoting Claude figures by type of work, because we do not have them.</p>
+    <h2>Where each model was strong or weak</h2>
+    <p><strong>Claude Sonnet 5.5 in Claude Code</strong> was the steady baseline across copy, iOS and web work, on small to large tasks. Typical findings were correctness bugs and scope creep. In one head-to-head it wrote richer copy than a rival but dropped a section the brief asked to keep.</p>
+    <p><strong>Claude Sonnet 5.5 in OpenCode</strong> had the highest first-pass rate among the large samples. Its weak spot was accuracy in design documents: 12 accuracy defects across 12 design-document rows, such as hex-code typos, a missing contrast figure, “everywhere” claims the code disproved, and wrong animation timings. All were fixed in round 2. On content work checked by script, it was clean.</p>
+    <p><strong>Claude Opus 5.5</strong> had no defects, but 57% first pass: the extra rounds were for conditions and follow-ups, not bugs. The sample is a narrow set of pull requests, so it does not compare directly with the others.</p>
+    <p><strong>DeepSeek V4.1 Flash</strong> was good at well-specified feature slices, including a multi-step iOS build that scored 4 to 5. Most of the time it needed a second round. Typical findings were missed acceptance criteria (a double swipe that moved two pages, VoiceOver losing the Next button), a claimed test step that had not run, cropped layouts at the largest accessibility text size, and missing tests. All were fixed in round 2.</p>
+    <p><strong>The OpenAI model in Codex CLI</strong> was best at copy and search pages done exactly to the brief: first pass on every web page in the sample, including careful redaction in a code fix. On iOS interface redesigns it was weaker: contrast below 4.5:1, accessibility problems at the largest text size, and missing evidence screenshots. Both design pull requests needed rework.</p>
+    <p><strong>Gemini in Antigravity</strong> was the weakest by a wide margin. On a large new iOS app, six review rounds found a crash, refunds that were never revoked, state not shared between an app and its extension, a mock chat and a fake banner, and logic bugs in every round. Design work had accessibility and factual defects. The reviewer’s standing advice: no billing or crash-prone work without a Claude pair, and no interface work without a peer accessibility check.</p>
+    <p><strong>Grok Build</strong> has too small a sample for a conclusion. One copy page was exact, scoring 5 of 5 on the first pass. One iOS design pull request needed three rounds, for a UI overlay, a build problem and cleanup.</p>
+    <h2>What we would take from this</h2>
+    <p>Cheaper tiers pay off only where first pass holds. In our data that was Codex on a ChatGPT Plus plan on copy and search pages, and the OpenCode tool across general work. Most of OpenCode’s pull requests in this period ran Claude Sonnet 5.5 (52 of 65 in Table 1); the rest ran DeepSeek V4.1 Flash. If a tool’s first-pass rate is low, its price per month is not the number to watch.</p>
+    <h2>Limits</h2>
+    <ul><li>This is one week of data, and the mix of work was uneven. Codex got mostly small copy and search pages, Gemini got one large new app, and Grok got two pull requests. Compare like with like, or treat the comparison as rough.</li><li>Samples are small for some tools: Grok n=2, Codex n=9, Antigravity n=12.</li><li>The reviewer itself runs on Claude. The bar and rubric were the same for every model, but that is still a possible bias.</li><li>Scores are one reviewer’s judgment.</li><li>Cost figures are estimates based on plan share, and plans and prices change.</li><li>Model names are as of the dates above and may change.</li></ul>
+    <p><strong>Related:</strong> <a href="/blog/ai-coding-teams-cost-per-reviewed-pull-request/">Which AI coding team is cheapest per reviewed pull request? Our first numbers</a>, our earlier comparison of four kinds of AI coding team on reviewed pull requests.</p>
+  </article>
+
+  <footer>
+    <p><a href="/blog/">&#8592; All posts</a> <span class="dot">&middot;</span> <a href="/blog/feed.xml">RSS</a></p>
+    <p><a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span> <a href="/privacy/">Privacy</a> &middot; <a href="#" id="ptk-consent">Usage stats</a> <span class="dot">&middot;</span> <a href="https://x.com/MochiFactory88" rel="me noopener" target="_blank" aria-label="Mochi Factory on X (@MochiFactory88)">@MochiFactory88</a> <span class="dot">&middot;</span> <a href="https://www.reddit.com/user/Mochi-Factory/" rel="me noopener" target="_blank" aria-label="Mochi Factory on Reddit (u/Mochi-Factory)">u/Mochi-Factory</a></p>
+  </footer>
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+</body>
+</html>
