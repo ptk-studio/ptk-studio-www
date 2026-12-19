@@ -44,10 +44,10 @@ def svg(w, h, body, title):
 
 # --- hero collage 720 x 640, transparent ground ---
 b = ''
-b += tile(0, 40, 340, 250, CORAL, 'Canada', 'Ottawa', '40.1M', 'canada')
-b += tile(360, 0, 360, 200, VIOLET, 'Denmark', 'Copenhagen', '5.9M', 'denmark')
+b += tile(0, 40, 340, 250, CORAL, 'Canada', 'Ottawa', '41.5M', 'canada')
+b += tile(360, 0, 360, 200, VIOLET, 'Denmark', 'Copenhagen', '6.0M', 'denmark')
 b += tile(360, 220, 360, 250, BLUE, 'Japan', 'Tokyo', '', 'japan')
-b += tile(0, 310, 340, 200, CORAL, 'Argentina', 'Buenos Aires', '46.0M', 'argentina')
+b += tile(0, 310, 340, 200, CORAL, 'Argentina', 'Buenos Aires', '46.3M', 'argentina')
 b += f'<g transform="translate(0 530)"><rect width="340" height="110" rx="22" fill="{GREEN}"/><text x="24" y="72" font-family="{MONO}" font-weight="800" font-size="58" fill="{INK}">197</text><text x="170" y="48" font-family="{SANS}" font-weight="800" font-size="22" fill="{INK}">countries</text><text x="170" y="74" font-family="{MONO}" font-size="14" fill="{INK}" opacity=".75">no signal needed</text></g>'
 b = b.replace('<text x="20" y="92" font-family="%s" font-weight="700" font-size="14" fill="%s"></text>' % (MONO, INK), '')
 b += tile(360, 490, 360, 150, VIOLET, 'France', 'Paris', '', 'france')
@@ -92,7 +92,21 @@ open(os.path.join(out, 'tile-five.svg'), 'w').write(card(AMBER, fv, 'Five sectio
 cm = (f'<g transform="translate(40 60) scale(1.9)"><rect width="90" height="60" rx="4" fill="#fff"/>{flag("canada")}</g>'
       f'<g transform="translate(270 60) scale(1.9)">{flag("denmark")}</g>'
       f'<circle cx="240" cy="116" r="24" fill="{INK}"/><path d="M228 110 H252 M246 104 L252 110 L246 116 M252 124 H228 M234 118 L228 124 L234 130" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-      f'<text x="40" y="236" font-family="{MONO}" font-size="20" font-weight="700" fill="{INK}">40.1M</text>'
-      f'<text x="440" y="236" text-anchor="end" font-family="{MONO}" font-size="20" font-weight="700" fill="{INK}">5.9M</text>'
-      f'<rect x="40" y="252" width="400" height="10" rx="5" fill="#fff" opacity=".6"/><rect x="40" y="252" width="344" height="10" rx="5" fill="{INK}"/>')
+      f'<text x="40" y="236" font-family="{MONO}" font-size="20" font-weight="700" fill="{INK}">41.5M</text>'
+      f'<text x="440" y="236" text-anchor="end" font-family="{MONO}" font-size="20" font-weight="700" fill="{INK}">6.0M</text>'
+      f'<rect x="40" y="252" width="400" height="10" rx="5" fill="#fff" opacity=".6"/><rect x="40" y="252" width="350" height="10" rx="5" fill="{INK}"/>')
 open(os.path.join(out, 'tile-compare.svg'), 'w').write(card(VIOLET, cm, 'Two countries side by side to compare'))
+
+# bookmarks: a saved-countries list with a bookmark ribbon
+bk = (f'<rect x="36" y="40" width="408" height="64" rx="18" fill="#fff"/>'
+      f'<g transform="translate(52 48) scale(.5)">{flag("canada")}</g>'
+      f'<text x="130" y="82" font-family="{SANS}" font-weight="800" font-size="26" fill="{INK}">Canada</text>'
+      f'<path d="M398 40 H430 V84 L414 72 L398 84 Z" fill="{INK}"/>'
+      f'<rect x="36" y="124" width="408" height="64" rx="18" fill="#fff"/>'
+      f'<g transform="translate(52 132) scale(.5)">{flag("denmark")}</g>'
+      f'<text x="130" y="166" font-family="{SANS}" font-weight="800" font-size="26" fill="{INK}">Denmark</text>'
+      f'<path d="M398 124 H430 V168 L414 156 L398 168 Z" fill="{INK}"/>'
+      f'<rect x="36" y="204" width="408" height="64" rx="18" fill="#fff" opacity=".6"/>'
+      f'<text x="130" y="246" font-family="{SANS}" font-weight="800" font-size="26" fill="{INK}" opacity=".6">Kenya</text>'
+      f'<path d="M398 204 H430 V248 L414 236 L398 248 Z" fill="none" stroke="{INK}" stroke-width="4" opacity=".6"/>')
+open(os.path.join(out, 'tile-bookmarks.svg'), 'w').write(card(VIOLET, bk, 'A list of bookmarked countries'))
