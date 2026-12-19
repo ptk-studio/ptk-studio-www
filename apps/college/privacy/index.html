@@ -124,6 +124,7 @@
     color: var(--faint);
   }
 
+  .muted { color: var(--muted); }
   .updated { margin: 0.75rem 0 0; font-size: 0.85rem; color: var(--faint); }
   .lede {
     margin-top: 2rem;
@@ -155,7 +156,7 @@
 
   <p class="eyebrow">Mochi College</p>
   <h1>Privacy Policy</h1>
-  <p class="sub">Last updated December 8, 2026</p>
+  <p class="sub">Last updated December 19, 2026</p>
 
   <div class="contact">
     <p><strong>The short version.</strong> There is no account and no sign-in. Every college in
@@ -200,7 +201,9 @@
   <ul>
     <li><strong>Firebase Analytics</strong>, from Google — counts of app opens and screens
     viewed, along with the device model, iOS version and the country your connection appears to
-    come from. Google assigns a random identifier to the installation, not to you.</li>
+    come from. Google assigns a random identifier to the installation, not to you. It also counts
+    whether the Pro card was shown and whether you tapped <span class="muted">I want this</span> or
+    <span class="muted">Not now</span>. Nothing else.</li>
     <li><strong>Firebase Crashlytics</strong>, from Google — if the app crashes, a report of
     where in the code it failed, with the device model, iOS version and app version, so we can
     fix it. It carries a random identifier for the installation, not for you.</li>
