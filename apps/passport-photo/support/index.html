@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Passport Photo</title>
+<meta name="description" content="Help for Passport Photo, the iPhone app for US passport and US visa photos.">
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --fg: #16150f;
+    --muted: #16150f99;
+    --faint: #16150f5c;
+    --line: #16150f1f;
+    --card: #16150f08;
+    --card-hover: #16150f12;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0d;
+      --fg: #ecebe6;
+      --muted: #ecebe6a6;
+      --faint: #ecebe666;
+      --line: #ecebe626;
+      --card: #ecebe60a;
+      --card-hover: #ecebe614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font: 500 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .sub { margin: 1rem 0 0; color: var(--muted); }
+
+  h2 {
+    margin: 3.25rem 0 1rem;
+    font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  p { margin: 0 0 1rem; }
+
+  .qa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .qa li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+
+  .q { margin: 0 0 0.6rem; font-weight: 600; }
+  .a { margin: 0; color: var(--muted); }
+
+  .contact {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #7b6bd6;
+    opacity: 0.55;
+  }
+
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: var(--muted); }
+
+  footer {
+    margin-top: auto;
+    padding-top: 4rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+</style>
+<link rel="canonical" href="https://mochi-factory.com/apps/passport-photo/support/">
+<link rel="stylesheet" href="/assets/sub.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+
+  <p class="eyebrow">Passport Photo</p>
+  <h1>Support</h1>
+  <p class="sub">Passport Photo helps you take a US passport or US visa photo on your iPhone. If something isn&rsquo;t
+  working, there&rsquo;s a real person at the other end of the email link below.</p>
+
+  <h2>Common questions</h2>
+
+  <ul class="qa">
+    <li>
+      <p class="q">What is the app?</p>
+      <p class="a">An iPhone app that guides you to take a passport-style photo, checks it against the rules, crops it to size, and makes a 4 x 6 print sheet. Version 1 covers the US passport and the US visa photo only.</p>
+    </li>
+    <li>
+      <p class="q">Will my photo be accepted?</p>
+      <p class="a">The checks help you avoid the common reasons for a refusal, but they cannot promise acceptance. The agency that receives your photo makes the decision. If a check fails, the app shows what to fix and lets you retake the photo.</p>
+    </li>
+    <li>
+      <p class="q">Does the app send my photo anywhere?</p>
+      <p class="a">No. The photo is checked and cropped on your iPhone and is never uploaded. The app does send basic usage and crash data, which you can turn off in Settings, and any feedback you choose to send. The details are in the <a href="/apps/passport-photo/privacy/">privacy policy</a>.</p>
+    </li>
+    <li>
+      <p class="q">What does the unlock do, and how do I restore it?</p>
+      <p class="a">Taking and checking photos is free. Saving or sharing the finished photo and the print sheet needs a one-time unlock, bought through the App Store. If you bought it before, or you set up a new iPhone, open Settings in the app and tap Restore Purchases, signed in with the same Apple account. Apple handles the payment.</p>
+    </li>
+    <li>
+      <p class="q">It says &ldquo;Fix 1 thing to unlock&rdquo;.</p>
+      <p class="a">The photo failed a check that the app treats as a likely refusal, such as the pose or the lighting. Follow the fix shown and retake the photo.</p>
+    </li>
+    <li>
+      <p class="q">How do I delete my photos?</p>
+      <p class="a">In the app, open Settings and tap Delete my photos. That removes the photo, its checks and the print sheet the app holds. A photo you already saved to your photo library stays there until you delete it in Photos.</p>
+    </li>
+    <li>
+      <p class="q">How do I turn off usage and crash data?</p>
+      <p class="a">In Settings, turn off &ldquo;Share usage and crash data&rdquo;.</p>
+    </li>
+  </ul>
+
+  <h2>Still stuck, or want to suggest something</h2>
+
+  <div class="contact">
+    <p>Email <a href="mailto:support@ptkventures.com">support@ptkventures.com</a> &mdash; tell us your
+    iPhone model and iOS version if something is broken, and what the app did versus what you
+    expected. Please do not attach your passport photo unless we ask.</p>
+  </div>
+
+  <h2>Privacy</h2>
+  <p>Short version: Passport Photo checks and crops your photo on your iPhone and never uploads it. It has no account and no ads. It sends basic usage and crash data, which you can turn off, and any feedback you choose to send. The full detail is in the
+  <a href="/apps/passport-photo/privacy/">privacy policy</a>.</p>
+
+<!-- FOOTER:START (shared footer, _tools/apply-footer.py) -->
+<footer class="mf-footer">
+  <p>Everything we publish is made for entertainment. Nothing on our properties is professional advice &mdash; travel, financial, or otherwise.</p>
+  <p class="mf-footer-app">PTK Ventures LLC &middot; <a href="/apps/passport-photo/">App page</a> &middot; <a href="/apps/passport-photo/support/">Support</a> &middot; <a href="/apps/passport-photo/privacy/">Privacy policy</a></p>
+  <p class="footer-links">
+    <a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span>
+    <span>&copy; 2026 Mochi Factory</span> <span class="dot">&middot;</span>
+    <a href="/blog/">Blog</a> <span class="dot">&middot;</span>
+    <a href="/for/">For you</a> <span class="dot">&middot;</span>
+    <a href="/privacy/">Privacy</a> <span class="dot">&middot;</span>
+    <a href="https://x.com/MochiFactory88" rel="me noopener" target="_blank" aria-label="Mochi Factory on X (@MochiFactory88)">X</a> <span class="dot">&middot;</span>
+    <a href="https://www.reddit.com/user/Mochi-Factory/" rel="me noopener" target="_blank" aria-label="Mochi Factory on Reddit (u/Mochi-Factory)">Reddit</a> <span class="dot">&middot;</span>
+    <a href="#" id="ptk-consent">Usage stats</a>
+  </p>
+</footer>
+<!-- FOOTER:END -->
+
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+</body>
+</html>
