@@ -48,6 +48,10 @@
   .bento div { padding: 1.25rem 1.5rem 1.6rem; }
   .bento h3 { margin: 0 0 0.5rem; font-size: 1.2rem; letter-spacing: -0.01em; }
   .bento p { margin: 0; color: #0e1330e0; }
+  .why { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .why li { border: 1px solid var(--line); border-radius: 1.5rem; padding: 1.25rem 1.5rem 1.4rem; background: var(--card); }
+  .why h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+  .why p { margin: 0; color: var(--muted); }
   .newtag { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--indigo); color: var(--on-indigo); font: 600 0.7rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .shots img { width: 100%; height: auto; border-radius: 1.4rem; display: block; border: 1px solid var(--line); }
@@ -66,7 +70,7 @@
     .page { padding-top: 3rem; }
     .hero { grid-template-columns: 1fr; }
     .hero-art { min-height: 24rem; }
-    .bento, .calm { grid-template-columns: 1fr; }
+    .bento, .calm, .why { grid-template-columns: 1fr; }
     .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; }
     .shots figure { scroll-snap-align: center; }
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -141,6 +145,27 @@
     <li><b>0</b><span>ads</span></li>
     <li><b>Offline</b><span>nothing to fetch</span></li>
   </ul>
+
+  <section>
+    <h2>Why you need this</h2>
+
+    <p>Looking up a country usually takes a search and a signal. Worldly keeps the whole reference on your phone, so the answer is there when you are not online.</p>
+
+    <ul class="why">
+      <li>
+        <h3>Works without signal</h3>
+        <p>When there is no signal, a search is no use. Here the answer is already on your phone.</p>
+      </li>
+      <li>
+        <h3>What you would look up before a trip</h3>
+        <p>Capitals, populations, heads of state, public holidays and a short history for each country, in five sections.</p>
+      </li>
+      <li>
+        <h3>Find it however you remember it</h3>
+        <p>Often you remember something about a country, not its name. Start from whatever you have.</p>
+      </li>
+    </ul>
+  </section>
 
   <section>
     <h2>What it is</h2>
