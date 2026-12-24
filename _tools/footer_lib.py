@@ -29,13 +29,13 @@ PTK_APPS = {"hanzi-echo", "list", "love-coupons", "mochi-dazi", "passport-photo"
 def app_line(rel):
     """Per-app Support/Privacy policy links (App Store legal pages), only if that app has them."""
     parts = rel.split(os.sep)
-    if len(parts) >= 3 and parts[0] == "apps" and parts[1] != "category":
-        s = parts[1]; out = []
+    if len(parts) >= 3 and parts[0] in ("apps", "shopify") and parts[1] != "category":
+        sec = parts[0]; s = parts[1]; out = []
         if s in PTK_APPS: out.append("PTK Ventures LLC")
-        if len(parts) > 3 or parts[2] != "index.html": out.append(f'<a href="/apps/{s}/">App page</a>')
+        if len(parts) > 3 or parts[2] != "index.html": out.append(f'<a href="/{sec}/{s}/">App page</a>')
         for k, label in (("support", "Support"), ("privacy", "Privacy policy")):
-            if os.path.exists(os.path.join(ROOT, "apps", s, k, "index.html")):
-                out.append(f'<a href="/apps/{s}/{k}/">{label}</a>')
+            if os.path.exists(os.path.join(ROOT, sec, s, k, "index.html")):
+                out.append(f'<a href="/{sec}/{s}/{k}/">{label}</a>')
         if out: return '  <p class="mf-footer-app">' + " &middot; ".join(out) + "</p>\n"
     return ""
 def own_footer(rel):
