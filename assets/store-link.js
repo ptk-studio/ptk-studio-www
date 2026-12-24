@@ -13,7 +13,7 @@
     'hanzi-echo': '',             // <- set the App Store id here on launch day
     'photo-tidy-up': '6843087467',
     'love-coupons': '',           // <- set the App Store id here on launch day
-    'passport-photo': '',         // <- set the App Store id here on launch day
+    'passport-photo': '6850522638',
     'gym': '6806344752'
   };
   var CAMPAIGN = { pt: '128751033', mt: '8' };   // provider token (from ASC) and media type (apps)
