@@ -146,6 +146,9 @@
   .points p { margin: 0; color: var(--muted); }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
   .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  .shots-4 { grid-template-columns: repeat(4, 1fr); }
+  .shots-ipad { align-items: center; }
+  .shots-h { margin: 1.25rem 0 0.5rem; font-size: 1rem; color: var(--muted); }
   @media (max-width: 34rem) {
     .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
     .shots img { scroll-snap-align: center; }
@@ -178,10 +181,21 @@
 
   <h2>See it</h2>
 
-  <div class="shots">
-    <img src="/apps/story-pop/img/library.webp" width="600" height="1304" alt="Story Pop's My Books screen listing picture-book stories, each with a cover picture" loading="lazy">
-    <img src="/apps/story-pop/img/story.webp" width="600" height="1304" alt="Page 1 of 16 of The Three Little Pigs: an illustration of the mother pig waving off her three little pigs, with the story text below it" loading="lazy">
-    <img src="/apps/story-pop/img/listen.webp" width="600" height="1304" alt="Page 3 of 16 of The Little Red Hen: a dog, a cat and a duck asleep in the sun while the hen walks past, with the story text below and one word highlighted as it is read" loading="lazy">
+  <h3 class="shots-h">On iPhone</h3>
+  <div class="shots shots-4">
+    <img src="/apps/story-pop/img/iphone-1.webp" width="600" height="1304" alt="Story Pop on iPhone: page 1 of The Three Little Pigs, with the picture above and the words below" loading="lazy">
+    <img src="/apps/story-pop/img/iphone-2.webp" width="600" height="1304" alt="Story Pop on iPhone: a little pig says &quot;I am ready!&quot; after a tap on the picture" loading="lazy">
+    <img src="/apps/story-pop/img/iphone-3.webp" width="600" height="1304" alt="Story Pop on iPhone: Goldilocks and the Three Bears read aloud, with one word highlighted" loading="lazy">
+    <img src="/apps/story-pop/img/iphone-4.webp" width="600" height="1304" alt="Story Pop on iPhone: the story in very large text, with big page buttons" loading="lazy">
+  </div>
+
+  <h3 class="shots-h">On iPad</h3>
+  <div class="shots shots-ipad">
+    <img src="/apps/story-pop/img/ipad-1.webp" width="800" height="1067" alt="Story Pop on iPad: page 1 of The Three Little Pigs, with the picture above and the words below" loading="lazy">
+    <img src="/apps/story-pop/img/ipad-2.webp" width="800" height="1067" alt="Story Pop on iPad: a little pig says &quot;I am ready!&quot; after a tap on the picture" loading="lazy">
+    <img src="/apps/story-pop/img/ipad-3.webp" width="1000" height="750" alt="Story Pop on iPad held sideways: words on the left page, picture on the right page" loading="lazy">
+    <img src="/apps/story-pop/img/ipad-4.webp" width="800" height="1067" alt="Story Pop on iPad: Goldilocks and the Three Bears read aloud, with one word highlighted" loading="lazy">
+    <img src="/apps/story-pop/img/ipad-5.webp" width="800" height="1067" alt="Story Pop on iPad: the story in very large text, with big page buttons" loading="lazy">
   </div>
 
   <h2>Why a child wants to do more than listen</h2>
