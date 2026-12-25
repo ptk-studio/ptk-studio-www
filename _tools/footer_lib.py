@@ -29,6 +29,11 @@ PTK_APPS = {"hanzi-echo", "list", "love-coupons", "mochi-arcade", "mochi-dazi", 
 def app_line(rel):
     """Per-app Support/Privacy policy links (App Store legal pages), only if that app has them."""
     parts = rel.split(os.sep)
+    # Catalog Fixer's privacy page lives at /catalog-fixer/privacy/ (Shopify's listing form rejects "shopify" in the address; #45 B14)
+    if parts[:2] == ["catalog-fixer", "privacy"]:
+        return '  <p class="mf-footer-app"><a href="/shopify/catalog-fixer/">App page</a> &middot; <a href="/catalog-fixer/privacy/">Privacy policy</a></p>\n'
+    if parts[:3] == ["shopify", "catalog-fixer", "index.html"]:
+        return '  <p class="mf-footer-app"><a href="/catalog-fixer/privacy/">Privacy policy</a></p>\n'
     if len(parts) >= 3 and parts[0] in ("apps", "shopify") and parts[1] != "category":
         sec = parts[0]; s = parts[1]; out = []
         if s in PTK_APPS: out.append("PTK Ventures LLC")
