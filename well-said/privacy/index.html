@@ -160,8 +160,8 @@
   <h2>What we store about your shop</h2>
   <ul>
     <li><strong>The shop&rsquo;s address</strong> (the myshopify.com domain), its plan, and whether it has used its free trial.</li>
-    <li><strong>An access token</strong> that lets the app work in your shop, stored encrypted.</li>
-    <li><strong>Your settings:</strong> where testimonials show, which one each spot uses, and the setup steps you have finished.</li>
+    <li><strong>Access tokens</strong> (an access token and a refresh token) that let the app work in your shop, stored encrypted.</li>
+    <li><strong>Your settings:</strong> where testimonials show, which one each spot uses, your chosen template, colors and custom CSS, and the setup steps you have finished.</li>
   </ul>
   <p>The app asks Shopify for permission to set up its page on your shop (an app proxy) and to put photos in your shop&rsquo;s Files. It does not ask to read your orders, customers or products.</p>
   <h2>What we store about a testimonial</h2>
@@ -170,8 +170,9 @@
     <li>their name, the place they gave, a title if they wrote one, their words, and the date;</li>
     <li>their email address, stored encrypted, with a one-way hash we use to find all entries from the same person;</li>
     <li>which uses they allowed (on the shop&rsquo;s site, in ads) and when they allowed them;</li>
-    <li>a photo, if they added one. It is stripped of everything but the picture and its orientation. We hold it privately until the shop owner puts the testimonial up; then it is saved to your shop&rsquo;s Files.</li>
+    <li>a photo, if they added one. It is stripped of everything but the picture, its orientation and its color profile. We hold it privately until the shop owner puts the testimonial up; then it is saved to your shop&rsquo;s Files.</li>
   </ul>
+  <p>You can also add testimonials yourself, by pasting them in or importing a spreadsheet. For each one we store the name, place, words and date, and an email address if your spreadsheet has one (encrypted, with the same hash). These entries have no permission record and no private link for the customer. Because we find a person&rsquo;s entries by email address, a customers/redact request deletes the ones you added only if they include that email address.</p>
   <p>The app does not save the customer&rsquo;s IP address. The page limits how often one person can send, and for that it counts requests in memory only; nothing is written to disk and the count is gone when the app restarts.</p>
   <h2>How we use it</h2>
   <p>Only to run the app for you: to collect testimonials, let you approve them, and show the ones you choose on your shop. We do not sell your data, we do not use it for advertising, and no AI model reads it.</p>
@@ -181,7 +182,7 @@
   <p>Shopify sends every app three privacy requests. This is what Well Said does with each:</p>
   <ul>
     <li><strong>customers/data_request:</strong> we record the request for the shop owner, who sees it in the app. The owner can download what we hold for that customer and answer it; the app shows the 30 days Shopify allows. We do not send the data to the customer ourselves.</li>
-    <li><strong>customers/redact:</strong> we delete everything we hold from that email address for your shop: the testimonials, their photos (including the files in your shop&rsquo;s Files) and any open data request.</li>
+    <li><strong>customers/redact:</strong> we delete everything we hold from that email address for your shop: the testimonials, their photos held by the app, the photo files in your shop&rsquo;s Files (only while the app is installed; after an uninstall the app can no longer reach them) and any open data request.</li>
     <li><strong>shop/redact:</strong> Shopify sends this 48 hours after a shop uninstalls the app. We delete everything we hold for the shop: its settings, testimonials, photos and requests. If the app has been installed again since, we keep the shop&rsquo;s data.</li>
   </ul>
   <p>We check each request&rsquo;s signature and ignore any that Shopify did not sign.</p>
