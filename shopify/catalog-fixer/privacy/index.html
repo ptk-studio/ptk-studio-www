@@ -176,10 +176,10 @@
   <ul>
     <li><strong>customers/data_request:</strong> we hold no customer data, so there is nothing to return. We acknowledge the request.</li>
     <li><strong>customers/redact:</strong> we hold no customer data, so there is nothing to delete. We acknowledge the request.</li>
-    <li><strong>shop/redact:</strong> Shopify sends this 48 hours after a store uninstalls the app. We then delete all the data we hold for your store: its access token, settings, scan results, change history and undo copies.</li>
+    <li><strong>shop/redact:</strong> Shopify sends this 48 hours after a store uninstalls the app. The access token is already deleted by then. We delete the rest of the data we hold for your store: its settings, scan results, change history and undo copies.</li>
   </ul>
   <h2>What happens to your data when you uninstall</h2>
-  <p>When you uninstall Catalog Fixer, Shopify sends us a store-deletion request 48 hours later. We then delete all the data we hold for your store: its access token, settings, scan results, change history and undo copies.</p>
+  <p>When you uninstall Catalog Fixer, we delete your store&rsquo;s access token and stop connecting to your store. Shopify sends us a store-deletion request 48 hours later. We then delete the rest of the data we hold for your store: its settings, scan results, change history and undo copies.</p>
   <p>We keep one small record so that reinstalling the app does not reset the free plan: a one-way peppered SHA-256 hash of your store&rsquo;s myshopify.com address, the number of free fixes your store has used, and the date we deleted your data. The record holds no access tokens, products, customer data, email addresses or names, and we do not store your store address itself. We use it only to check, when a store installs the app, whether it has used free fixes before. We keep this record for as long as Catalog Fixer offers a free plan. To have it deleted, email <a href="mailto:support@ptkventures.com">support@ptkventures.com</a>; if you install the app again after that, you start a new free plan.</p>
   <h2>Your choices</h2>
   <p>Email <a href="mailto:support@ptkventures.com">support@ptkventures.com</a> to ask what we hold for your store, or to have all of it deleted, including the hash record and the free-fix count. Tell us your store&rsquo;s myshopify.com address. If you delete the record, installing the app again starts a new free plan.</p>
