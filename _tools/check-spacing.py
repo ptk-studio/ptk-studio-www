@@ -13,7 +13,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["/apps/", "/books/", "/youtube/", "/content/", "/tools/", "/blog/", "/for/", "/for/couples/", "/for/college-students/", "/for/travellers/", "/shopify/", "/shopify/catalog-fixer/", "/shopify/catalog-fixer/privacy/", "/apps/story-pop/", "/apps/story-pop/support/", "/apps/story-pop/privacy/", "/apps/category/productivity/"]
+PAGES = ["/apps/", "/books/", "/youtube/", "/content/", "/tools/", "/blog/", "/for/", "/for/couples/", "/for/college-students/", "/for/travellers/", "/shopify/", "/shopify/catalog-fixer/", "/catalog-fixer/privacy/", "/apps/story-pop/", "/apps/story-pop/support/", "/apps/story-pop/privacy/", "/apps/category/productivity/"]
 WIDTHS = [1280, 390]
 MIN_GAP = 8  # px
 
