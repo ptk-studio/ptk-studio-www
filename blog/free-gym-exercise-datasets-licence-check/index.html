@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free gym exercise datasets: why a MIT label is not enough &middot; Mochi Factory Blog</title>
+<meta name="description" content="We checked free exercise datasets and animations before using any. The licence label covered the text, not always the images, and not always who wrote the text.">
+<meta property="article:published_time" content="2026-12-25">
+<meta name="ptk:reading-minutes" content="5">
+<meta property="article:tag" content="how-to">
+<link rel="canonical" href="https://mochi-factory.com/blog/free-gym-exercise-datasets-licence-check/">
+<link rel="alternate" type="application/rss+xml" title="Mochi Factory Blog" href="/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Free gym exercise datasets: why a MIT label is not enough">
+<meta property="og:description" content="We checked free exercise datasets and animations before using any. The licence label covered the text, not always the images, and not always who wrote the text.">
+<meta property="og:url" content="https://mochi-factory.com/blog/free-gym-exercise-datasets-licence-check/">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/blog.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"Free gym exercise datasets: why a MIT label is not enough","description":"We checked free exercise datasets and animations before using any. The licence label covered the text, not always the images, and not always who wrote the text.","datePublished":"2026-12-25","url":"https://mochi-factory.com/blog/free-gym-exercise-datasets-licence-check/","author":{"@type":"Organization","name":"Mochi Factory","url":"https://mochi-factory.com/"},"publisher":{"@type":"Organization","name":"Mochi Factory"},"keywords":"ai-models, blind-tests, ai-images"}
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/sub.css">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/shopify/">Shopify</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+  <header>
+    <p class="eyebrow"><a href="../">Blog</a></p>
+    <h1 class="page-title">Free gym exercise datasets: why a MIT label is not enough</h1>
+    <p class="post-meta"><time datetime="2026-12-25">December 25, 2026</time> &middot; 5 min read</p>
+    <p class="post-tags"><!-- TAGS:START -->Tags: <a href="../tag/how-to/">how-to</a><!-- TAGS:END --></p>
+  </header>
+
+  <article class="post-body">
+    <p>We went looking for free gym exercise data and animations: names, muscles, steps, images and moving 3D bodies. There is a lot of it on GitHub and in motion-capture archives, and most of it carries a licence label. <strong>We found that the label tells you less than it seems to.</strong> This is what we checked, what we kept and the traps we hit. It rests on our own reading of each project's files, not on a general list.</p>
+    <h2>How we checked</h2>
+    <ul><li>We read the licence file, the README and, where there was one, the open issues, straight from each project's own repository.</li><li>For every set we asked four things: what licence covers the <em>text</em>, what covers the <em>images or animations</em>, whether commercial use is allowed, and whether attribution is required.</li><li>We wrote &ldquo;not read&rdquo; when we had only seen a search summary. A summary is not a licence.</li><li>No sign-ups, no downloads into our app projects, no spend.</li></ul>
+    <h2>Trap 1: the label covers the code or text, not the media beside it</h2>
+    <p>One popular set of 800+ exercises publishes its data as JSON under the Unlicense, which is as open as a licence gets. But its README says the images were originally sourced from an upstream project and adds: <em>&ldquo;Do not assume they are public domain; review copyright ownership before using them in commercial or public-facing projects.&rdquo;</em> An open issue on the project asks the same question about where the images came from. The data is free to use. The pictures are a separate question that the licence label does not answer.</p>
+    <p>A second dataset we looked at is the same story from the other side: its text is under MIT, while its README says its images and GIFs belong to the gym-data company that made them. MIT on the text and a copyright notice on the media can sit in one repository.</p>
+    <h2>Trap 2: a licence label does not prove the author owned the text</h2>
+    <p>This is the one that surprised us. For that second dataset, we compared its English exercise steps with an older public file of ExerciseDB, a commercial exercise API. We matched them by exercise media ID:</p>
+    <table class="post-table"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Exercise media IDs also found in the ExerciseDB file</td><td>1,324 of 1,324</td></tr><tr><td>Same exercise name</td><td>1,321 of 1,324</td></tr><tr><td>All English steps word for word the same (ignoring &ldquo;Step:1&rdquo; labels, case and punctuation)</td><td><strong>1,322 of 1,324</strong></td></tr><tr><td>Single steps the same</td><td>7,699 of 7,710</td></tr></tbody></table>
+    <p>That does not tell us who wrote the steps first, and we do not claim to know. It tells us that a MIT label on a repository is a statement by whoever uploaded it. It is not proof that they had the right to license the words. The README did not say where the text came from, and the questions about it in the project's issues were unanswered when we looked. So we did not use it. For the movements we need, we will write our own steps.</p>
+    <h2>Trap 3: share-alike and per-entry licences</h2>
+    <ul><li><strong>wger</strong>, an open fitness app: the app is AGPL-3.0, and its exercise data is &ldquo;Creative Commons (see individual entries)&rdquo;. The licence changes entry by entry.</li><li><strong>exercemus/exercises</strong>, which builds on wger: the code is MIT, but each exercise carries its own licence field, and we would have to follow it and credit the author.</li><li><strong>An exercise-image set from 2012</strong> uses CC BY-SA 3.0 images by Everkinetic, with no licence file in the repository. Share-alike means anything built from the images may have to carry the same licence. That is hard to live with in an app.</li></ul>
+    <h2>Trap 4: motion-capture archives have their own terms</h2>
+    <p>For animations we found CC0 animation packs for general movement, motion-capture archives with their own terms (one says free for all uses and asks you not to crawl it, another is CC BY-SA 3.0), and several research sets whose licence we could not find. We did <strong>not</strong> read most of these terms end to end, so we are not stating them as settled. We found no CC0 pack aimed specifically at gym exercises.</p>
+    <h2>What we kept, and why</h2>
+    <ul><li><strong>Two MIT-licensed sets</strong>: a set of 3D exercise movements, and a set of gym machine models. We read both licence files and will show both notices in the app's About screen.</li><li><strong>One version only.</strong> For the movement set we use one tagged release. A later change to the repository does not change what we cleared.</li><li><strong>MIT gives no warranty.</strong> For the movement set, how the movements were made rests on the author's own description. We say so rather than call it proven.</li></ul>
+    <h2>How to check a dataset yourself</h2>
+    <ol><li>Open the licence file. Then ask what it covers: code, text, images, animation?</li><li>Read the README for any line about media. &ldquo;Images from&hellip;&rdquo; is a warning.</li><li>Read the open issues. Other people have usually asked your question.</li><li>Copy a few distinctive sentences into a search engine. If they exist elsewhere word for word, find out who had them first.</li><li>Keep a table: link, what it has, licence as written, media covered, commercial use, attribution, and one of Usable, Not usable or Unclear. Write &ldquo;not read&rdquo; where it is true.</li></ol>
+    <h2>What this does not show</h2>
+    <ul><li>We are not lawyers. This is our reading of public files on one date (December 2026), not legal advice.</li><li>Projects change. Check the licence again before you build on any of them.</li><li>The text comparison is one check on one dataset. It shows the words match, not who owns them.</li></ul>
+  </article>
+
+  <footer>
+    <p><a href="/blog/">&#8592; All posts</a> <span class="dot">&middot;</span> <a href="/blog/feed.xml">RSS</a></p>
+    <p><a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span> <a href="/privacy/">Privacy</a> &middot; <a href="#" id="ptk-consent">Usage stats</a> <span class="dot">&middot;</span> <a href="https://x.com/MochiFactory88" rel="me noopener" target="_blank" aria-label="Mochi Factory on X (@MochiFactory88)">@MochiFactory88</a> <span class="dot">&middot;</span> <a href="https://www.reddit.com/user/Mochi-Factory/" rel="me noopener" target="_blank" aria-label="Mochi Factory on Reddit (u/Mochi-Factory)">u/Mochi-Factory</a></p>
+  </footer>
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="https://api.88eggs.com/feedback/widget.js?v=2" data-key="fk_AQATHVVwLl3BAOYwccx_nO1h" async></script>
+</body>
+</html>
