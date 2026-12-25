@@ -34,6 +34,11 @@ def app_line(rel):
         return '  <p class="mf-footer-app"><a href="/shopify/catalog-fixer/">App page</a> &middot; <a href="/catalog-fixer/privacy/">Privacy policy</a></p>\n'
     if parts[:3] == ["shopify", "catalog-fixer", "index.html"]:
         return '  <p class="mf-footer-app"><a href="/catalog-fixer/privacy/">Privacy policy</a></p>\n'
+    # Well Said's privacy page is at /well-said/privacy/ for the same reason (#52)
+    if parts[:2] == ["well-said", "privacy"]:
+        return '  <p class="mf-footer-app"><a href="/shopify/well-said/">App page</a> &middot; <a href="/well-said/privacy/">Privacy policy</a></p>\n'
+    if parts[:3] == ["shopify", "well-said", "index.html"]:
+        return '  <p class="mf-footer-app"><a href="/well-said/privacy/">Privacy policy</a></p>\n'
     if len(parts) >= 3 and parts[0] in ("apps", "shopify") and parts[1] != "category":
         sec = parts[0]; s = parts[1]; out = []
         if s in PTK_APPS: out.append("PTK Ventures LLC")
