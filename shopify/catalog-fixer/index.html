@@ -147,6 +147,12 @@
   .points p { margin: 0; color: var(--muted); }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
   .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  /* The six approved App Store pictures (VITmY): the feature image full width, then the five
+     steps in a grid. Web-sized copies (800x450), the originals' look kept, lazy-loaded. */
+  .shots-section { margin: 1rem 0 0; }
+  .shots-section h2 { margin-top: 0; }
+  .shot-feature { margin: 0 0 0.75rem; }
+  .shot-feature img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
   @media (max-width: 34rem) {
     .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
     .shots img { scroll-snap-align: center; }
@@ -221,6 +227,20 @@
     <li><h3>A preview of five products</h3><p>Each with a before and after, written from the product&rsquo;s own title, variants and photos.</p></li>
     <li><h3>Approve, then publish</h3><p>Approve the batch or one fix at a time, and publish only what you approve. Product titles are never changed.</p></li>
   </ul>
+
+  <div class="shots-section">
+    <h2>Screenshots</h2>
+    <figure class="shot-feature">
+      <img src="/shopify/catalog-fixer/img/00-feature.png" alt="Scan page counting missing descriptions, titles and alt text" width="800" height="450" loading="lazy">
+    </figure>
+    <div class="shots">
+      <img src="/shopify/catalog-fixer/img/01-scan.png" alt="Scan results: missing descriptions, SEO titles and alt text" width="800" height="450" loading="lazy">
+      <img src="/shopify/catalog-fixer/img/02-before-after.png" alt="Preview page: an empty description beside the new text" width="800" height="450" loading="lazy">
+      <img src="/shopify/catalog-fixer/img/03-review.png" alt="Review page with Approve, Edit and Skip for each fix" width="800" height="450" loading="lazy">
+      <img src="/shopify/catalog-fixer/img/04-published.png" alt="Published page with the fix counts and an Undo button" width="800" height="450" loading="lazy">
+      <img src="/shopify/catalog-fixer/img/05-settings.png" alt="Settings page with writing voices and what to fix" width="800" height="450" loading="lazy">
+    </div>
+  </div>
 
   <h2>Privacy</h2>
   <p>What the app stores, how it answers Shopify&rsquo;s privacy requests and how to have your store data deleted is in the <a href="/catalog-fixer/privacy/">Catalog Fixer privacy policy</a>. Questions: <a href="mailto:support@ptkventures.com">support@ptkventures.com</a>.</p>
