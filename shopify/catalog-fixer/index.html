@@ -153,6 +153,9 @@
   .shots-section h2 { margin-top: 0; }
   .shot-feature { margin: 0 0 0.75rem; }
   .shot-feature img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  /* Click to enlarge (/assets/ptk-lightbox.js). Its 520px cap suits tall phone screenshots; these
+     are landscape, so let them open at their full 800px. */
+  body #ptk-lb img, body #ptk-lb figcaption { max-width: min(92vw, 800px); }
   @media (max-width: 34rem) {
     .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
     .shots img { scroll-snap-align: center; }
@@ -210,7 +213,7 @@
   <div class="shots-section">
     <h2>Screenshots</h2>
     <figure class="shot-feature">
-      <img src="/shopify/catalog-fixer/img/00-feature-v2.png" alt="Scan page counting missing descriptions, titles and alt text" width="800" height="450" loading="lazy">
+      <img data-zoom src="/shopify/catalog-fixer/img/00-feature-v2.png" alt="Scan page counting missing descriptions, titles and alt text" width="800" height="450" loading="lazy">
     </figure>
     <div class="shots">
       <img src="/shopify/catalog-fixer/img/01-scan-v2.png" alt="Scan results: missing descriptions, SEO titles and alt text" width="800" height="450" loading="lazy">
@@ -270,5 +273,6 @@
 
 </div>
 <script src="/assets/ptk-analytics.js" defer></script>
+<script src="/assets/ptk-lightbox.js" defer></script>
 </body>
 </html>
