@@ -155,7 +155,7 @@
 
   <p class="eyebrow">Well Said</p>
   <h1>Well Said privacy policy</h1>
-  <p class="sub">Last updated: December 25, 2026</p>
+  <p class="sub">Last updated: December 26, 2026</p>
   <p>Well Said is a Shopify app from PTK Ventures LLC. It lets a shop collect testimonials from its customers and show the ones the owner approves. This page says what the app stores about the shop and about the customers who send testimonials, who sees it, and how it is deleted.</p>
   <h2>What we store about your shop</h2>
   <ul>
@@ -172,24 +172,26 @@
     <li>which uses they allowed (on the shop&rsquo;s site, in ads) and when they allowed them;</li>
     <li>a photo, if they added one. It is stripped of everything but the picture, its orientation and its color profile. We hold it privately until the shop owner puts the testimonial up; then it is saved to your shop&rsquo;s Files.</li>
   </ul>
+  <p>As the shop owner you can also add, replace or remove a picture on a testimonial. It takes the place of the customer&rsquo;s photo. It is stripped of everything but the picture, its orientation and its color profile, and it is stored in Cloudflare R2, a cloud storage service. The storage is private: only the app can read it, and shoppers see the picture through the app while the testimonial is showing.</p>
   <p>You can also add testimonials yourself, by pasting them in or importing a spreadsheet. For each one we store the name, place, words and date, and an email address if your spreadsheet has one (encrypted, with the same hash). These entries have no permission record and no private link for the customer. Because we find a person&rsquo;s entries by email address, a customers/redact request deletes the ones you added only if they include that email address.</p>
   <p>The app does not save the customer&rsquo;s IP address. The page limits how often one person can send, and for that it counts requests in memory only; nothing is written to disk and the count is gone when the app restarts.</p>
   <h2>How we use it</h2>
   <p>Only to run the app for you: to collect testimonials, let you approve them, and show the ones you choose on your shop. We do not sell your data, we do not use it for advertising, and no AI model reads it.</p>
   <h2>Who else sees it</h2>
-  <p>Words you approve appear on your shop, where any visitor can read them. Everything else is visible to you in the app. Our data is stored with a cloud hosting provider. Payments for paid plans go through Shopify billing; we never see card numbers. We do not send your data to any other service.</p>
+  <p>Words you approve appear on your shop, where any visitor can read them. Everything else is visible to you in the app. Our data is stored with a cloud hosting provider, and the pictures you add to testimonials are stored with Cloudflare (R2). Payments for paid plans go through Shopify billing; we never see card numbers. We do not send your data to any other service.</p>
   <h2>Shopify privacy requests</h2>
   <p>Shopify sends every app three privacy requests. This is what Well Said does with each:</p>
   <ul>
     <li><strong>customers/data_request:</strong> we record the request for the shop owner, who sees it in the app. The owner can download what we hold for that customer and answer it; the app shows the 30 days Shopify allows. We do not send the data to the customer ourselves.</li>
-    <li><strong>customers/redact:</strong> we delete everything we hold from that email address for your shop: the testimonials, their photos held by the app, the photo files in your shop&rsquo;s Files (only while the app is installed; after an uninstall the app can no longer reach them) and any open data request.</li>
-    <li><strong>shop/redact:</strong> Shopify sends this 48 hours after a shop uninstalls the app. We delete everything we hold for the shop: its settings, testimonials, photos and requests. If the app has been installed again since, we keep the shop&rsquo;s data.</li>
+    <li><strong>customers/redact:</strong> we delete everything we hold from that email address for your shop: the testimonials, their photos held by the app, the pictures in Cloudflare R2, the photo files in your shop&rsquo;s Files (only while the app is installed; after an uninstall the app can no longer reach them) and any open data request.</li>
+    <li><strong>shop/redact:</strong> Shopify sends this 48 hours after a shop uninstalls the app. We delete everything we hold for the shop: its settings, testimonials, photos, pictures in Cloudflare R2 and requests. If the app has been installed again since, we keep the shop&rsquo;s data.</li>
   </ul>
   <p>We check each request&rsquo;s signature and ignore any that Shopify did not sign.</p>
   <h2>What happens to your data when you uninstall</h2>
-  <p>When you uninstall Well Said, we delete the shop&rsquo;s access token at once and stop connecting to your shop. Shopify sends the store-deletion request 48 hours later, and we then delete the rest of the data we hold for your shop. We keep no record of the shop after that. Photos already saved in your shop&rsquo;s Files stay there; delete them from Files if you do not want them.</p>
+  <p>When you uninstall Well Said, we delete the shop&rsquo;s access token at once and stop connecting to your shop. Shopify sends the store-deletion request 48 hours later, and we then delete the rest of the data we hold for your shop. We keep no record of the shop after that. Pictures in Cloudflare R2 are deleted with the rest. Photos already saved in your shop&rsquo;s Files stay there; delete them from Files if you do not want them.</p>
   <h2>Your customers&rsquo; choices</h2>
-  <p>Every customer who sends a testimonial gets a private link. With it they can take their testimonial down, which deletes their words, their photo and their email address from our systems.</p>
+  <p>Every customer who sends a testimonial gets a private link. With it they can take their testimonial down, which deletes their words, their photo, any picture you added to it and their email address from our systems.</p>
+  <p>A picture you added is also deleted when you remove or replace it and when you delete the testimonial. If Cloudflare does not answer, the app tries again every five minutes.</p>
   <h2>Your choices</h2>
   <p>Email <a href="mailto:support@ptkventures.com">support@ptkventures.com</a> to ask what we hold for your shop or a customer, or to have it deleted. Tell us your shop&rsquo;s myshopify.com address.</p>
   <h2>Changes</h2>
