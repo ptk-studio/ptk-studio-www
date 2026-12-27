@@ -137,13 +137,7 @@
   <p class="updated">Last updated December 22, 2026</p>
 
   <div class="lede">
-    <p><strong>The short version.</strong> NetProbe looks at the network you are already
-    joined to. Everything it finds — the devices, the names you give them, your notes and
-    your scan history — stays on your phone. There is no account and no server of ours. We do
-    not know what is on your network, and we have no way to find out. Since version 1.1 the app
-    sends anonymous usage counts and crash reports through Google’s Firebase, so we can see
-    which tools get used and fix what breaks; this page says exactly what those are, and none
-    of it is about your network.</p>
+    <p><strong>The short version.</strong> NetProbe looks at the network you are already joined to. Everything it finds, including the devices, the names you give them, your notes and your scan history, stays on your phone. There is no account. The app sends usage counts and crash reports through Google’s Firebase, so we can see which tools get used and fix what breaks. They are tied to a random app-instance ID, not to your name or Apple ID, and never include what a scan finds. You can turn them off in Settings. If you send us feedback, we receive what you write.</p>
   </div>
 
   <h2>Who we are</h2>
@@ -157,24 +151,17 @@
     <li>The devices each scan found — their addresses, hardware addresses, names, open
     ports and everything identified about them.</li>
     <li>Your scan history per network, which is how the app can tell you a device is new.</li>
+    <li>The name of your Wi-Fi network, if you allow the app to read it.</li>
     <li>Any name or note you attach to a device.</li>
     <li>Your settings.</li>
   </ul>
   <p>We have no copy of any of it and we cannot read it. Deleting the app deletes it.</p>
 
   <h2>What we collect</h2>
-  <p>Anonymous usage counts and crash reports, through two Google services, and nothing that
-  identifies you or describes your network:</p>
+  <p>Usage counts and crash reports, through two Google services, tied to a random app-instance ID and not to your name or Apple ID. They never describe what is on your network. To stop both, open Settings in the app and, under Privacy, turn off "Share usage and crash data". If you send feedback, we also receive what is listed under Feedback below.</p>
   <ul>
-    <li><strong>Firebase Analytics</strong> — that a scan started, finished or was canceled,
-    with the number of devices found rounded into a range (none, 1, up to 5, up to 10, up to 25, up to
-    50, more); that a tool was opened (which one: ping, traceroute, port scan, DNS, WHOIS,
-    Wake-on-LAN, Bonjour, interfaces, known networks); that a device’s detail screen was opened
-    or a scan exported — never which device. Along with these, Firebase records the device
-    model, iOS version, app version and a coarse region (country or city level) that Firebase derives from your connection’s IP address (not linked to you and never used for ads or tracking), and
-    assigns a random identifier to the installation, not to you.</li>
-    <li><strong>Firebase Crashlytics</strong> — if the app crashes, a report of where in the
-    code it failed, with the device model, iOS version and app version, so we can fix it.</li>
+    <li><strong>Firebase Analytics:</strong> that a scan started, finished or was canceled, with the number of devices found, and how many were new, rounded into a range (none, 1, up to 5, up to 10, up to 25, up to 50, more); that a tool was opened, and which one; that a device’s detail screen was opened, a device was marked as yours, or a scan was exported, never which device; that the app explained the local network permission, or found it turned off; that the app asked iOS to show a rating request; and that feedback was sent or failed, with its type and whether it had a rating or an email, never the message or the address. Firebase also records basic app activity such as app opens, the device model, iOS version, app version, and a coarse region (country or city level) that it works out from your connection’s IP address. It gives each installation a random app-instance ID. We don’t use any of this for ads or tracking.</li>
+    <li><strong>Firebase Crashlytics:</strong> if the app crashes, or its feedback form is set up wrongly, a report of where in the code it failed, with the device model, iOS version and app version, so we can fix it.</li>
   </ul>
   <p>This is worth stating plainly rather than burying, because a network scanner is exactly
   the kind of app where it would matter: <strong>none of it contains an address, a hardware
@@ -183,23 +170,24 @@
 
   <h2>What we never collect</h2>
   <ul>
-    <li>Your name, email address, phone number, or any account — there is no sign-up.</li>
+    <li>Your name, phone number, or any account. There is no sign-up. We ask for an email address only if you send feedback and want a reply.</li>
     <li>Your contacts, photos, calendar, microphone, or camera.</li>
-    <li>Your precise location. The app never asks for it. (Firebase Analytics works out a
+    <li>Your precise location. The app asks for location permission only to show your Wi-Fi network’s name, as explained below. It does not read, store or send your location. (Firebase Analytics works out a
     coarse region from your connection’s address, as noted above.)</li>
     <li>Your advertising identifier. The app does not ask to track you across other
     companies’ apps and websites, so you will never see an App Tracking Transparency prompt.</li>
   </ul>
 
   <h2>Permissions, and when they are asked for</h2>
-  <p>NetProbe asks for one thing:</p>
+  <p>NetProbe asks for up to two things:</p>
   <ul>
     <li><strong>Local network access</strong> — requested the first time you scan, because
     finding the devices on your network is the whole app. iOS shows this prompt itself. The
     permission lets the app talk to other devices on the network you are joined to; it does
     not grant access to your files, your accounts, or anything on the internet.</li>
+    <li><strong>Location, while using the app:</strong> requested only if you tap "Show Wi-Fi name". iOS requires this permission before any app can read the name of your Wi-Fi network. NetProbe uses it only for that name, which stays on your phone. If you say no, everything else still works. You can change it at any time in the iPhone’s Settings.</li>
   </ul>
-  <p>That is the complete list. The app does not ask for location, camera, photos, contacts,
+  <p>That is the complete list. The app does not ask for camera, photos, contacts,
   microphone, or notifications.</p>
 
   <h2>What the app sends over your network</h2>
@@ -212,8 +200,7 @@
   there is nowhere for them to go.</p>
 
   <h2>What reaches the internet</h2>
-  <p>The anonymous usage counts and crash reports described above go to Google’s Firebase.
-  Beyond that, two features in the Tools tab deliberately go beyond your own network. Neither
+  <p>The usage counts and crash reports described above go to Google’s Firebase, unless you turn them off. Feedback you send goes to our feedback service. Beyond that, two features deliberately go beyond your own network. Neither
   runs during a scan, and neither runs unless you tap it:</p>
   <ul>
     <li><strong>WHOIS lookup.</strong> The domain or address you type is sent to the public
@@ -237,21 +224,18 @@
   crash reports, none of which name anybody.</p>
 
   <h2>Children</h2>
-  <p>Mochi NetProbe is not directed at children under 13, and we do not knowingly collect
-  personal information from them — we do not collect personal information from anyone. There
+  <p>Mochi NetProbe is not directed at children under 13, and we do not knowingly collect personal information from them. There
   is no chat, no user-to-user messaging, and no public content in the app.</p>
 
   <h2>Your choices and rights</h2>
   <ul>
+    <li><strong>Turn off usage and crash data</strong> in Settings, under Privacy, with the switch "Share usage and crash data".</li>
     <li><strong>Clear your history</strong> in <strong>Tools → Known networks</strong>, which
     forgets every remembered network, the names you gave devices, and your notes.</li>
     <li><strong>Delete everything</strong> by deleting the app.</li>
     <li><strong>Ask us anything</strong> at <a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a>.
     Depending on where you live you may have rights to access, correct, or delete your
-    personal information. We honor those requests regardless of where you live — though in
-    NetProbe’s case the honest answer is that we hold nothing that identifies you: your scan
-    results never leave your phone, and the usage counts and crash reports aren’t linked to
-    you, so we can’t look one person’s up.</li>
+    personal information. We honor those requests regardless of where you live. In NetProbe’s case, your scan results never leave your phone, and usage counts and crash reports aren’t linked to your name or Apple ID, so we can’t look one person’s up. If you sent feedback, we can find and delete it when you write to us.</li>
   </ul>
 
   <h2>Feedback</h2>
