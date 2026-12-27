@@ -3,7 +3,12 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {".git", "_tools", "mochi-agent", "node_modules", "assets", ".github"}
 # Not site pages: Google verification file and "This page has moved" stubs (they redirect, no footer to show).
-NOT_PAGES = {"google50db16c40b1c63ec.html"}
+NOT_PAGES = {
+    "google50db16c40b1c63ec.html",
+    # The admin password setup page: a one-time tool, unlisted, with no footer, no analytics and
+    # no outside scripts (its own CSP forbids sending anything). Removed after setup.
+    "admin-setup/index.html",
+}
 START = "<!-- FOOTER:START (shared footer, _tools/apply-footer.py) -->"
 END = "<!-- FOOTER:END -->"
 BLOCK_RE = re.compile(r"<!-- FOOTER:START.*?<!-- FOOTER:END -->", re.S)
