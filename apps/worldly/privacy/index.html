@@ -134,15 +134,15 @@
 
   <p class="eyebrow">Worldly</p>
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated November 15, 2026</p>
+  <p class="updated">Last updated December 27, 2026</p>
 
   <div class="lede">
     <p><strong>The short version.</strong> The whole country reference lives on your device
-    and the app never fetches it. Your bookmarks and settings stay on your phone. We don’t
-    ask for your name or email, there are no accounts, and we never sell your data or use it
-    to advertise to you. The app sends a small amount of anonymous usage data so we can see
-    which countries people look up &mdash; and you can switch that off inside the app.
-    Whatever you type into the search box is never sent anywhere.</p>
+    and the app never fetches it. There are no accounts, we never sell your data, and we never
+    use it to advertise to you. The app sends usage data, such as which countries you open,
+    compare or bookmark, and crash reports. You can switch both off inside the app. What you
+    type into the search box is never sent anywhere. We ask for your email only if you send us
+    feedback and want a reply.</p>
   </div>
 
   <h2>Who we are</h2>
@@ -152,30 +152,31 @@
 
   <h2>What stays on your device</h2>
   <ul>
-    <li>Your bookmarked countries.</li>
+    <li>Your list of bookmarked countries. (When you add or remove a bookmark, the app does send
+    a usage event that names the country. See &ldquo;What we collect&rdquo;.)</li>
     <li>Your settings &mdash; theme, and which section a country opens on.</li>
     <li>The entire country database. It ships inside the app and is copied into local storage
-    the first time you open it. Nothing about it is fetched or reported.</li>
+    the first time you open it. The database itself is never sent anywhere.</li>
   </ul>
-  <p>These live in the app’s own storage on your device. We have no copy of them and we
-  cannot read them. Deleting the app deletes them.</p>
+  <p>These live in the app’s own storage on your device. Deleting the app deletes them.</p>
 
   <h2>What we collect</h2>
-  <p>The app sends anonymous product-usage events to two analytics providers, Statsig and
+  <p>The app sends product-usage events to two analytics providers, Statsig and
   Google Firebase Analytics, so we can understand which countries and sections are worth
   expanding. Both receive the same events. Specifically:</p>
   <ul>
     <li><strong>A random install identifier.</strong> When you first open the app it
     generates a random ID (a UUID) and stores it on your device. It is not your Apple ID,
-    not your advertising identifier, and not tied to anything that identifies you. It exists
-    only so that two events from the same phone can be recognized as related. Firebase
-    Analytics generates its own random identifier for the installation (an &ldquo;app instance
-    ID&rdquo;) for the same purpose.</li>
-    <li><strong>Product interaction events.</strong> Which country you open and which of its
-    sections you read, which region you browse, whether you bookmarked something, and
-    whether a search found a match.</li>
+    not your advertising identifier, and not made from anything about you or your device. It exists
+    only so that two events from the same phone can be recognized as related. Statsig and Firebase
+    Analytics each also create their own random identifier for the installation, for the same
+    purpose.</li>
+    <li><strong>Product interaction events.</strong> Which countries you open, compare, bookmark
+    or remove from your bookmarks, and which sections you read; which regions and filters you
+    browse; whether a search found a match, and which country if it found exactly one; and
+    whether you used Random, Feedback or the data options in Settings.</li>
     <li><strong>Basic technical information</strong> that comes with any internet request,
-    including your IP address, device model, and OS version. Statsig and Firebase Analytics
+    including your IP address, device model, OS version, and language and region settings. Statsig and Firebase Analytics
     use the IP address to infer a coarse region (such as a country or city) and do not expose
     your precise location to us.</li>
   </ul>
@@ -183,10 +184,9 @@
   <p>If the app crashes, it also sends a crash report to Firebase Crashlytics, so we can
   find and fix the fault. A report contains the technical state of the app at the moment
   it stopped &mdash; a stack trace, the device model and OS version, and a random
-  identifier Crashlytics generates for the installation. <strong>It does not contain
-  anything about what you were reading</strong>: no country, no search, no bookmark. The
-  country database is stored on your device, and nothing about it is attached to a
-  report.</p>
+  identifier Crashlytics generates for the installation. It can also include the usage
+  events from just before the crash, such as which country was open. It never includes what you
+  typed into the search box.</p>
 
   <p>The app uses the version of Firebase Analytics without advertising features: it does not
   read your advertising identifier, and nothing is used for ads or shared for advertising.
@@ -198,7 +198,8 @@
     <li><strong>What you type into the search box.</strong> Search events record how many
     countries matched, and &mdash; only when a search narrows to exactly one country &mdash;
     which country that was. The text itself never leaves your device.</li>
-    <li>Your name, email address, phone number, or any account &mdash; there is no sign-up.</li>
+    <li>Your name, phone number, or any account. There is no sign-up. We receive your email
+    address only if you give it to us with feedback.</li>
     <li>Your contacts, photos, calendar, microphone, or camera.</li>
     <li>Precise location.</li>
     <li>Your advertising identifier. The app does not ask to track you across other
@@ -214,11 +215,10 @@
   <h2>Who else touches it</h2>
   <p>Two providers:
   <a href="https://www.statsig.com/privacy" target="_blank" rel="noopener noreferrer">Statsig</a>,
-  which processes the anonymous usage events described above, and
+  which processes the usage events described above, and
   <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Google
   Firebase</a> (Firebase Analytics and Crashlytics), which processes the same usage events
-  and the crash reports. Both act on our behalf and neither receives anything that
-  identifies you.</p>
+  and the crash reports. Both act on our behalf and neither receives your name, your email address or what you type into the search box.</p>
 
   <h2>How long we keep it</h2>
   <p>Anonymous usage events are retained by our analytics provider on a rolling basis and
@@ -227,17 +227,18 @@
 
   <h2>Your choices and rights</h2>
   <ul>
-    <li><strong>Turn it off in the app.</strong> Open <strong>Settings</strong> and switch
-    off <em>Share anonymous usage data</em>. That single switch stops the usage events (to
-    both providers) and the crash reports, immediately, and the app keeps working exactly as before &mdash;
-    the reference is entirely offline, so nothing depends on either.</li>
+    <li><strong>Turn it off in the app.</strong> Open Settings and switch off
+    <strong>Share usage and crash data</strong> (called &ldquo;Share anonymous usage data&rdquo;
+    in older versions). Usage events stop right away, to both providers. Crash reports stop from
+    the next time you open the app. The app keeps working exactly as before. If you send
+    feedback yourself, it still reaches us.</li>
     <li><strong>Stop the collection entirely</strong> by deleting the app. The install
     identifier is stored on your device, so removing the app ends the link for good.</li>
     <li><strong>Ask us questions, or ask us to delete something</strong>, by writing to
     <a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a>. Depending on where you
     live you may have rights to access, correct, or delete your personal information, or to
     object to its processing. We honor those requests regardless of where you live. Please
-    tell us enough for us to find the data &mdash; for anonymous analytics that is often not
+    tell us enough for us to find the data &mdash; for usage data that is often not
     possible, and we’ll say so honestly rather than pretend otherwise.</li>
   </ul>
 
