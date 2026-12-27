@@ -1,0 +1,15 @@
+/* The setup page's own styles: no outside fonts, no images, nothing fetched. */
+:root { color-scheme: light dark; }
+body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 44rem; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 1.4rem; margin-top: 0; }
+h2 { font-size: 1.05rem; margin-bottom: .25rem; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1.25rem 0; }
+button { font: inherit; padding: .6rem 1rem; border-radius: .5rem; border: 1px solid #bbb; background: #f6f6f6; color: #111; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+#password { display: block; padding: .6rem .75rem; border: 1px solid #bbb; border-radius: .5rem; font-size: 1.1rem; word-break: break-all; background: #fafafa; color: #111; }
+textarea { width: 100%; box-sizing: border-box; padding: .6rem; border: 1px solid #bbb; border-radius: .5rem; background: #fafafa; color: #111; }
+.note { color: #555; }
+.ok { color: #0a7a2f; }
+.bad { color: #a01020; }
