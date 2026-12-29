@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musical Wind: made for somebody, wound by hand | iPhone app</title>
+<meta name="description" content="Write one line about somebody and get a windling for them, with a shape, a look, a wood and a tune. Coming soon for iPhone.">
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --fg: #16150f;
+    --muted: #16150f99;
+    --faint: #16150f5c;
+    --line: #16150f1f;
+    --card: #16150f08;
+    --card-hover: #16150f12;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0d;
+      --fg: #ecebe6;
+      --muted: #ecebe6a6;
+      --faint: #ecebe666;
+      --line: #ecebe626;
+      --card: #ecebe60a;
+      --card-hover: #ecebe614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font: 500 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .sub { margin: 1rem 0 0; color: var(--muted); }
+
+  h2 {
+    margin: 3.25rem 0 1rem;
+    font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  p { margin: 0 0 1rem; }
+
+  .qa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .qa li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+
+  .q { margin: 0 0 0.6rem; font-weight: 600; }
+  .a { margin: 0; color: var(--muted); }
+
+  .contact {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #8a4b2a;
+    opacity: 0.55;
+  }
+
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: var(--muted); }
+
+  footer {
+    margin-top: auto;
+    padding-top: 4rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+
+  .cta {
+    display: inline-block;
+    margin: 0.5rem 0 0;
+    padding: 0.85rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .cta:hover { background: var(--card-hover); color: var(--fg); }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .points li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+  .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+  .points p { margin: 0; color: var(--muted); }
+</style>
+<link rel="canonical" href="https://mochi-factory.com/apps/windling/">
+<link rel="stylesheet" href="/assets/sub.css">
+<meta property="og:title" content="Musical Wind: made for somebody, wound by hand | iPhone app">
+<meta property="og:description" content="Write one line about somebody and get a windling for them, with a shape, a look, a wood and a tune. Coming soon for iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mochi Factory">
+<meta property="og:url" content="https://mochi-factory.com/apps/windling/">
+<meta property="og:image" content="https://mochi-factory.com/assets/app-icons/windling.png">
+<meta property="og:image:width" content="256">
+<meta property="og:image:height" content="256">
+<meta property="og:image:alt" content="Musical Wind app icon">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Musical Wind",
+  "operatingSystem": "iOS",
+  "applicationCategory": "EntertainmentApplication",
+  "description": "Write one line about somebody and get a windling for them, with a shape, a look, a wood and a tune.",
+  "url": "https://mochi-factory.com/apps/windling/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mochi Factory",
+    "url": "https://mochi-factory.com/"
+  }
+}
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/shopify/">Shopify</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+
+  <img class="app-icon" src="/assets/app-icons/windling.png" width="96" height="96" alt="Musical Wind app icon">
+  <p class="eyebrow">Musical Wind</p>
+  <h1>Made for somebody, wound by hand</h1>
+  <p class="sub">Write one line about somebody and Windling chooses a shape, a look, a wood and a tune for them.
+  Wind it with a finger and watch it move with the notes until it runs down.</p>
+
+  <p class="sub" data-prelaunch="windling"><strong>Coming soon</strong> to the App Store for iPhone. It&rsquo;s called Windling on your iPhone.</p>
+
+  <h2>What it does</h2>
+
+  <ul class="points">
+    <li>
+      <h3>Make one for somebody</h3>
+      <p>Answer &ldquo;Who is it for?&rdquo; with a name, a day or something they love. Change any choice before you keep it, or choose it all yourself.</p>
+    </li>
+    <li>
+      <h3>Four things to wind</h3>
+      <p>A dancer whose skirt opens like a flower, a castle whose windows light with the notes, a girl on a swing under falling petals, or a wooden chest with a moving picture in its lid.</p>
+    </li>
+    <li>
+      <h3>Looks, woods and tunes</h3>
+      <p>18 looks, six woods and ten tunes, including pieces by Brahms, Tchaikovsky and Satie.</p>
+    </li>
+    <li>
+      <h3>The Shelf</h3>
+      <p>Each windling you keep stays on your iPhone. Play it again, change it, or make another.</p>
+    </li>
+    <li>
+      <h3>Your settings</h3>
+      <p>Turn sound and taps on or off, and show or hide how much is left in the spring. It also plays when your iPhone is set to silent.</p>
+    </li>
+  </ul>
+
+  <h2>What you need</h2>
+  <p>An iPhone with iOS 26 or later.</p>
+  <p>Apple Intelligence is optional. It reads your line on your iPhone.</p>
+
+  <h2>Privacy</h2>
+  <p>No account and no ads. The words you type to make a windling are never sent. The app counts a few things and
+  reports crashes. One switch in Settings turns that off.</p>
+
+  <h2>Help</h2>
+  <p>Answers to the common questions are on the <a href="/apps/windling/support/">support page</a>,
+  and what the app does with your data is in the <a href="/apps/windling/privacy/">privacy policy</a>.</p>
+
+<!-- FOOTER:START (shared footer, _tools/apply-footer.py) -->
+<footer class="mf-footer">
+  <p>Everything we publish is made for entertainment. Nothing on our properties is professional advice &mdash; travel, financial, or otherwise.</p>
+  <p class="mf-footer-app"><a href="/apps/windling/support/">Support</a> &middot; <a href="/apps/windling/privacy/">Privacy policy</a></p>
+  <p class="footer-links">
+    <a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span>
+    <span>&copy; 2026 Mochi Factory</span> <span class="dot">&middot;</span>
+    <a href="/blog/">Blog</a> <span class="dot">&middot;</span>
+    <a href="/for/">For you</a> <span class="dot">&middot;</span>
+    <a href="/privacy/">Privacy</a> <span class="dot">&middot;</span>
+    <a href="https://x.com/MochiFactory88" rel="me noopener" target="_blank" aria-label="Mochi Factory on X (@MochiFactory88)">X</a> <span class="dot">&middot;</span>
+    <a href="https://www.reddit.com/user/Mochi-Factory/" rel="me noopener" target="_blank" aria-label="Mochi Factory on Reddit (u/Mochi-Factory)">Reddit</a> <span class="dot">&middot;</span>
+    <a href="#" id="ptk-consent">Usage stats</a>
+  </p>
+</footer>
+<!-- FOOTER:END -->
+
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="/assets/store-link.js" defer></script>
+<script src="/assets/ptk-lightbox.js" defer></script>
+</body>
+</html>
