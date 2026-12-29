@@ -135,7 +135,7 @@
 <div class="cx-top">
   <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
   <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
-  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/shopify/">Shopify</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
 </div>
 <script src="/assets/sub.js" defer></script>
 <!-- CTOP:END -->
@@ -179,16 +179,18 @@
     </li>
     <li>
       <p class="q">Where are my bookmarks stored?</p>
-      <p class="a">On your device, and nowhere else. There's no account and nothing syncs, so
-      deleting the app deletes them. Refreshing the country data in Settings never touches
-      them.</p>
+      <p class="a">Your list of bookmarks is stored on your device. There's no account and nothing
+      syncs, so deleting the app deletes the list. When you add or remove a bookmark, the app sends a
+      usage event that names the country, unless you have turned usage data off in Settings.
+      Refreshing the country data in Settings never touches your bookmarks.</p>
     </li>
     <li>
-      <p class="q">Can I turn off usage tracking?</p>
-      <p class="a">Yes. Open <strong>Settings</strong> and switch off <em>Share anonymous
-      usage data</em>. Collection stops straight away and nothing else changes &mdash; the
-      reference is offline, so no feature depends on it. Whatever you type into the search
-      box is never sent anywhere, on or off.</p>
+      <p class="q">Can I turn off usage data?</p>
+      <p class="a">Yes. Open Settings and switch off <strong>Share usage and crash data</strong>
+      (called &ldquo;Share anonymous usage data&rdquo; in older versions). Usage events stop right
+      away. Crash reports stop from the next time you open the app. Everything else keeps working,
+      because the reference is offline. What you type into the search box is never sent anywhere,
+      on or off.</p>
     </li>
     <li>
       <p class="q">What are the buttons under each country?</p>
@@ -217,8 +219,8 @@
   </div>
 
   <h2>Privacy</h2>
-  <p>Short version: the reference is offline, your bookmarks never leave your device, and we
-  don't ask who you are. The full detail is in the
+  <p>Short version: the reference is offline and there is no account. The app sends usage data
+  and crash reports, and you can switch both off in Settings. The full detail is in the
   <a href="/apps/worldly/privacy/">privacy policy</a>.</p>
 
 <!-- FOOTER:START (shared footer, _tools/apply-footer.py) -->

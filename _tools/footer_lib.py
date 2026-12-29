@@ -25,17 +25,27 @@ def pages():
             yield rel
 def is_stub(html):
     return 'http-equiv="refresh"' in html or "This page has moved" in html
-PTK_APPS = {"hanzi-echo", "list", "love-coupons", "mochi-dazi", "passport-photo", "photo-tidy-up"}  # apps published by PTK Ventures LLC (kept from their old footers)
+PTK_APPS = {"hanzi-echo", "list", "love-coupons", "mochi-arcade", "mochi-dazi", "mochi-sports", "passport-photo", "photo-tidy-up"}  # apps published by PTK Ventures LLC (kept from their old footers)
 def app_line(rel):
     """Per-app Support/Privacy policy links (App Store legal pages), only if that app has them."""
     parts = rel.split(os.sep)
-    if len(parts) >= 3 and parts[0] == "apps" and parts[1] != "category":
-        s = parts[1]; out = []
+    # Catalog Fixer's privacy page lives at /catalog-fixer/privacy/ (Shopify's listing form rejects "shopify" in the address; #45 B14)
+    if parts[:2] == ["catalog-fixer", "privacy"]:
+        return '  <p class="mf-footer-app"><a href="/shopify/catalog-fixer/">App page</a> &middot; <a href="/catalog-fixer/privacy/">Privacy policy</a></p>\n'
+    if parts[:3] == ["shopify", "catalog-fixer", "index.html"]:
+        return '  <p class="mf-footer-app"><a href="/catalog-fixer/privacy/">Privacy policy</a></p>\n'
+    # Well Said's privacy page is at /well-said/privacy/ for the same reason (#52)
+    if parts[:2] == ["well-said", "privacy"]:
+        return '  <p class="mf-footer-app"><a href="/shopify/well-said/">App page</a> &middot; <a href="/well-said/privacy/">Privacy policy</a></p>\n'
+    if parts[:3] == ["shopify", "well-said", "index.html"]:
+        return '  <p class="mf-footer-app"><a href="/well-said/privacy/">Privacy policy</a></p>\n'
+    if len(parts) >= 3 and parts[0] in ("apps", "shopify") and parts[1] != "category":
+        sec = parts[0]; s = parts[1]; out = []
         if s in PTK_APPS: out.append("PTK Ventures LLC")
-        if len(parts) > 3 or parts[2] != "index.html": out.append(f'<a href="/apps/{s}/">App page</a>')
+        if (len(parts) > 3 or parts[2] != "index.html") and os.path.exists(os.path.join(ROOT, sec, s, "index.html")): out.append(f'<a href="/{sec}/{s}/">App page</a>')
         for k, label in (("support", "Support"), ("privacy", "Privacy policy")):
-            if os.path.exists(os.path.join(ROOT, "apps", s, k, "index.html")):
-                out.append(f'<a href="/apps/{s}/{k}/">{label}</a>')
+            if os.path.exists(os.path.join(ROOT, sec, s, k, "index.html")):
+                out.append(f'<a href="/{sec}/{s}/{k}/">{label}</a>')
         if out: return '  <p class="mf-footer-app">' + " &middot; ".join(out) + "</p>\n"
     return ""
 def own_footer(rel):

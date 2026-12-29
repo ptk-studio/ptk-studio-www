@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Worldly — Offline Reference to Every Country | iPhone app</title>
+<title>Mochi Worldly — Offline Reference to Every Country | iPhone app</title>
 <meta name="description" content="Worldly is an offline iPhone reference to every country: capitals, populations, leaders, public holidays and history. No account needed.">
 
 <style>
@@ -48,6 +48,10 @@
   .bento div { padding: 1.25rem 1.5rem 1.6rem; }
   .bento h3 { margin: 0 0 0.5rem; font-size: 1.2rem; letter-spacing: -0.01em; }
   .bento p { margin: 0; color: #0e1330e0; }
+  .why { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .why li { border: 1px solid var(--line); border-radius: 1.5rem; padding: 1.25rem 1.5rem 1.4rem; background: var(--card); }
+  .why h3 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+  .why p { margin: 0; color: var(--muted); }
   .newtag { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.65rem; border-radius: 999px; background: var(--indigo); color: var(--on-indigo); font: 600 0.7rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
   .shots img { width: 100%; height: auto; border-radius: 1.4rem; display: block; border: 1px solid var(--line); }
@@ -66,7 +70,7 @@
     .page { padding-top: 3rem; }
     .hero { grid-template-columns: 1fr; }
     .hero-art { min-height: 24rem; }
-    .bento, .calm { grid-template-columns: 1fr; }
+    .bento, .calm, .why { grid-template-columns: 1fr; }
     .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; }
     .shots figure { scroll-snap-align: center; }
     .stats { grid-template-columns: repeat(2, 1fr); }
@@ -75,7 +79,7 @@
 </style>
 <link rel="canonical" href="https://mochi-factory.com/apps/worldly/">
 <link rel="stylesheet" href="/assets/sub.css">
-<meta property="og:title" content="Worldly — Offline Reference to Every Country | iPhone app">
+<meta property="og:title" content="Mochi Worldly — Offline Reference to Every Country | iPhone app">
 <meta property="og:description" content="Worldly is an offline iPhone reference to every country: capitals, populations, leaders, public holidays and history. No account needed.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mochi Factory">
@@ -89,7 +93,7 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Worldly",
+  "name": "Mochi Worldly",
   "operatingSystem": "iOS",
   "applicationCategory": "ReferenceApplication",
   "description": "Worldly is an offline iPhone reference to every country: capitals, populations, leaders, public holidays and history. No account needed.",
@@ -110,7 +114,7 @@
 <div class="cx-top">
   <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
   <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
-  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/shopify/">Shopify</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
 </div>
 <script src="/assets/sub.js" defer></script>
 <!-- CTOP:END -->
@@ -118,7 +122,7 @@
 
   <header class="hero">
     <div>
-      <p class="eyebrow">Worldly</p>
+      <p class="eyebrow">Mochi Worldly</p>
       <h1>Every country in the world, in your pocket.</h1>
       <p class="sub">Capitals, populations, heads of state, public holidays and the history behind
       them &mdash; for 197 countries and territories. The whole reference ships inside the app, so
@@ -143,7 +147,28 @@
   </ul>
 
   <section>
-    <h2>What it is</h2>
+    <h2>Why looking up a country needs a signal</h2>
+
+    <p>Looking up a country usually takes a search and a signal. Worldly keeps the whole reference on your phone, so the answer is there when you are not online.</p>
+
+    <ul class="why">
+      <li>
+        <h3>Works without signal</h3>
+        <p>When there is no signal, a search is no use. Here the answer is already on your phone.</p>
+      </li>
+      <li>
+        <h3>What you would look up before a trip</h3>
+        <p>Capitals, populations, heads of state, public holidays and a short history for each country, in five sections.</p>
+      </li>
+      <li>
+        <h3>Find it however you remember it</h3>
+        <p>Often you remember something about a country, not its name. Start from whatever you have.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How Worldly puts it on your phone</h2>
     <ul class="bento">
       <li><img src="/apps/worldly/img/art/tile-offline.svg" width="480" height="300" alt=""><div>
         <h3>A reference that works without signal</h3>
@@ -156,7 +181,7 @@
         <p>An overview of geography and people, the government and who currently leads it, the public holidays and what they mark, a general history with a dated timeline, and the odd facts worth knowing.</p></div></li>
       <li><img src="/apps/worldly/img/art/tile-bookmarks.svg" width="480" height="300" alt=""><div>
         <h3>Keep the ones you care about</h3>
-        <p>Bookmark a country and it lands in its own tab, searchable, ready for the trip you're planning. Bookmarks stay on your device.</p></div></li>
+        <p>Bookmark a country and it lands in its own tab, searchable, ready for the trip you're planning. Your list of bookmarks is kept on your device.</p></div></li>
     </ul>
   </section>
 

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog Fixer — Shopify app for missing product text</title>
+<meta name="description" content="Catalog Fixer scans your Shopify store for missing product descriptions, SEO titles and image alt text, writes the missing text with AI, and publishes only the fixes you approve.">
+
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --fg: #16150f;
+    --muted: #16150f99;
+    --faint: #16150f5c;
+    --line: #16150f1f;
+    --card: #16150f08;
+    --card-hover: #16150f12;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0d;
+      --fg: #ecebe6;
+      --muted: #ecebe6a6;
+      --faint: #ecebe666;
+      --line: #ecebe626;
+      --card: #ecebe60a;
+      --card-hover: #ecebe614;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .eyebrow {
+    margin: 0;
+    font: 500 0.78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 1.75rem 0 0;
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .sub { margin: 1rem 0 0; color: var(--muted); }
+
+  h2 {
+    margin: 3.25rem 0 1rem;
+    font: 500 0.7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  p { margin: 0 0 1rem; }
+
+  .qa {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .qa li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+
+  .q { margin: 0 0 0.6rem; font-weight: 600; }
+  .a { margin: 0; color: var(--muted); }
+
+  .contact {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: #d1445f;
+    opacity: 0.55;
+  }
+
+  a { color: inherit; text-underline-offset: 0.2em; }
+  a:hover { color: var(--muted); }
+
+  footer {
+    margin-top: auto;
+    padding-top: 4rem;
+    font-size: 0.85rem;
+    color: var(--faint);
+  }
+
+  .cta-line { margin: 1.25rem 0 0; }
+  .cta {
+    display: inline-block;
+    margin: 0.5rem 0 0;
+    padding: 0.85rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .cta:hover { background: var(--card-hover); color: var(--fg); }
+  .points { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  .points li {
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--card);
+  }
+  .points h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+  .points p { margin: 0; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .shots img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  /* The six approved App Store pictures (VITmY): the feature image full width, then the five
+     steps in a grid. Web-sized copies (800x450), the originals' look kept, lazy-loaded. */
+  .shots-section { margin: 1rem 0 0; }
+  .shots-section h2 { margin-top: 0; }
+  .shot-feature { margin: 0 0 0.75rem; }
+  .shot-feature img { width: 100%; height: auto; border-radius: 0.75rem; display: block; }
+  /* Click to enlarge (/assets/ptk-lightbox.js). Its 520px cap suits tall phone screenshots; these
+     are landscape, so let them open at their full 800px. */
+  body #ptk-lb img, body #ptk-lb figcaption { max-width: min(92vw, 800px); }
+  @media (max-width: 34rem) {
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; }
+    .shots img { scroll-snap-align: center; }
+  }
+  .more { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  [hidden] { display: none !important; }
+</style>
+<link rel="canonical" href="https://mochi-factory.com/shopify/catalog-fixer/">
+<link rel="stylesheet" href="/assets/sub.css">
+<meta property="og:title" content="Catalog Fixer — Shopify app for missing product text">
+<meta property="og:description" content="Catalog Fixer scans your Shopify store for missing product descriptions, SEO titles and image alt text, writes the missing text with AI, and publishes only the fixes you approve.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mochi Factory">
+<meta property="og:url" content="https://mochi-factory.com/shopify/catalog-fixer/">
+<meta property="og:image" content="https://mochi-factory.com/assets/og/mochi-factory.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mochi Factory">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Catalog Fixer",
+  "operatingSystem": "Web",
+  "applicationCategory": "BusinessApplication",
+  "description": "Catalog Fixer scans your Shopify store for missing product descriptions, SEO titles and image alt text, writes the missing text with AI, and publishes only the fixes you approve.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mochi Factory",
+    "url": "https://mochi-factory.com/"
+  }
+}
+</script>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+</head>
+<body>
+<!-- CTOP:START (D77, _tools/apply-c-style.py) -->
+<div class="cx-top">
+  <a class="cx-brand" href="/"><img class="cx-gear cx-gear-light" src="/assets/home/gear-plum.svg" alt="" width="24" height="24"><img class="cx-gear cx-gear-dark" src="/assets/home/gear-light.svg" alt="" width="24" height="24"><span>Mochi Factory</span></a>
+  <button class="cx-menu" type="button" aria-expanded="false" aria-controls="cx-nav" id="cx-menu">Menu &#9776;</button>
+  <nav class="cx-nav" id="cx-nav" aria-label="Primary"><a href="/apps/">Apps</a><a href="/shopify/">Shopify</a><a href="/books/">Books</a><a href="/youtube/">YouTube</a><a href="/content/">Content</a><a href="/tools/">Tools</a></nav>
+</div>
+<script src="/assets/sub.js" defer></script>
+<!-- CTOP:END -->
+<div class="page">
+  <img class="app-icon" src="/assets/app-icons/catalog-fixer.png" width="96" height="96" alt="Catalog Fixer app icon">
+  <p class="eyebrow">Catalog Fixer</p>
+  <h1>Turn a messy catalog into complete product text.</h1>
+  <p class="sub">Catalog Fixer is a Shopify app from PTK Ventures LLC. It scans your store for products missing a description, an SEO title or image alt text, writes the missing text with AI, and shows you a before and after for every product. You approve each fix before it goes live, and one button undoes a whole batch.</p>
+  <p class="sub">Coming soon to the Shopify App Store.</p>
+  <p class="cta-line"><a class="cta" href="mailto:support@ptkventures.com?subject=Catalog%20Fixer%20%E2%80%94%20email%20me%20when%20it%20is%20live">Email me when it is live</a></p>
+
+  <div class="shots-section">
+    <h2>Screenshots</h2>
+    <figure class="shot-feature">
+      <img data-zoom src="/shopify/catalog-fixer/img/00-feature-v2.png" alt="Scan page counting missing descriptions, titles and alt text" width="800" height="450" loading="lazy">
+    </figure>
+    <div class="shots">
+      <img src="/shopify/catalog-fixer/img/01-scan-v2.png" alt="Scan results: missing descriptions, SEO titles and alt text" width="800" height="450" loading="lazy">
+      <img src="/shopify/catalog-fixer/img/02-before-after-v2.png" alt="Preview page: an empty description beside the new text" width="800" height="450" loading="lazy">
+      <img src="/shopify/catalog-fixer/img/03-review-v2.png" alt="Review page with Approve, Edit and Skip for each fix" width="800" height="450" loading="lazy">
+      <img src="/shopify/catalog-fixer/img/04-published-v2.png" alt="Published page with the fix counts and an Undo button" width="800" height="450" loading="lazy">
+      <img src="/shopify/catalog-fixer/img/05-settings-v2.png" alt="Settings page with writing voices and what to fix" width="800" height="450" loading="lazy">
+    </div>
+  </div>
+
+  <h2>Why it is different</h2>
+  <ul class="points">
+    <li><h3>Nothing goes live until you approve it</h3><p>For each product you see a before and after, then approve it, edit it or skip it. Nothing is published until you say so.</p></li>
+    <li><h3>One button undoes a whole batch</h3><p>If you edited a product after publishing, the undo leaves your edit alone and tells you, so your own work is never overwritten.</p></li>
+    <li><h3>Your titles are never touched</h3><p>The app writes only the text that is missing: a description, an SEO title or image alt text.</p></li>
+  </ul>
+
+  <h2>Who it is for</h2>
+  <ul class="points">
+    <li><h3>Store owners with a half-filled catalog</h3><p>Hundreds of products, and more blank descriptions, SEO titles and alt texts than you can fill by hand.</p></li>
+    <li><h3>Agencies</h3><p>Give a client&rsquo;s catalog a complete first pass, then review every fix before it is published.</p></li>
+    <li><h3>SEO-minded merchants</h3><p>A missing SEO title or image alt text holds a product back in search. Fill them without writing every line yourself.</p></li>
+  </ul>
+
+  <h2>What you get</h2>
+  <ul class="points">
+    <li><h3>A scan of what is missing</h3><p>See how many products need a description, an SEO title or image alt text. The scan changes nothing.</p></li>
+    <li><h3>A preview of five products</h3><p>Each with a before and after, written from the product&rsquo;s own title, variants and photos.</p></li>
+    <li><h3>Approve, then publish</h3><p>Approve the batch or one fix at a time, and publish only what you approve. Product titles are never changed.</p></li>
+  </ul>
+
+  <h2>Privacy</h2>
+  <p>What the app stores, how it answers Shopify&rsquo;s privacy requests and how to have your store data deleted is in the <a href="/catalog-fixer/privacy/">Catalog Fixer privacy policy</a>. Questions: <a href="mailto:support@ptkventures.com">support@ptkventures.com</a>.</p>
+
+  <h2>More from Mochi</h2>
+  <ul class="more">
+    <li><a href="/shopify/">All Shopify apps</a></li>
+    <li><a href="/apps/">iPhone apps</a></li>
+  </ul>
+
+<!-- FOOTER:START (shared footer, _tools/apply-footer.py) -->
+<footer class="mf-footer">
+  <p>Everything we publish is made for entertainment. Nothing on our properties is professional advice &mdash; travel, financial, or otherwise.</p>
+  <p class="mf-footer-app"><a href="/catalog-fixer/privacy/">Privacy policy</a></p>
+  <p class="footer-links">
+    <a href="mailto:hello@mochi-factory.com">hello@mochi-factory.com</a> <span class="dot">&middot;</span>
+    <span>&copy; 2026 Mochi Factory</span> <span class="dot">&middot;</span>
+    <a href="/blog/">Blog</a> <span class="dot">&middot;</span>
+    <a href="/for/">For you</a> <span class="dot">&middot;</span>
+    <a href="/privacy/">Privacy</a> <span class="dot">&middot;</span>
+    <a href="https://x.com/MochiFactory88" rel="me noopener" target="_blank" aria-label="Mochi Factory on X (@MochiFactory88)">X</a> <span class="dot">&middot;</span>
+    <a href="https://www.reddit.com/user/Mochi-Factory/" rel="me noopener" target="_blank" aria-label="Mochi Factory on Reddit (u/Mochi-Factory)">Reddit</a> <span class="dot">&middot;</span>
+    <a href="#" id="ptk-consent">Usage stats</a>
+  </p>
+</footer>
+<!-- FOOTER:END -->
+
+</div>
+<script src="/assets/ptk-analytics.js" defer></script>
+<script src="/assets/ptk-lightbox.js" defer></script>
+</body>
+</html>

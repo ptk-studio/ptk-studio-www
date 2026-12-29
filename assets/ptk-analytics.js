@@ -15,6 +15,21 @@
   var MEASUREMENT_ID = 'G-FJNT9SHBYS';
   var KEY = 'ptk.analytics.consent';
 
+  /* Love Coupons cards link to /apps/love-coupons/#<coupon data>. gtag reads the page address
+     itself, so take that part out of the address before gtag can load, whatever the consent
+     choice. A # that names an element on the page (#section) stays. replaceState is kept from
+     before gtag wraps it, so a removal made after load is not reported as a page change. */
+  var replaceAddress = history.replaceState.bind(history);
+  function dropCouponData() {
+    if (!/^\/apps\/love-coupons\/(index\.html)?$/.test(location.pathname)) return;
+    var h = location.hash.slice(1);
+    if (!h || document.getElementById(h)) return;
+    replaceAddress(history.state, '', location.pathname + location.search);
+  }
+  dropCouponData();
+  window.addEventListener('popstate', dropCouponData);
+  window.addEventListener('hashchange', dropCouponData);
+
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function remember(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function refused() {
