@@ -15,7 +15,7 @@
     'love-coupons': '',           // <- set the App Store id here on launch day
     'passport-photo': '',         // <- set the App Store id here on launch day
     'gym': '6806344752',
-    'story-pop': ''               // <- set the App Store id here on launch day
+    'story-pop': '6845594158'
   };
   var CAMPAIGN = { pt: '128751033', mt: '8' };   // provider token (from ASC) and media type (apps)
   var MONTH = '2026-12';       // utm_campaign suffix: <key>-YYYY-MM
